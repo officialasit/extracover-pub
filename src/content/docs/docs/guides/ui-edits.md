@@ -47,11 +47,18 @@ How it applies:
 - Not allowed in an edit: a DTD or `<!ENTITY`, processing instructions
   (`<?`), `x:Code`, control characters.
 - Limits: 128 edits, 16 files, 512 KB of edits in all.
-- **One owner per game file.** If a HUD pack, a scenario's screens or another
-  feature already changes a file you edit, Extra Cover refuses to install
-  yours and names the other one. Edit as few files as you can.
-- A feature with UI edits still has its Lua module and `hooks.json`; a
-  feature made only of UI edits is not possible yet.
+- **Sharing a file with score HUD packs and other features.** Score HUD
+  packs (and a scenario's screens) go in first, then each feature's edits,
+  on the file as everything before them left it. Several packs can change
+  one file as long as they change different parts of it. When another pack
+  changed the text one of your edits finds (it is gone, or now there twice),
+  Extra Cover refuses to install yours and names the other pack.
+- To share well:
+  - Make each `find` the smallest text that is still unique: an element's
+    opening tag with its `x:Name` is ideal.
+  - Prefer `before` and `after` to `replace`. Adding next to an element
+    leaves the element for others to find; replacing a large block takes the
+    whole block away from them.
 
 Don't write the edits by hand. Copy the game file into `game/` twice (a stock
 copy and one you edit), edit yours, then:

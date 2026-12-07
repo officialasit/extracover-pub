@@ -39,6 +39,10 @@ Options: `--only <path`, `...>`, `--lua-only`, `--xaml-only`
 
 Build, hand the pack to Extra Cover, show the feature's log.
 
+### `ec-feature log [folder]`
+
+Follow the feature's log live (--lines N, --grep text, --id <id>, --no-app).
+
 Options: `--no-open`, `--no-watch` `write ui.json edits from your edited copy of a game XAML file`
 
 ## Environment
