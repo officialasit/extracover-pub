@@ -1,0 +1,117 @@
+---
+title: Quick start
+description: Start a feature, check it, test it and build its pack in five commands, then try it in your own game.
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps, FileTree } from '@astrojs/starlight/components';
+
+## Make a feature
+
+```powershell
+ec-feature init my-feature
+cd my-feature
+ec-feature check
+ec-feature test
+ec-feature build
+```
+
+`init` starts from the template:
+
+<FileTree>
+- my-feature/
+  - feature.json      what it is: id, name, version, settings
+  - hooks.json        where it runs: game file, functions, events
+  - src/
+    - feature.lua     the code
+  - test/
+    - feature_test.lua
+  - types/            editor support (not packed)
+  - dist/             what `build` writes
+</FileTree>
+
+`build` writes `dist/my-feature-0.1.0.c26pack`.
+
+## Try it in your game
+
+<Steps>
+
+1. In Extra Cover, open **Settings → Troubleshooting → Developer mode** and
+   turn it on. Windows asks you to confirm.
+
+2. Import the `.c26pack`: drag it onto Extra Cover's window, or double-click it.
+
+3. Click **Install** on its card, then play a match.
+
+4. Read what it logged in `%TEMP%\extracover-feature-my-feature.log`.
+
+</Steps>
+
+<Aside type="tip" title="One command for all of it">
+`ec-feature dev` builds, hands the pack to Extra Cover and shows the feature's
+log as it grows. Run it again after each change.
+</Aside>
+
+## A feature in one screen
+
+A feature is one Lua module. Extra Cover calls it from the game functions
+listed in `hooks.json`:
+
+```lua title="src/feature.lua"
+local M = {}
+local settings, log, match = nil, nil, {}
+
+function M.setup(ctx)            -- once: ctx.settings, ctx.log(text), ctx.id, ctx.version
+  settings, log = ctx.settings, ctx.log
+end
+
+function M.reset() match = {} end           -- before a hook marked "reset" (a new match)
+
+function M.onEvent(name, ...)               -- from an "event" hook
+  if name == "matchStart" then log("match started") end
+end
+
+function M.update(dt, ...)                  -- from an "update" hook: seconds since last update,
+  match.seconds = (match.seconds or 0) + dt -- then the game function's own arguments
+end
+
+return M
+```
+
+```json title="hooks.json"
+{
+  "file": "sim/hud/example_hud.lua",
+  "anchors": [{ "line": "function ExampleHud.update(", "count": 1 }],
+  "hooks": [
+    { "target": "ExampleHud.update", "when": "after", "call": "update" },
+    { "target": "ExampleHud.startMatch", "when": "before", "call": "event", "event": "matchStart", "reset": true }
+  ]
+}
+```
+
+The names above are placeholders. Hook the real file and functions from your
+own game: [Finding hook points](../../guides/finding-hooks/) shows how.
+
+```lua title="test/feature_test.lua"
+test("counts updates during a match", function()
+  local f = load_feature({ settings = { enabled = true } })
+  f.event("matchStart")
+  f.update(0.016, {})          -- pass tables standing in for the game objects
+  expect_eq(f.errors(), 0)
+end)
+```
+
+## The rules in one minute
+
+- No `io`, `os`, `ffi`, `debug`, `require`, `package`, `load*`, `dofile`,
+  `getfenv`/`setfenv`, `_G`, `rawset`, `collectgarbage`. Log with `ctx.log`.
+- Keep match state in your own tables and clear it in `reset()`. Never keep a
+  game object after the match it came from.
+- Change behaviour only through what a `prefix` or `postfix` returns, or game
+  fields you list in `writes`.
+- Features run in ordinary offline matches only, unless they declare
+  `"runsIn": "anywhere"` (for features that cannot change play).
+- Fail safe: if something you expect is missing, do nothing.
+
+Next: build something real in the [tutorial](../tutorial/).

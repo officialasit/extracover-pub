@@ -1,0 +1,73 @@
+---
+title: Installation
+description: Set up Node.js, LuaJIT and the SDK on Windows, with optional editor support for the feature API.
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Requirements
+
+| | Why |
+|---|---|
+| [Node.js](https://nodejs.org) 18 or newer | Runs the `ec-feature` command. |
+| [LuaJIT](https://luajit.org) **2.1.0-beta3** | Runs your tests and checks your code compiles. The Windows download of the SDK already has it, in `luajit/`. |
+| Cricket 26 and [Extra Cover](https://github.com/officialasit/extracover-releases) | To try your feature in the game. |
+| VS Code with the Lua extension (optional) | Autocomplete and checks for the feature API, from the template's `types/` folder. |
+
+<Aside type="caution" title="Use the game's LuaJIT version">
+Cricket 26 uses LuaJIT 2.1.0-beta3. Newer builds accept syntax the game
+refuses, so `ec-feature check` warns when it runs on another version. See
+[Compatibility](../../resources/compatibility/#luajit-version).
+</Aside>
+
+## Set up the SDK
+
+<Steps>
+
+1. Get the SDK and put it somewhere you keep tools, for example
+   `C:\dev\extracover-sdk`.
+
+2. Make `ec-feature` a command you can run from any folder:
+
+   ```powershell
+   cd C:\dev\extracover-sdk
+   npm link
+   ```
+
+   Without it, run `node C:\dev\extracover-sdk\bin\ec-feature.js` instead of
+   `ec-feature`.
+
+3. Tell it where LuaJIT is, if it is not on your `PATH` and you are not using
+   the bundled one:
+
+   <Tabs syncKey="shell">
+     <TabItem label="PowerShell">
+       ```powershell
+       $env:EC_LUAJIT = "C:\tools\luajit\luajit.exe"
+       ```
+     </TabItem>
+     <TabItem label="Command Prompt">
+       ```bat
+       set EC_LUAJIT=C:\tools\luajit\luajit.exe
+       ```
+     </TabItem>
+   </Tabs>
+
+4. Check it works:
+
+   ```powershell
+   ec-feature --version
+   ```
+
+</Steps>
+
+## Editor support
+
+The template ships `types/extracover.lua` and a `.luarc.json`, so the Lua
+language server in VS Code knows every `ctx` field, the hook functions and the
+test API. Open the feature folder (not the SDK folder) in VS Code and install
+the **Lua** extension by sumneko.
+
+Next: [Quick start](../quick-start/).
