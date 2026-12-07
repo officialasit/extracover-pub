@@ -1,0 +1,77 @@
+---
+title: Introduction
+description: What an Extra Cover feature is, how it reaches a player's game, and how signing keeps players safe.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Cricket 26 runs much of its game logic in Lua. A **feature** adds your own Lua
+to that game: it runs from game functions you name, sees what they see, and
+can change what they do. The Extra Cover SDK is how you write, test and package
+one.
+
+## How a feature reaches a game
+
+```text
+ your folder                      ec-feature build             Extra Cover (player's PC)
+ ───────────                      ────────────────             ─────────────────────────
+ feature.json   what it is    ─┐
+ hooks.json     where it runs ─┼─▶  my-feature.c26pack  ──▶  reads the player's own game file,
+ src/feature.lua  the code    ─┘                              checks every hook still fits,
+ test/*_test.lua  its tests                                   adds your feature, compiles it,
+                                                              installs it beside other mods
+```
+
+A pack never carries game files. It carries your code and a description of
+where it hooks in. Extra Cover builds it into each player's own copy of the
+game at install time, so a game update does not break it, and several mods can
+share one game file.
+
+## The parts of a feature
+
+| File | What it says |
+|---|---|
+| `feature.json` | Its id, name, version and author, settings, where it may run, and the capabilities it opts into. |
+| `hooks.json` | The game file and functions it runs from, the game events it hears, the game fields it may set. |
+| `src/feature.lua` | The module Extra Cover calls: `setup`, `update`, `onEvent`, `prefix`, `postfix`, `reset`. |
+| `test/*_test.lua` | Tests that run your module against a pretend game. |
+| `ui.json` | Optional edits to the game's own screens. |
+| `data/` | Optional files your feature brings: text, JSON, PNG pictures. |
+
+## From your folder to players
+
+<Steps>
+
+1. **Write and test** on your own machine: `ec-feature check`, `test` and
+   `build`. No game needed.
+
+2. **Try it in your game.** With developer mode on in Extra Cover, an unsigned
+   pack installs from a file on your PC. `ec-feature dev` does it for you and
+   shows the feature's log.
+
+3. **Ask for a signed build.** `ec-feature submit` opens a signing request. The
+   maintainer reads your source and signs a build made from it.
+
+4. **Publish.** Upload the signed `.c26pack` to GameBanana. Extra Cover installs
+   it for everyone, with your name on it.
+
+</Steps>
+
+## What keeps players safe
+
+- **A person reviews every signed feature**, with tooling that flags anything
+  that reaches past the rules. Unsigned features run only in developer mode.
+- **A restricted environment**: no file or system libraries, no loaders.
+- **Offline by default**: a feature runs only in ordinary offline matches,
+  unless it declares it cannot change play.
+- **Guard rails in the game**: a feature that keeps erroring, or runs too long,
+  switches itself off. Values it changed in the game are put back.
+- **Withdrawal**: Extra Cover can pull a feature from every player's game.
+
+<Aside type="note">
+The restricted environment is a guard rail against mistakes, not a security
+boundary on its own. The review is what keeps players safe, which is why only
+signed features install outside developer mode.
+</Aside>

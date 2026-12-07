@@ -1,0 +1,84 @@
+---
+title: Extra Cover SDK
+description: Build features for Cricket 26. Write Lua, test it without the game, try it in yours, and publish it on GameBanana under your own name.
+template: splash
+hero:
+  tagline: Build features for Cricket 26. Write Lua, test it without the game, try it in yours, and publish it on GameBanana under your own name.
+  actions:
+    - text: Quick start
+      link: ./start/quick-start/
+      icon: right-arrow
+    - text: Build your first feature
+      link: ./start/tutorial/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import bannerDark from '../../../assets/docs/extra-cover-banner-dark-1280.webp';
+import bannerLight from '../../../assets/docs/extra-cover-banner-light-1280.webp';
+
+<div class="ec-banner not-content">
+  <Image src={bannerDark} alt="Extra Cover: software for Cricket 26" class="light:sl-hidden" widths={[640, 1280]} sizes="(min-width: 72rem) 64rem, 100vw" />
+  <Image src={bannerLight} alt="Extra Cover: software for Cricket 26" class="dark:sl-hidden" widths={[640, 1280]} sizes="(min-width: 72rem) 64rem, 100vw" />
+</div>
+
+A **feature** is a small piece of Lua that runs inside Cricket 26 from game
+functions you choose: a new HUD behaviour, a camera tweak, a gameplay rule. You
+write it with this SDK. [Extra Cover](https://github.com/officialasit/extracover-releases)
+installs it into each player's own game and keeps it working safely beside
+every other mod.
+
+## What you can build
+
+<CardGrid>
+  <Card title="React to the match" icon="rocket">
+    Run as the game runs, hear deliveries, boundaries and wickets, and keep
+    match state of your own.
+  </Card>
+  <Card title="Change what the game does" icon="setting">
+    `prefix` and `postfix` hooks give a game function new arguments, skip it,
+    or replace its result.
+  </Card>
+  <Card title="Show it on screen" icon="laptop">
+    Draw boxes and text every frame, put your values on the game's own
+    screens, or restyle a screen with UI edits.
+  </Card>
+  <Card title="Settings and saved data" icon="list-format">
+    Sliders and switches players change in Extra Cover, values kept between
+    sessions, files of your own.
+  </Card>
+  <Card title="Pictures and sounds" icon="seti:image">
+    Make pictures from pixels or the PNGs you ship, and play the game's own
+    sounds.
+  </Card>
+  <Card title="Test without the game" icon="approve-check">
+    Your feature and its tests run against a pretend game, in the same
+    restricted environment Extra Cover uses.
+  </Card>
+</CardGrid>
+
+## Why build with it
+
+- **No game files to ship.** You describe where your feature hooks in; Extra
+  Cover builds it into each player's own copy of the game.
+- **Survives game updates.** Nothing of the game is in your pack. Extra Cover
+  follows renamed functions and leaves out only a feature that truly no longer
+  fits.
+- **Reviewed before players get it.** Every signed feature is read by a person.
+  In the game, a feature that errors or runs too long switches itself off.
+- **Works with other mods.** Several features, cameras and gameplay packs share
+  one game file.
+- **Your credit.** You publish on GameBanana yourself; Extra Cover shows your
+  name on every install.
+
+## Find your way
+
+<CardGrid>
+  <LinkCard title="Tutorial: your first feature" href="./start/tutorial/" description="From an empty folder to a feature in your own game." />
+  <LinkCard title="Finding hook points" href="./guides/finding-hooks/" description="Read the game's scripts and pick the functions to hook." />
+  <LinkCard title="The ctx API" href="./reference/ctx/" description="Settings, log, store, files, pictures, game fields and more." />
+  <LinkCard title="Examples" href="./examples/" description="Small, complete features to start from." />
+  <LinkCard title="Porting an existing mod" href="./guides/porting/" description="Turn a Lua mod into a feature that survives updates." />
+  <LinkCard title="Working with AI agents" href="./guides/ai-agents/" description="Let Claude, Codex or any coding agent drive the workflow." />
+</CardGrid>

@@ -1,0 +1,79 @@
+/* The SDK documentation (Starlight) in the landing page's look: Manrope, the
+   same neutral surfaces and the same cricket-red accent, light and dark.
+   Values come from minimal.css's tokens; keep the two in step. */
+@font-face{font-family:Manrope;src:url('/fonts/manrope-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope-latin-800-normal.woff2') format('woff2');font-weight:800;font-display:swap}
+
+:root {
+  --sl-font: Manrope, ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --sl-font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  --sl-content-width: 48rem;
+  --sl-text-h1: 2.5rem;
+
+  /* dark (Starlight's default) */
+  --sl-color-accent-low: #351b23;
+  --sl-color-accent: #ff7a85;
+  --sl-color-accent-high: #ffc9ce;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e8ecf1;
+  --sl-color-gray-2: #c9d0da;
+  --sl-color-gray-3: #b5bdc9;
+  --sl-color-gray-4: #7f8898;
+  --sl-color-gray-5: #2a3140;
+  --sl-color-gray-6: #161b23;
+  --sl-color-black: #0e1116;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fbe7e9;
+  --sl-color-accent: #c62838;
+  --sl-color-accent-high: #8c1a26;
+  --sl-color-white: #0e1116;
+  --sl-color-gray-1: #1b212b;
+  --sl-color-gray-2: #353d4a;
+  --sl-color-gray-3: #5a6473;
+  --sl-color-gray-4: #8a93a1;
+  --sl-color-gray-5: #e2e6eb;
+  --sl-color-gray-6: #f4f6f8;
+  --sl-color-gray-7: #f9fafb;
+  --sl-color-black: #ffffff;
+}
+
+/* Type: Manrope's weights for hierarchy, as on the landing page */
+.sl-markdown-content :is(h1, h2, h3, h4) { font-weight: 800; letter-spacing: -0.01em; }
+h1#_top { font-weight: 800; letter-spacing: -0.02em; }
+.site-title { font-weight: 800; letter-spacing: -0.01em; }
+.site-title img { border-radius: 8px; }
+
+/* Tables: reference pages are mostly tables; make them read as such */
+.sl-markdown-content table { display: block; overflow-x: auto; font-size: 0.92rem; border-collapse: collapse; }
+@media (min-width: 50rem) { .sl-markdown-content table { display: table; width: 100%; } }
+.sl-markdown-content th { font-weight: 700; text-align: left; background: var(--sl-color-gray-6); }
+.sl-markdown-content :is(th, td) { padding: 0.55rem 0.75rem; border: 1px solid var(--sl-color-gray-5); vertical-align: top; }
+@media (min-width: 50rem) { .sl-markdown-content td:first-child code { white-space: nowrap; } }
+.sl-markdown-content td { min-width: 7rem; }
+
+/* Inline code: quiet, no accent */
+.sl-markdown-content code:not(pre code) { background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-gray-5); border-radius: 5px; padding: 0.08em 0.35em; }
+
+/* Cards on the overview page */
+.card { border-radius: 12px; }
+.sl-link-card { border-radius: 12px; }
+
+/* Filled controls: the landing page's button, solid cricket red with white
+   text in both themes (Starlight would fill them with the pale accent in dark) */
+:root { --ec-fill: #c62838; --ec-fill-hover: #a91f2d; }
+.sl-link-button.primary, a.sl-link-button.primary { background: var(--ec-fill); border-color: var(--ec-fill); color: #fff; }
+.sl-link-button.primary:hover { background: var(--ec-fill-hover); border-color: var(--ec-fill-hover); color: #fff; }
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus { background: var(--sl-color-accent-low); color: var(--sl-color-white); font-weight: 700; box-shadow: inset 3px 0 0 var(--sl-color-accent); }
+:root[data-theme='light'] .sidebar-content a[aria-current='page'] { color: #8c1a26; }
+.site-title { color: var(--sl-color-white); }
+
+/* The overview: the hero is text alone (Starlight's hero image is cropped
+   square); the banner art sits under it, whole */
+.ec-banner { margin-block: 0 2.5rem; }
+.ec-banner img { vertical-align: top; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--sl-color-gray-5); }
+.hero { padding-block-end: 2rem; }
