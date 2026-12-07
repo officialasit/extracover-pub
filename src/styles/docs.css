@@ -143,3 +143,16 @@ starlight-toc a { font-size: 0.82rem; }
 .hero .tagline { font-size: 0.98rem; line-height: 1.6; color: var(--sl-color-gray-2); }
 .hero .actions { justify-content: flex-start; gap: 0.75rem 1rem; }
 .hero .sl-link-button { font-size: 0.9rem; padding: 0.5rem 1rem; }
+
+/* ── Wide screens: the content takes the room, "On this page" is a narrow
+   column at the right edge (Starlight splits the spare width between them) ── */
+@media (min-width: 72rem) {
+  :root { --sl-content-width: 68rem; --ec-toc-width: 15rem; }
+  .right-sidebar-container { width: var(--ec-toc-width); }
+  :root[data-has-sidebar][data-has-toc] .main-pane { width: calc(100% - var(--ec-toc-width)); --sl-content-margin-inline: auto; }
+  .right-sidebar { width: var(--ec-toc-width); }
+  .right-sidebar-panel { padding-inline: 1.25rem; }
+  .right-sidebar-panel .sl-container { width: auto; max-width: calc(var(--ec-toc-width) - 2.5rem); }
+  starlight-toc a { overflow-wrap: anywhere; }
+  .header { --__toc-width: var(--ec-toc-width); }
+}
