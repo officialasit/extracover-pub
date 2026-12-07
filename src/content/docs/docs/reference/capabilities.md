@@ -29,4 +29,6 @@ Players see the middle column before they install a feature. The signing review 
 | `store` | Remember a few values between sessions | Nothing personal; copes with any value read back |
 | `files` | Keep files in its own folder | Nothing personal; copes with any file read back (players can edit them) |
 | `data` | Bring its own data files | Read every data file: no game content, nothing personal |
+| `own-sounds` | Play its own sounds in matches (in place of the local multiplayer side-swap sounds) | Listen to every sound: short, not too loud, never over commentary, nothing that passes for one of the game's own announcements |
+| `debug` | Show a debug panel while developer mode is on | Nothing in its debug rows a player should not see (it shows only in developer mode) |
 | `fast` | Run its code at full speed | Every loop is bounded and no call can run long: Extra Cover cannot stop a runaway loop in code the JIT compiles |

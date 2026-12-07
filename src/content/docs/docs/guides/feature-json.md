@@ -94,6 +94,56 @@ In tests, `f.playing()` lists your sounds still playing, `f.finishSound(name)`
 ends one as the game would, and `f.gameSound(name, true)` pretends the game is
 playing a sound of its own.
 
+## A debug panel
+
+With `"debug": true`, `ctx.debug` shows what your feature is doing in a panel
+Extra Cover draws in the top-left corner, with Extra Cover's name and your
+feature's name and version on it:
+
+```lua
+function M.update(dt, self)
+  ctx.debug.set("ball", ball)              -- a row: name and value (16 rows at most)
+end
+function M.onGameEvent(name)
+  ctx.debug.note(name)                     -- a line in the last 5, with the time
+end
+```
+
+Extra Cover adds rows of its own: the feature's state (running, waiting for
+an allowed match, switched off and why), its errors and the time it takes.
+`ctx.debug.clear(key)` removes a row (no key: all of them), `ctx.debug.show(false)`
+hides the panel, `ctx.debug.on()` says whether the panel is built in. The panel
+is built only while developer mode is on in Extra Cover: players never see
+it, and `ctx.debug` does nothing for them, so you can leave the calls in. Several
+features' panels stack. In tests, `f.debug()` returns its rows and notes.
+
+## Your own sounds
+
+A feature can bring up to 3 sounds of its own: WAV files in `data/`, named in
+`feature.json`:
+
+```json
+"sounds": { "whoosh": "whoosh.wav", "sting": "sting.wav" }
+```
+
+Play one with `ctx.sound.play("whoosh")`; `stop` and `isPlaying` work on it too.
+Names are lowercase letters, digits and `_` (up to 24, not starting `sfx`), so
+they never clash with the game's. The game cannot play an audio file, only its
+own sound events, so Extra Cover puts each sound into one of three game sounds
+that are almost never heard (the side-swap sounds of local multiplayer) and
+plays that. So:
+
+- own sounds play **in matches** (the match's sound system plays them);
+- at most 3 own sounds are in the game at once, across every installed
+  feature: a fourth is refused, naming the features that have them;
+- in local multiplayer, swapping sides plays your sound instead.
+
+A sound is a plain WAV: 8 to 32-bit (or 32-bit float), mono or stereo,
+8 to 96 kHz, up to 10 seconds. Extra Cover turns it into the game's own format
+(stereo, 44.1 kHz) at install; `ec-feature check` makes the same conversion
+and refuses a file it could not use. Keep it short and not too loud: the
+review listens to every one.
+
 ## Settings players can change
 
 Each entry in `controls` names a setting and how Extra Cover shows it. The

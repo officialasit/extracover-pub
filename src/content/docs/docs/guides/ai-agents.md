@@ -68,7 +68,7 @@ the way to show its own art.
 - Never use `io`, `os`, `ffi`, `debug`, `require`, `package`, `load*`,
   `dofile`, `getfenv`, `setfenv`, `_G`, `_ENV`, `getmetatable`, `jit`, `rawset`,
   `collectgarbage`, `newproxy`, `module`, the game loader's `LOADED`, `OLDLOADED`, `TEMP_LOADED`, `REGISTERED`, `import`, `register`, `importGameSpecific`, `loadTemp`, `reloadPackages`, `reloadPackage`, `unloadPackage`, `addPackage`, `loadDataFile`, `registerOnReload`, `createTempLoadedTable`, `destroyTempLoadedTable`, `hasTempLoadedTable`, `popTempClassesTable`,
-  `__ecFeatures`, `__ecFeatureRuntime` or `__ecFeatureWrites`, and never try to reach them
+  `__ecFeatures`, `__ecFeatureRuntime`, `__ecFeatureWrites` or `__ecFeatureDebug`, and never try to reach them
   another way: not as fields (`x.io`, `x["os"]`), not through game modules,
   metatables or names built from strings. Log with `ctx.log`.
 - The restricted environment catches mistakes; the signing review is the
