@@ -15,7 +15,7 @@ export default defineConfig({
       logo: { src: './src/assets/docs/brand-icon.png', alt: 'Extra Cover' },
       favicon: '/favicon.svg',
       disable404Route: true,
-      customCss: ['./src/styles/docs.css'],
+      customCss: ['@fontsource-variable/inter', '@fontsource-variable/jetbrains-mono', './src/styles/docs.css'],
       social: [
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/zfvrW5uDj9' },
         { icon: 'github', label: 'Extra Cover downloads', href: 'https://github.com/officialasit/extracover-releases' },

@@ -1,7 +1,6 @@
 ---
 title: Extra Cover SDK
 description: Build features for Cricket 26. Write Lua, test it without the game, try it in yours, and publish it on GameBanana under your own name.
-template: splash
 hero:
   tagline: Build features for Cricket 26. Write Lua, test it without the game, try it in yours, and publish it on GameBanana under your own name.
   actions:
@@ -14,14 +13,6 @@ hero:
 ---
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
-import { Image } from 'astro:assets';
-import bannerDark from '../../../assets/docs/extra-cover-banner-dark-1280.webp';
-import bannerLight from '../../../assets/docs/extra-cover-banner-light-1280.webp';
-
-<div class="ec-banner not-content">
-  <Image src={bannerDark} alt="Extra Cover: software for Cricket 26" class="light:sl-hidden" widths={[640, 1280]} sizes="(min-width: 72rem) 64rem, 100vw" />
-  <Image src={bannerLight} alt="Extra Cover: software for Cricket 26" class="dark:sl-hidden" widths={[640, 1280]} sizes="(min-width: 72rem) 64rem, 100vw" />
-</div>
 
 A **feature** is a small piece of Lua that runs inside Cricket 26 from game
 functions you choose: a new HUD behaviour, a camera tweak, a gameplay rule. You
