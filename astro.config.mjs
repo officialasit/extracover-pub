@@ -21,7 +21,7 @@ export default defineConfig({
         { icon: 'github', label: 'Extra Cover downloads', href: 'https://github.com/officialasit/extracover-releases' },
       ],
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
-      expressiveCode: { themes: ['github-dark-default', 'github-light-default'], styleOverrides: { borderRadius: '8px' }, defaultProps: { wrap: true } },
+      expressiveCode: { themes: ['github-dark-default', 'github-light-default'], styleOverrides: { borderRadius: '8px', frames: { shadowColor: 'transparent' } }, defaultProps: { wrap: true } },
       sidebar: [
         { label: 'Start here', items: [
           { label: 'Overview', link: '/docs/' },

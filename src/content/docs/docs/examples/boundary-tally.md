@@ -1,5 +1,5 @@
 ---
-title: "Boundary Tally (example)"
+title: "Boundary Tally"
 description: "Shows: game events (hooks.json events, onGameEvent), saved data (\"store\": true, ctx.store) and a setting players can change (controls)."
 sidebar:
   order: 1

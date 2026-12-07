@@ -1,5 +1,5 @@
 ---
-title: "Over Pace (example)"
+title: "Over Pace"
 description: "Shows: one feature over several game files (more in hooks.json)."
 sidebar:
   order: 3

@@ -87,8 +87,8 @@ function render(secs, { keepFirst = false, base = null } = {}) {
 }
 
 const pages = [];   // { url, file, title, description, order, body, sources: [{ file, anchors }] }
-function page(url, { title, description, order, body, sources = [], from }) {
-  pages.push({ url, title, description, order, body, sources, from });
+function page(url, { title, description, order, body, sources = [], from, sidebarLabel }) {
+  pages.push({ url, title, description, order, body, sources, from, sidebarLabel });
 }
 const anchorsOf = (secs) => secs.map((s) => slug(s.text));
 const firstParagraph = (md) => {
@@ -193,13 +193,13 @@ ${rows}
 {
   const list = read('examples/README.md');
   const all = sections(list);
-  page('examples', { title: 'Examples', order: 0, from: 'examples/README.md', body: render(all, { base: 1 }), sources: [{ file: 'examples/', anchors: [''] }, { file: 'examples/README.md', anchors: [''] }] });
+  page('examples', { title: 'Examples', sidebarLabel: 'All examples', order: 0, from: 'examples/README.md', body: render(all, { base: 1 }), sources: [{ file: 'examples/', anchors: [''] }, { file: 'examples/README.md', anchors: [''] }] });
   const dirs = fs.readdirSync(path.join(SDK, 'examples'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
   dirs.forEach((name, i) => {
     const dir = `examples/${name}`;
     const readme = read(`${dir}/README.md`);
     const secs = sections(readme);
-    const title = secs.find((s) => s.level === 1)?.text || name;
+    const title = (secs.find((s) => s.level === 1)?.text || name).replace(/\s*\(example\)\s*$/i, '');
     const files = [];
     const walk = (rel) => {
       for (const e of fs.readdirSync(path.join(SDK, dir, rel), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -312,7 +312,7 @@ for (const pg of pages) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const description = pg.description || firstParagraph(pg.body) || pg.title;
   const body = pg.body.replace(/^\s*<picture>[\s\S]*?<\/picture>\s*/m, '');
-  fs.writeFileSync(file, `---\ntitle: ${yaml(pg.title)}\ndescription: ${yaml(description)}\nsidebar:\n  order: ${pg.order}\n---\n\n${NOTE(pg.from)}\n\n${body}`);
+  fs.writeFileSync(file, `---\ntitle: ${yaml(pg.title)}\ndescription: ${yaml(description)}\nsidebar:\n  order: ${pg.order}${pg.sidebarLabel ? `\n  label: ${yaml(pg.sidebarLabel)}` : ''}\n---\n\n${NOTE(pg.from)}\n\n${body}`);
 }
 console.log(`sync-sdk-docs: ${pages.length} pages from ${SDK}`);
 for (const w of warnings) console.log(`  note: ${w}`);

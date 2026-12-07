@@ -1,5 +1,5 @@
 ---
-title: "Corner Tally (example)"
+title: "Corner Tally"
 description: "Shows: drawing on screen (\"overlay\": true, draw(canvas, dt)), from game events, with a setting for how long it stays."
 sidebar:
   order: 2

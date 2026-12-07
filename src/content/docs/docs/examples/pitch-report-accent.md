@@ -1,5 +1,5 @@
 ---
-title: "Pitch Report Accent (example)"
+title: "Pitch Report Accent"
 description: "Shows: a feature made only of UI edits (ui.json, no hooks.json, no Lua). It recolours the pitch report's header and makes its title semi-bold."
 sidebar:
   order: 4

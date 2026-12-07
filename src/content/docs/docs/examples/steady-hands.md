@@ -1,5 +1,5 @@
 ---
-title: "Steady Hands (example)"
+title: "Steady Hands"
 description: "Shows: changing what the game does (prefix and postfix hooks) and a slider players can change (controls)."
 sidebar:
   order: 7
