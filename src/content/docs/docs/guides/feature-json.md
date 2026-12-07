@@ -74,6 +74,26 @@ found the first time the game uses it). In tests, `f.sounds()` lists what
 your feature asked to play; time there moves with the `dt` you pass
 `f.update`.
 
+`ctx.sound.stop(name, fade)` stops the copies of that sound **your feature**
+started (`name` nil: all of them), fading over `fade` seconds (0-5, default
+0.3). It never stops the game's own copy of a sound. `ctx.sound.isPlaying(name)`
+says whether any copy of it is playing, the game's included. Extra Cover stops
+your sounds at a reset, when the feature switches off, and when it leaves a
+match it may run in, so a loop you start cannot outlive the match.
+
+```lua
+local snd
+function M.setup(ctx) snd = ctx.sound end
+function M.onGameEvent(name)
+  if name == "BoundaryCrossEvent" and not snd.isPlaying("Select") then snd.play("Select") end
+end
+function M.reset() snd.stop() end   -- optional: Extra Cover stops them at a reset too
+```
+
+In tests, `f.playing()` lists your sounds still playing, `f.finishSound(name)`
+ends one as the game would, and `f.gameSound(name, true)` pretends the game is
+playing a sound of its own.
+
 ## Settings players can change
 
 Each entry in `controls` names a setting and how Extra Cover shows it. The
