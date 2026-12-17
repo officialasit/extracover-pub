@@ -72,7 +72,7 @@ const urls = siteUrls(Astro.site);
       <article class="guide-body">
         <section id="basic-counts" aria-labelledby="basic-title">
           <h2 id="basic-title">1. Anonymous counts (always sent)</h2>
-          <p>To know how many people use Extra Cover and whether mods install properly, every copy sends a few anonymous counts. You can’t switch these off, because without them we can’t tell whether 50 or 5,000 people use the app. Most desktop software works this way (compare Windows’ “required diagnostic data”).</p>
+          <p>To know how many people use Extra Cover and whether it works for them, every copy sends a few anonymous counts. You can’t switch these off, because without them we can’t tell whether 50 or 5,000 people use the app. Most desktop software works this way (compare Windows’ “required diagnostic data”).</p>
           <div class="privacy-table-wrap">
             <table class="privacy-table">
               <thead><tr><th scope="col">Count</th><th scope="col">When</th><th scope="col">What it carries</th></tr></thead>
@@ -80,11 +80,20 @@ const urls = siteUrls(Astro.site);
                 <tr><td>Installed</td><td>Once, the first time Extra Cover runs</td><td>Nothing beyond the details below</td></tr>
                 <tr><td>Set up</td><td>Once, when Extra Cover first finds the game</td><td>Whether it was found automatically or picked by hand</td></tr>
                 <tr><td>First mod</td><td>Once, the first time a mod is installed into the game</td><td>Roughly how long after installing Extra Cover (same day, 1–7, 8–30 or 30+ days)</td></tr>
-                <tr><td>Active this week</td><td>At most once a week</td><td>How long Extra Cover has been installed (0, 1, 2–7, 8–14, 15–30, 31–60, 61–90, 91–180 or 180+ days); the month it was installed (such as “2026-11”); whether the game is set up; rough numbers (0, 1, 2–5, 6–20, 21+) of mods in your library and in the game; whether any mod in the game came from GameBanana (yes/no); and, since the last weekly count, rough numbers of mod installs that worked and failed, the commonest reason a mod install failed (such as “the game is running”), and how many times Extra Cover crashed</td></tr>
-                <tr><td>Active this month</td><td>At most once a month</td><td>Install age and install month, as above</td></tr>
+                <tr><td>How you heard about us</td><td>Once, only if you answer that optional question at the end of setup</td><td>The answer you picked (such as “YouTube”)</td></tr>
+                <tr><td>Active this week</td><td>At most once a week</td><td>The list below</td></tr>
+                <tr><td>Active this month</td><td>At most once a month</td><td>Install age and install month, as below, and how you heard about us, if you answered</td></tr>
               </tbody>
             </table>
           </div>
+          <p><strong>The weekly count</strong> carries:</p>
+          <ul class="privacy-list">
+            <li>how long Extra Cover has been installed (0, 1, 2–7, 8–14, 15–30, 31–60, 61–90, 91–180 or 180+ days) and the month it was installed (such as “2026-11”);</li>
+            <li>whether the game is set up, whether it is the Steam or Xbox version, and the game’s public version number;</li>
+            <li>rough numbers (0, 1, 2–5, 6–20, 21+) of mods in your library and in the game, whether any mod in the game came from GameBanana, and which kinds of mod they are (such as “camera” or “stadium”), never which mods;</li>
+            <li>since the last weekly count, rough numbers of mod installs and community downloads that worked and failed, the commonest reason for each (such as “the game is running”), the kind of mod that failed to install most, and how many times Extra Cover crashed;</li>
+            <li>for the last week you used Extra Cover, on how many days (0, 1, 2–3, 4–5 or 6–7) you opened it, and on how many it saw Cricket 26 running with a mod installed. It only looks while Extra Cover is open, and the dates stay on your PC.</li>
+          </ul>
           <p>Each count also carries Extra Cover’s version, your Windows version and your language setting (such as <code>en-IN</code>), and is stored with an approximate location (see section 4). Each count gets a random number made fresh for it alone, so counts carry no ID that ties them to each other or to you.</p>
         </section>
 
@@ -95,7 +104,7 @@ const urls = siteUrls(Astro.site);
             <li>a <strong>random ID</strong> made on your PC when you click Accept. It is not based on your PC, Windows, Steam or any account, and it lets us see how the same copy of Extra Cover is used over time;</li>
             <li>events such as “Extra Cover was opened”, “it was updated from version X to Y”, the steps of setup, “a mod was installed”, “a mod was removed”, “a profile was switched”, “the community page was opened”, “a search found 2–5 mods” or “a setting was changed” (which setting, and on/off or the option picked), with rough numbers;</li>
             <li>for community mods, the mod’s public GameBanana number and where in the app you found it (such as “Trending now”);</li>
-            <li>when an install fails, a fixed reason (such as “the game is running”), never the error text;</li>
+            <li>what kind of mod was installed or failed (such as “camera”), and when an install fails, a fixed reason (such as “the game is running”), never the error text;</li>
             <li>errors and crashes, with names, file paths and quoted text removed before they leave your PC (at most 5 a session).</li>
           </ul>
           <p>Extra Cover works the same whichever you pick. You can change your answer, see your ID, or reset it in <strong>Settings → Privacy</strong>. Turning sharing off deletes the ID from your PC; resetting it starts a new one. Data already sent stays under the old ID: to have it deleted, send us the ID (Settings shows it once after you turn sharing off or reset it).</p>
