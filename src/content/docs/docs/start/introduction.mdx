@@ -34,11 +34,11 @@ share one game file.
 | File | What it says |
 |---|---|
 | `feature.json` | Its id, name, version and author, settings, where it may run, and the capabilities it opts into. |
-| `hooks.json` | The game file and functions it runs from, the game events it hears, the game fields it may set. |
-| `src/feature.lua` | The module Extra Cover calls: `setup`, `update`, `onEvent`, `prefix`, `postfix`, `reset`. |
+| `hooks.json` | The game file and functions it runs from, the match moments and game events it hears, the game fields it may set. |
+| `src/feature.lua` | The module Extra Cover calls: `setup`, `update`, `onHook`, `onMoment`, `prefix`, `postfix`, `reset`. |
 | `test/*_test.lua` | Tests that run your module against a pretend game. |
 | `ui.json` | Optional edits to the game's own screens. |
-| `data/` | Optional files your feature brings: text, JSON, PNG pictures. |
+| `data/` | Optional files your feature brings: text, JSON, PNG pictures, WAV sounds. |
 
 ## From your folder to players
 

@@ -24,8 +24,8 @@ every other mod.
 
 <CardGrid>
   <Card title="React to the match" icon="rocket">
-    Run as the game runs, hear deliveries, boundaries and wickets, and keep
-    match state of your own.
+    Sixteen match moments by name, from the toss to the last ball, the score
+    and the players on the field.
   </Card>
   <Card title="Change what the game does" icon="setting">
     `prefix` and `postfix` hooks give a game function new arguments, skip it,
@@ -40,12 +40,16 @@ every other mod.
     sessions, files of your own.
   </Card>
   <Card title="Pictures and sounds" icon="seti:image">
-    Make pictures from pixels or the PNGs you ship, and play the game's own
-    sounds.
+    Ship your own sounds and PNGs, make pictures from pixels, and play the
+    game's own sounds.
+  </Card>
+  <Card title="Controller and camera" icon="puzzle">
+    React to buttons, the D-pad and sticks, add a page to the pause menu, and
+    take a camera shot or slow motion while the ball is dead.
   </Card>
   <Card title="Test without the game" icon="approve-check">
-    Your feature and its tests run against a pretend game, in the same
-    restricted environment Extra Cover uses.
+    Your feature and its tests run against a pretend game, and a scripted
+    match shows what it draws at each step.
   </Card>
 </CardGrid>
 
@@ -59,7 +63,9 @@ every other mod.
 - **Reviewed before players get it.** Every signed feature is read by a person.
   In the game, a feature that errors or runs too long switches itself off.
 - **Works with other mods.** Several features, cameras and gameplay packs share
-  one game file.
+  one game file, and Extra Cover tells the player when two would get in each
+  other's way.
+- **Old features keep working.** Names may improve; the old ones stay.
 - **Your credit.** You publish on GameBanana yourself; Extra Cover shows your
   name on every install.
 
@@ -70,6 +76,7 @@ every other mod.
   <LinkCard title="Finding hook points" href="./guides/finding-hooks/" description="Read the game's scripts and pick the functions to hook." />
   <LinkCard title="The ctx API" href="./reference/ctx/" description="Settings, log, store, files, pictures, game fields and more." />
   <LinkCard title="Examples" href="./examples/" description="Small, complete features to start from." />
-  <LinkCard title="Porting an existing mod" href="./guides/porting/" description="Turn a Lua mod into a feature that survives updates." />
+  <LinkCard title="Can my mod be ported?" href="./guides/can-it-port/" description="A self-check that says what fits and what is missing." />
+  <LinkCard title="Troubleshooting" href="./guides/troubleshooting/" description="When a feature does not install, run or show." />
   <LinkCard title="Working with AI agents" href="./guides/ai-agents/" description="Let Claude, Codex or any coding agent drive the workflow." />
 </CardGrid>

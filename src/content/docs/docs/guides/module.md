@@ -1,6 +1,6 @@
 ---
 title: "Writing the module"
-description: "The Lua module Extra Cover calls: setup, update, onEvent, prefix and postfix, and the rules your code follows."
+description: "The Lua module Extra Cover calls: setup, update, onHook, onMoment, prefix and postfix, and the rules your code follows."
 sidebar:
   order: 4
 ---
@@ -15,10 +15,11 @@ sidebar:
 |---|---|
 | `setup(ctx)` | Once, when the game loads the file. |
 | `update(dt, ...)` | From each `update` hook. `dt`: seconds since the previous update call (0 the first time); `...`: the game function's own arguments, e.g. `self`. |
-| `onEvent(name, ...)` | From each `event` hook. |
+| `onHook(name, ...)` | From each `event` hook. |
 | `reset()` | Before a hook marked `reset`. |
 | `prefix(name, ...)` | From a `prefix` hook, before the game function. |
 | `postfix(name, results, ...)` | From a `postfix` hook, after it. `results` is a copy of what it returned (`results.n` values). |
+| `line(name, ...)` | From a line hook, at its line: its event, then its `locals` (see *Line hooks*). |
 
 `ctx`: `id`, `version`, `settings` (from `feature.json`), `log(text)`.
 `log` writes to `%TEMP%\extracover-feature-<id>.log`: up to 2,000 lines per
@@ -40,6 +41,31 @@ not act in (see `runsIn`): the game function behaves exactly as it would
 without the feature. The signing review reads every `prefix` and `postfix`
 closely, so keep them small and explain them in your description.
 
+### Holding the game in a step
+
+To keep the game where it is for a few seconds (a walk-off while your scene
+plays, a screen that should stay up), hook the step's update with `hold`:
+
+```json
+{ "target": "WalkOffState.update", "when": "before", "call": "hold", "event": "walkOff", "max": 8 }
+```
+
+```lua
+function M.hold(name, self)
+  if name == "walkOff" and scene.playing then return "hold" end   -- nothing: the game goes on
+end
+```
+
+While `hold` answers `"hold"` the game function does not run, so the step
+waits. `max` (0.5-60 seconds) is required, and it is Extra Cover's limit, not
+yours: past it the game goes on whatever you answer, so a mistake can never
+freeze a match. An error, or a feature switched off, lets the game go too. Let
+go yourself long before `max`. Hold only a function that waits: if the game
+needs it for anything else (timers, the player's input), that stops as well. In
+tests, `f.holding("walkOff")` says whether the game would be held. Check what the game
+passes by its fields, never with `type(self) == "table"`: in the game `type()`
+names an object's class ([Porting an existing mod](../porting/)).
+
 ## Code rules
 
 - **Not available** (they read as `nil`): `io`, `os`, `ffi`, `debug`,
@@ -48,6 +74,7 @@ closely, so keep them small and explain them in your description.
   `newproxy`, `module`, and the game loader's tables and functions (`LOADED`,
   `REGISTERED`, `import`, ...: the full list is in [Project layout](../../reference/project-layout/)).
   Don't reach them another way either (`x.io`, `x["os"]`): `check` refuses it.
+  A key in a table you build (`{ debug = true }`) is your own field and fine.
 - **Game modules are read-only.** A module a game file imports (such as
   `sidehelper`) reaches your code as a read-only view: read its values and
   call its functions, never change it.
@@ -60,8 +87,18 @@ closely, so keep them small and explain them in your description.
 - **State per match.** Keep it in your own tables and clear it in `reset()`.
   Never hold a game object after its match.
 - **Errors switch you off.** Each call runs protected. After 25 errors the
-  feature is off until the next `reset`. A feature that fails to load leaves
+  feature is off until the next `reset`. A hook marked `optional` counts its
+  own errors instead: 25 switch off only that hook, and the rest keeps running. A feature that fails to load leaves
   the game file as it was.
+- **What no guard catches.** The protection covers Lua errors. A call into
+  the game's own code at a moment it does not expect (asking for the next
+  batter before the innings exists, an object the game has freed) can make the
+  game itself abort: it closes with an error, and nothing in your feature or in
+  Extra Cover gets a say first. Call the game only in the states it calls
+  itself in (the hook's own moment is the safest), and test those states (the
+  lifecycle check drives the match phases; traces bring real ones). After such
+  a crash Extra Cover tells the player what it changed last before it, with one
+  click to turn that off.
 - **Plain Lua text.** One file, at most 1 MB, no `#` first line and no byte 27
   (ESC: write `"\27"` in a string). Extra Cover compiles it with the game's
   LuaJIT version (2.1).

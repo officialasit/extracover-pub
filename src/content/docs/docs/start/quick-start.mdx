@@ -50,7 +50,13 @@ ec-feature build
 
 <Aside type="tip" title="One command for all of it">
 `ec-feature dev` builds, hands the pack to Extra Cover and shows the feature's
-log as it grows. Run it again after each change.
+log as it grows. Changes you save in `src/` reach the running game by
+themselves.
+</Aside>
+
+<Aside type="tip" title="Start from something that works">
+`ec-feature init my-feature --from corner-tally` starts from an
+[example](../../examples/), its tests included.
 </Aside>
 
 ## A feature in one screen
@@ -68,7 +74,7 @@ end
 
 function M.reset() match = {} end           -- before a hook marked "reset" (a new match)
 
-function M.onEvent(name, ...)               -- from an "event" hook
+function M.onHook(name, ...)                -- from an "event" hook
   if name == "matchStart" then log("match started") end
 end
 

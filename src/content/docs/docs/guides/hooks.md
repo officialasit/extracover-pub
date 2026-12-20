@@ -10,13 +10,61 @@ sidebar:
 | Field | Required | Rule |
 |---|---|---|
 | `file` | yes | One game Lua file, as its path in the game's gameplay scripts: `a-z`, `0-9`, `_` and `/`, ending `.lua`, at most 120 characters. |
-| `anchors` | no | Up to 8 `{ "line", "count" }`. `line` is text copied from the game file (one line, up to 160 characters); `count` is how many times it occurs there (1–64). The decompiler's numbered names (`var_10_3`, `arg_5_1`, `iter_2_0`) are ignored when matching, since updates renumber them. If a game update changes the line itself, Extra Cover says your feature needs an update instead of installing it. |
-| `hooks` | yes | 1–16 hooks, below. |
-| `more` | no | Up to 3 further game files, each `{ "file", "anchors", "hooks" }` with the same rules. Each file appears once, and all files together hold at most 16 hooks. |
+| `anchors` | no | Up to 8 `{ "line", "count" }`. `line` is text copied from the game file (one line or part of one, up to 160 characters; it is found anywhere in the file, so a long signature needs only its distinctive start); `count` is how many times it occurs there (1–64). The decompiler's numbered names (`var_10_3`, `arg_5_1`, `iter_2_0`) are ignored when matching, since updates renumber them. If a game update changes the line itself, Extra Cover says your feature needs an update instead of installing it. |
+| `hooks` | yes | 1–48 hooks, below (may be empty, or left out, when the file has line hooks). |
+| `lines` | no | 1–16 line hooks: calls to your code at one line **inside** a game function (see *Line hooks*). |
+| `alsoFiles` | no | Up to 11 further game files (12 in all), each `{ "file", "anchors", "hooks", "lines" }` with the same rules. Each file appears once, and all files together hold at most 48 hooks and 16 line hooks. |
 | `events` | no | Up to 32 game event names, each once (see *Game events*). |
-| `props` | no | Up to 4 game view model classes, each `{ "file", "class", "add" }`, to show your own values on screen (see *Showing your values in the game's UI*). |
+| `props` | no | Up to 8 game view model classes, each `{ "file", "class", "add" }`, to show your own values on screen (see *Showing your values in the game's UI*). |
+
+## Match moments
+
+The simplest way to react to the match: name the moments in `moments` and
+Extra Cover calls `onMoment(name)` when each happens:
+
+```json
+"moments": ["boundary", "wicket"]
+```
+
+```lua
+function M.onMoment(name)
+  if name == "boundary" then tally.boundaries = tally.boundaries + 1 end
+end
+```
+
+| Moment | When |
+|---|---|
+| `toss` | the toss is decided |
+| `innings` | an innings starts |
+| `ball` | a ball starts (the bowler at the mark) |
+| `release` | the bowler lets the ball go |
+| `shot` | bat on ball |
+| `noBall` | a no-ball |
+| `wide` | a wide |
+| `appeal` | an appeal |
+| `boundary` | the ball crosses the rope (four or six) |
+| `wicket` | a wicket falls |
+| `ballDead` | the ball is dead |
+| `over` | an over is completed |
+| `newBatter` | a new batter comes in |
+| `bowlerChange` | the bowler changes |
+| `replay` | the game queues a replay |
+| `matchEnd` | the match ends |
+
+Extra Cover keeps the link from each moment to the game's own events. When a
+game update renames an event, Extra Cover follows it and your feature needs
+no change. `onMoment` gets nothing from the game, so there is nothing to keep
+by mistake. A moment comes each time the game raises it (a replay may bring
+some again): if you want once a ball, keep your own flag and clear it at
+`ball`. With hooks elsewhere, moments need nothing more; a feature that only
+hears moments names `listeners/vibration/vibration_listener.lua` as its file
+with `hooks: []`. In tests, `f.moment("boundary")`. Seen in a match: all but
+`toss`, `innings` and `matchEnd`.
 
 ## Game events
+
+When you need what the game passes with an event (who bowled, where the ball
+went), use the game's events directly:
 
 Many things in a match reach the game's own code as named events:
 `BowlingStartEvent`, `BowlingReleaseEvent`, `BatStrikeEvent`,
@@ -38,7 +86,7 @@ match. The signing review checks this.
 ## Several game files
 
 When a feature needs hooks in more than one game file, list the others in
-`more`. It is still **one** feature: one copy of your module, set up once,
+`alsoFiles`. It is still **one** feature: one copy of your module, set up once,
 with one `settings`, one error count and one log, whichever of its files the
 game loads first. Every name your code reads (a game class such as
 `Radar`, a helper the game defines) is looked up in each of its files in
@@ -51,12 +99,77 @@ A hook:
 |---|---|
 | `target` | The game function, as `Name.function` (up to four parts, e.g. `Name.part.function`). It must be defined exactly once in the file, as `function Name.fn(`, `function Name:fn(` or `Name.fn = function(`. |
 | `when` | `"before"` or `"after"` the game's own function runs. The game function runs and its return values are kept, unless a `prefix` or `postfix` hook changes that. |
-| `call` | `"update"`: calls `update(dt, ...)`. `"event"`: calls `onEvent(event, ...)`. `"prefix"` (with `when: "before"`): calls `prefix(event, ...)`, which may change the call. `"postfix"` (with `when: "after"`): calls `postfix(event, results, ...)`, which may change the results. See *Changing what the game does* below. |
+| `call` | `"update"`: calls `update(dt, ...)`. `"event"`: calls `onHook(event, ...)`. `"prefix"` (with `when: "before"`): calls `prefix(event, ...)`, which may change the call. `"postfix"` (with `when: "after"`): calls `postfix(event, results, ...)`, which may change the results. See *Changing what the game does* below. |
 | `event` | For `event`, `prefix` and `postfix` hooks: a name of letters and digits, passed to your function so one function can serve several hooks. |
 | `reset` | Optional `true`: call `reset()` first (put it on the hook that starts a match). |
-| `optional` | Optional `true`: if a game update removes this function, leave this hook out and keep the rest of the feature working, instead of the whole feature needing an update. |
+| `optional` | Optional `true`: the feature works without this hook. If a game update removes its function, the hook is left out and the rest of the feature keeps working, instead of the whole feature needing an update. Its errors are its own: 25 switch off only this hook until the next match, where any other hook's errors count for the whole feature. |
+| `runsIn` | Optional `"anywhere"`: this hook also runs outside an ordinary offline match, in menus, the front end and while a match is set up. If it changes play, ask `ctx.offline(matchInData)` first. It runs in every mode, online included, players are told so, and the review reads it closely. |
 
 The same target can be hooked once `before` and once `after`.
+
+## Line hooks
+
+A hook runs before or after a **whole** game function. When what you need
+happens in the middle of one (a value the game works out and then uses, a
+step in a `local function`, a flag it sets and never shows), hook that
+**line** instead:
+
+```json
+"lines": [
+  {
+    "at": "local var_4_8 = arg_4_2:getOffer()",
+    "side": "after",
+    "target": "CareerOffer.respond",
+    "locals": ["var_4_8", "arg_4_1"],
+    "event": "offer"
+  }
+]
+```
+
+| Field | Rule |
+|---|---|
+| `at` | Text of one line of the game file (1–160 characters, may be part of the line). The numbers in numbered names are ignored when matching, their kind is not: `var_4_8` matches any `var_N_M`, never an `arg_`. A name written twice must be the same local both times. It matches whole words at its ends: `score = 1` is not found in `highscore = 10`. |
+| `side` | `"before"` or `"after"` that line. |
+| `target` | Optional. The function the line is in, named as for hooks. With it, `at` must be found exactly once **inside that function**; without it, exactly once in the whole file (how a line in a `local function`, which has no name you can target, is reached). |
+| `locals` | Up to 8 numbered names (`var_4_8`, `arg_4_1`, `iter_2_0`) your code gets, in this order. Each must appear in `at`, or be an argument of the `target` (`arg_N_K`: K is its position, 0 first). Nothing else: your code sees only what the line itself uses. |
+| `event` | A name of letters and digits, passed first so one `line` function can serve several line hooks. |
+| `canReturn` | Optional `true`: `line` may also answer `"return"` and end the function there. Needs a `target`, and the line must be in the target itself, not in a function written inside it. |
+| `optional`, `runsIn` | As for hooks. |
+
+Your module's `line(name, ...)` gets the event and the locals, and answers:
+
+| Return | Effect |
+|---|---|
+| nothing | The game carries on as it would without you. |
+| `"set", v1, v2, ...` | The listed locals get these values, in order (only as many as you give). |
+| `"return", r1, ...` | Only with `canReturn`: the function returns these values now. |
+
+Anything else, an error, a feature switched off, or a match the feature may
+not act in: the game carries on as stock. To flip one flag the game sets,
+hook the line that sets it, `after`, and answer `"set", true`.
+
+What to know:
+
+- `before` a line that declares a local (`local var_4_8 = ...`) is refused
+  for that local: it does not exist yet. Use `after`.
+- The numbers in names change between game builds; Extra Cover finds the
+  line with them ignored and maps your locals by their position on it, so a
+  renumbering alone changes nothing. If the line itself changes, the feature
+  needs an update (or the line hook is left out, if `optional`).
+- Hook a line where a statement ends (`after`) or starts (`before`): not
+  after a `return`, `break` or `goto`, not after a line that runs on (ends in
+  `{`, `(`, `,`, `=`, an operator, `and`/`or`), and not before a line that
+  continues the one above. These are refused with the reason; anything else
+  Lua will not take fails to compile. `ec-feature check` compiles your game's file with every
+  line hook in it and tells you, and prints where each one landed and what
+  your locals are called in your game.
+- Extra Cover adds one line of its own code at the hooked line, never yours,
+  and no line moves. The signing review reads every answer `line` gives,
+  most closely `"return"`.
+
+A complete feature with a line hook and its tests:
+[examples/extra-reviews](../../examples/extra-reviews/). When `check` refuses a line
+hook, [Troubleshooting](../troubleshooting/) says what each reason means.
 
 ## Showing your values in the game's UI
 
@@ -88,6 +201,28 @@ screen updates as it does for the game's own. It returns `false` and a reason
 otherwise. In ui.json, bind it like the game's own: `Text="{Binding EcWindNote}"`.
 In tests, `f.viewModel("NVMPitchCondition")` makes a pretend view model of
 that class. See `examples/pitch-wind-note`.
+
+[Changing a game screen](../changing-screens/) walks through all of it with
+an example.
+
+### Which screen shows which view model: `ec-feature screens`
+
+```
+ec-feature screens                      # every screen the game opens, with its view model
+ec-feature screens prematchhud          # one screen: what it offers to bind, its controls
+ec-feature screens NVMPitchCondition    # one view model: its properties, where it is shown
+```
+
+It reads your `game/lua` (and `game/xaml`, from `ec-feature game pull`): the
+screens the game opens and the view model each gets, every property with its
+type (text, true/false, number, picture, list, or another view model, shown
+nested), and with the XAML the controls a screen is made of, the view model
+each control is given (its `DataContext`) and any binding that names a
+property its view model does not have. It ends with the classes `props` can
+add to and a ready `props` line. A view model built into the game's own code
+(the in-match score HUD's, for one) is said to be one: its properties are not
+in `game/lua`, and `props` cannot add to it. Inside list templates and styles
+the data is each list item, so those bindings are not checked.
 
 In the game, `type(x)` on a game object (a class or view model) gives its
 class name, not `"table"`; `rawtype(x)` gives the plain answer. The test

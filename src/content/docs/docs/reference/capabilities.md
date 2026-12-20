@@ -14,21 +14,33 @@ Players see the middle column before they install a feature. The signing review 
 | Capability | Players read: "This feature can…" | The review checks |
 |---|---|---|
 | `changes-play` | Change what the game does | Prefix/postfix hooks: read every answer they give |
-| `writes` | Change values inside the game that it lists | Every declared field: what it sets, and that it goes through ctx.game.set |
-| `imports` | Use more of the game's own code | Each game module it imports: what it calls there |
+| `holds` | Hold the game in a step for a few seconds | Each hold: what the player sees meanwhile, that it lets go by itself long before its max, and that the held function only waits (nothing else in the game needs it to run) |
+| `lines` | Change what the game does inside its functions | Every line hook: the locals it gets, every answer M.line gives, and each canReturn (it ends the game function early) |
+| `writes` | Change values inside the game that it lists | Every declared field: what it sets, on what, and that it goes through ctx.game.set (put back at reset) and no other way |
+| `imports` | Use more of the game's own code | Each game module it imports: what it calls there, and that nothing it calls writes files or runs programs |
 | `anywhere` | Also run in online, ranked and co-op matches | RunsIn "anywhere": confirm it cannot change play |
 | `outside-matches` | Run in menus, while a match is set up, and in online, ranked and co-op matches | Each hook marked runsIn "anywhere" runs in every mode: confirm it checks ctx.offline before changing play, and changes nothing in online, ranked or co-op matches |
 | `tune` | Change how the game looks (lighting, weather visuals, menu labels) | Every tuned value: it applies in every mode, online included, so it must only change looks |
-| `events` | Hear match moments (deliveries, boundaries, wickets) | OnGameEvent keeps no game object after it returns |
-| `overlay` | Draw on screen during matches | Stays small, readable and clear of the score bar |
-| `ui` | Change the game's interface | Read every UI edit's text |
-| `props` | Show its own values on the game's screens | What it puts in each property is short and plain |
-| `pictures` | Make pictures to show on screen | What it renders or reads back, and that it frees what it makes |
-| `sound` | Play the game's own sounds | Never over commentary, never every frame |
+| `events` | Hear match moments (deliveries, boundaries, wickets) | OnGameEvent keeps no game object (event, gamers, players) after it returns, only numbers and text |
+| `moments` | Hear match moments (deliveries, boundaries, wickets) | What it does at each moment is plain to the player (it gets no game object, so it can keep none) |
+| `overlay` | Draw on screen during matches | Stays small, readable and clear of the score bar, never covers the play, and keeps no canvas after draw() |
+| `images` | Show pictures on screen during matches | Every picture it shows: the game's own UI textures by name, or pictures it made; nothing that passes for the game's own screens or adverts |
+| `match` | Read the score and the players in the middle | Copes with any value of ctx.match.get() being nil (a game update can move one) |
+| `players` | See who is on the field, where they stand and where the ball is | Copes with nobody on the field and with any value being nil; what it shows gives no unfair help a player would object to |
+| `camera` | Move the camera for a few seconds between balls | Each shot: short, off the players and stands, never in place of a scene the game is showing (the host allows it only while the ball is dead) |
+| `time` | Slow the game down for a few seconds between balls | When it slows the game and for how long (the host allows it only while the ball is dead, and always puts the speed back) |
+| `input` | React to keys or controller buttons you press during matches | Each key or button it names: what it does is plain to the player, and it does not get in the way of the game's own use of that button |
+| `pad` | (nothing of its own: part of another line) | Each D-pad direction, stick or trigger it reads: it does not fight the game's own use of it (the left stick moves players, the right stick aims shots and spin) |
+| `ui` | Change the game's interface | Read every UI edit's text: it only changes how a screen looks, shows no game data it should not, and keeps the screen readable |
+| `props` | Show its own values on the game's screens | What it puts in each property is short and plain, and its UI edits use them sensibly |
+| `pictures` | Make pictures to show on screen | What it renders or reads back, that it frees what it makes, and that nothing it reads back leaves the game |
+| `sound` | Play the game's own sounds | When it plays them (at most 8 a second): never over commentary or the game's own cues, never every frame |
 | `controls` | Have settings you can change | The code is safe at every value a control allows |
-| `store` | Remember a few values between sessions | Nothing personal; copes with any value read back |
-| `files` | Keep files in its own folder | Nothing personal; copes with any file read back (players can edit them) |
+| `menu` | Add a page with its settings to the game's pause menu | OnSettings copes with a change at any moment of a match, not only between matches |
+| `text-controls` | (nothing of its own: part of another line) | Text a player types reaches the code: it is shown or compared, never used as code, a path or a pattern |
+| `store` | Remember a few values between sessions | Nothing personal; copes with any value read back (a player can edit the file) |
+| `files` | Keep files in its own folder | Nothing personal; copes with any file read back (players can edit or add them) |
 | `data` | Bring its own data files | Read every data file: no game content, nothing personal |
-| `own-sounds` | Play its own sounds in matches (in place of the local multiplayer side-swap sounds) | Listen to every sound: short, not too loud, never over commentary, nothing that passes for one of the game's own announcements |
+| `own-sounds` | Play its own sounds in matches | Listen to every sound: short, not too loud, never over commentary, nothing that passes for one of the game's own announcements |
 | `debug` | Show a debug panel while developer mode is on | Nothing in its debug rows a player should not see (it shows only in developer mode) |
 | `fast` | Run its code at full speed | Every loop is bounded and no call can run long: Extra Cover cannot stop a runaway loop in code the JIT compiles |

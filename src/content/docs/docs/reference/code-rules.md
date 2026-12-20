@@ -11,26 +11,36 @@ sidebar:
   `require`, `package`, `load`, `loadstring`, `loadfile`, `dofile`,
   `getfenv`, `setfenv`, `_G`, `_ENV`, `getmetatable`, `jit`, `rawset`,
   `collectgarbage`, `newproxy`, `module`, the game loader's `LOADED`, `OLDLOADED`, `TEMP_LOADED`, `REGISTERED`, `import`, `register`, `importGameSpecific`, `loadTemp`, `reloadPackages`, `reloadPackage`, `unloadPackage`, `addPackage`, `loadDataFile`, `registerOnReload`, `createTempLoadedTable`, `destroyTempLoadedTable`, `hasTempLoadedTable`, `popTempClassesTable`, and
-  Extra Cover's own `__ecFeatures`, `__ecFeatureRuntime`, `__ecFeatureWrites`, `__ecFeatureDebug`.
+  Extra Cover's own `__ecFeatures`, `__ecFeatureRuntime`, `__ecFeatureWrites`, `__ecFeatureDebug`, `__ecLines`.
 - As fields or `[" "]` keys, `check` also refuses `io`, `os`, `ffi`, `package`,
   `_G`, `_ENV`, `loadstring`, `loadfile`, `dofile`, `getfenv`, `setfenv`,
   `rawset`, `collectgarbage`, `newproxy`, `require`, `getmetatable`,
   `loadPackage`, `LOADED`, `OLDLOADED`, `TEMP_LOADED`, `REGISTERED`
   (`x.io`, `x["os"]`), and notes `.debug`, `.jit` and keys built at run time
   inside `[ ]` for the review.
+- A key in a table your code builds (`{ debug = true }`) is a field of that
+  table, not the global: it is judged like a field (`{ io = 1 }` refused,
+  `{ debug = true }` noted for the review, `{ load = 1 }` fine).
 - Game modules (the tables a game file `import`s, such as `sidehelper`) reach
   a feature read-only: their values and functions work, writes fail.
 - Lua 5.1 plus LuaJIT's `bit` library. No newer LuaJIT syntax.
 - One plain text file: no `#!` line, no byte 27 (write `"\27"`).
-- 25 errors switch the feature off until the next reset.
+- 25 errors switch the feature off until the next reset. An `optional`
+  hook's errors are its own: 25 switch off only that hook.
 - **Time.** Every call into your feature is timed. One call running past
   1 second is stopped, and the feature is off for the rest of the session
   (a reset does not bring it back). Using more than half of the game's time
   over 5 seconds does the same. Over 5%, the log says `slow:`; every minute
   it writes a `cost:` line (calls, milliseconds a second, the slowest call).
+  `ec-feature log` sums them up, and players see the same in your feature's
+  details: light, noticeable from 1% of the game's time, heavy from 5%.
   Your code runs without the JIT so a runaway loop can be stopped, unless
   `feature.json` says `"fast": true`. `ec-feature test` applies the same
-  1-second limit (`f.stopped()`).
+  limits (`f.stopped()`).
+- **Clashes.** Extra Cover tells a player, before installing, when your feature
+  shares something with one they have: the same button, a `prefix` (or
+  `postfix`, or `hold`) on the same function, the same line, a tuned value set
+  differently, or a camera shot for the same moment. Both can still run.
 - Two features may change the same game field: each one's value is put back
   in order, ending at the game's own.
 - Keep match state in the module's own tables and clear it in `reset()`.

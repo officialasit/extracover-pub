@@ -13,14 +13,22 @@ hooks.json          where it runs: game files, hooks, game events
 ui.json             optional: edits to the game's XAML (at most 1 MB)
 src/feature.lua     the feature: one Lua module (plain text)
 src/<name>.lua      optional modules, loaded with use("name") (up to 32; 1 MB of Lua in all)
-data/<name>         optional data files the pack brings, read with ctx.data (up to 32, 1048576 bytes in all)
+data/<name>         optional data files the pack brings, read with ctx.data (up to 64, 1048576 bytes in all beside its sounds)
 test/*_test.lua     tests, run by `ec-feature test`
+test/preview.lua    optional scenes for `ec-feature preview`: scene(name, fn) returns the loaded feature (overlay); screen(name, [file,] fn) returns a screen's values (ui.json)
 cover.png           optional cover picture (at most 768 KB)
 ```
 
-Commands: `ec-feature init <id> [folder] [--ui]` (`--ui`: a feature made only of UI edits), `check`, `test`, `build`, `submit`,
+Commands: `ec-feature init <id> [folder] [--ui | --from <example>]` (`--ui`: a feature made only of UI edits; `--from`: one of the [examples](../../examples/) under your own id, with your name and version to fill in), `listing [folder]` (the text for the feature's GameBanana page, also in `dist/listing.txt`), `add <module> [folder]` (copies a module of the SDK's library into `src/<module>.lua`, as your own source; `--list`), `check [folder] [--json]` (`--json`: one JSON object, each problem with its file and line), `test`, `preview [folder] [--shot <png>] [--background <png>] [--resolution WxH] [--frames N] [--trace <name> [--at N]] [--json]` (what `draw` puts on screen, without the game: [Previewing without the game](../../guides/preview/)), `build`, `submit`,
+`doctor [folder]` (what this computer is missing: LuaJIT and its version, Extra Cover, the game, developer mode, git, gh, `game/`; each with its fix),
 `ui-diff <file> <stock.xaml> <edited.xaml> [folder]`,
+`fixture [folder]` (`test/fixtures.lua` from the values `ctx.debug.inspect` wrote in the game; `--all`, `--only <labels>`, `--from <log>`),
+`trace [folder] [--name <name>] [--old] [--from <file>]` (`traces/<name>.trace` from the trace Extra Cover kept while you played in developer mode: each call that reached the feature, what the game passed and what it answered; `test` replays every trace in `traces/`, at most 20, and fails on an answer or error that differs; `test --replay-only` runs the traces alone, no test file, as the signing review does),
+`screens [name] [folder]` (the game's screens and their view models: what each offers to bind, its controls, and bindings that name nothing; `--all`),
+`find <name> [folder]` (search `game/lua`: a function's definition with the `target` to hook it, its calls and registrations, or an event's senders and listeners; `--events`, `--text`, `--all`),
 `game pull [folder] [--only <path,...>] [--lua-only | --xaml-only]` (your game's Lua, decompiled, into `game/lua` and its XAML into `game/xaml`, through the Extra Cover you have installed; `EC_APP` names its folder, `EC_GAME` the game's, if they are elsewhere),
-`dev [folder] [--no-open] [--no-watch]` (build, hand the pack to Extra Cover as a double-click would, then follow the feature's log live),
+`dev [folder] [--no-open] [--no-watch] [--no-reload] [--push]` (build, hand the pack to Extra Cover as a double-click would, then follow the feature's log live; while it runs, each save in `src/` that passes `check` is written to `%APPDATA%\Extra Cover\feature-dev\<id>.lua`, which an unsigned build in developer mode loads within a second of its next call, then runs `setup` again; `--push` writes it once and exits; signed features never reload),
+`docs [page] [--path]` (the SDK's docs from any folder: each page and where it is, or one page printed),
+`agents [folder]` (add or refresh `AGENTS.md`, instructions for coding agents, and `CLAUDE.md`, which loads it; notes below the last line of `AGENTS.md` are kept, and one of your own is never overwritten),
 `log [folder | --id <id>] [--lines N] [--grep text] [--no-app]` (follow the feature's log live: the last N lines (20) first, Extra Cover's lines about the feature merged in, errors and warnings coloured, a summary on Ctrl+C).
 LuaJIT is found on `PATH` or through `EC_LUAJIT`. With `game/` there, `check` tests `hooks.json` against `game/lua` and `ui.json` against `game/xaml` (or `EC_GAME_UI`).

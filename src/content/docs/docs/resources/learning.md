@@ -18,7 +18,7 @@ matters when your feature edits it (`ui.json`).
 | [Lua 5.1 Reference Manual](https://www.lua.org/manual/5.1/) | The exact language the game runs | The authority on syntax and the standard library. |
 | [Programming in Lua, 1st edition](https://www.lua.org/pil/contents.html) | Learning Lua properly: tables, closures, metatables, environments | Free to read online for personal use. Written for Lua 5.0; nearly all of it applies to 5.1. |
 | [LuaJIT extensions](https://luajit.org/extensions.html) | What LuaJIT adds to 5.1, mainly the `bit` library | That page documents the **newest** LuaJIT, including syntax the game's 2.1.0-beta3 does not understand (`&`, `\|`, `continue`, `!=`, ...). Use Lua 5.1 plus `bit`. `ffi` is not available to features. |
-| [Lua Language Server: annotations](https://luals.github.io/wiki/annotations/) | Autocomplete and type checks in your editor | The template ships `types/extracover.lua` (a `---@meta` file) and `.luarc.json` (`runtime.version: LuaJIT`), so VS Code with the Lua extension knows the feature API. |
+| [Lua Language Server: annotations](https://luals.github.io/wiki/annotations/) | Autocomplete and type checks in your editor | The template ships `types/extracover.lua` and `types/extracover-test.lua` (`---@meta` files) and `.luarc.json` (`runtime.version: LuaJIT`), so VS Code with the Lua extension knows the feature API and the test helpers. A folder made before them can copy both from the SDK's `template/types/`. |
 | [luacheck](https://github.com/lunarmodules/luacheck) | Finding unused variables, accidental globals and typos | Supports Lua 5.1 and LuaJIT. `ec-feature check` already enforces the feature rules; luacheck adds general code hygiene. |
 | [StyLua](https://github.com/JohnnyMorganz/StyLua) | Consistent formatting | Set `syntax = "LuaJIT"` in `stylua.toml` so it parses the game's dialect. |
 | [busted](https://github.com/lunarmodules/busted) | Larger unit-test suites for pure logic | Supports LuaJIT. For anything that touches the feature interface, `ec-feature test` is what matches Extra Cover. |
@@ -38,7 +38,7 @@ help you write those edits.
 | Previewing | Microsoft Blend can preview plain WPF XAML, but it does not render the Noesis extensions (they are empty there), and it shows a different theme. Noesis Studio is Noesis's own editor; check its licence on the Noesis site before relying on it. |
 
 If you style an interface to sit alongside Extra Cover's own, follow
-`modding/EXTRA_COVER_DESIGN.md` in the Extra Cover releases repository for
+[Extra Cover's design notes](https://github.com/officialasit/extracover-releases/blob/main/modding/EXTRA_COVER_DESIGN.md) for
 colours, type and motion.
 
 ## Running a project

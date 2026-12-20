@@ -17,13 +17,20 @@ sidebar:
 | `settings` | object | Optional, at most 32. Keys `^[A-Za-z][A-Za-z0-9_]{0,31}$`, not Lua keywords. Values: number (within ±1e9), boolean, or text `^[A-Za-z0-9 ._-]*$` up to 64. |
 | `runsIn` | string | `"offline"` (default) or `"anywhere"` (only for features that cannot change play). |
 | `controls` | object | Optional, 1-16. Key = a setting's name. See Controls. |
+| `menu` | string | Optional, 1-24 characters of plain text: the title of a page with your number, switch and choice `controls` in the game's Pause > Settings. |
 | `store` | boolean | `true` gives `ctx.store`. |
 | `overlay` | boolean | `true`: `draw(canvas, dt)` every frame of a match. |
-| `sound` | boolean | `true` gives `ctx.sound`. |
+| `overlayImages` | boolean | `true`: `canvas.image` in `draw` (needs `overlay`). Without it `canvas.image` returns `false`. |
+| `gameSounds` | boolean | `true` gives `ctx.sound`. |
 | `files` | boolean | `true` gives `ctx.files`, a folder of the feature's own. |
 | `pictures` | boolean | `true` gives `ctx.pictures`. |
 | `debug` | boolean | `true` gives `ctx.debug`, a panel Extra Cover draws while developer mode is on. |
-| `sounds` | object | 1-3 of your own sounds, name → a `.wav` in `data/` (name `^[a-z][a-z0-9_]{0,23}$`, not `sfx…`). Played with `ctx.sound.play(name)` in matches. WAV: 8-32 bit or float, mono/stereo, 8-96 kHz, up to 10 s. |
+| `time` | boolean | `true` gives `ctx.time`: slow motion while the ball is dead. Not with `runsIn: "anywhere"`. |
+| `camera` | boolean | `true` gives `ctx.camera`: a short camera shot while the ball is dead. |
+| `players` | boolean | `true` gives `ctx.players`: who is on the field, where they stand, and the ball. |
+| `match` | boolean | `true` gives `ctx.match.get()`, a plain copy of the score and players. |
+| `input` | list | 1-12 keys, buttons or sticks the feature reads during matches: keyboard `a`-`z`, `0`-`9`, `F1`-`F12`; pad `cross`, `circle`, `square`, `triangle`, `l1`, `r1`, `l2`, `r2`, `l3`, `r3`, `dpad-up`, `dpad-down`, `dpad-left`, `dpad-right` (never `start`, the game's pause); sticks `ljoy-x`, `ljoy-y`, `rjoy-x`, `rjoy-y` (values only, no presses). `l2` and `r2` are presses and a pressure. Gives `onInput(name)`, `onInputRelease(name)`, `ctx.input.down(name)` and `ctx.input.axis(name)`. |
+| `sounds` | object | 1-32 of your own sounds, name → a `.wav` in `data/` (name `^[a-z][a-z0-9_]{0,23}$`, not `sfx…`). Played with `ctx.sound.play(name)` in matches. WAV: 8-32 bit or float, mono/stereo, 8-96 kHz, up to 30 s each, 60 s together. |
 | `fast` | boolean | `true` keeps your code compiled by LuaJIT's JIT. Only for heavy loops (pixels, big tables): Extra Cover cannot stop a runaway loop in compiled code, so the review checks every loop is bounded. See Time. |
 
 ## Controls
@@ -33,6 +40,14 @@ sidebar:
 | number | `label`, `min`, `max` (min < max, default inside), optional `step` (> 0, at most max - min) | slider |
 | boolean | `label` | switch |
 | text | `label`, `choices` (2-12, each once, default among them, each a valid setting text) | list |
+| text | `label`, `type: "text"`, optional `maxLength` (1-64, default 32, the default no longer) | text box |
+| text `#RRGGBB` | `label`, `type: "colour"` | colour picker |
 
+A setting's value may be `#RRGGBB` (a colour).
 Every control may have `help`. `label` 1-40 and `help` 1-160 characters of
 `^[A-Za-z0-9 .,'()%&/+?!:-]+$`. No other fields.
+
+Editors check both files as you type: `init` puts `schema/feature.schema.json`
+and `schema/hooks.schema.json` in your feature, and `.vscode/settings.json`
+points VS Code at them (other editors: map the two files to the schemas). The
+schemas give names, types and limits; `ec-feature check` still has the final word.

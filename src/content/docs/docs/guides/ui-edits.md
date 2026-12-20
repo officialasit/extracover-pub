@@ -21,7 +21,7 @@ store, overlay or sound, and no tests to run (`check` does everything). See
 {
   "edits": [
     {
-      "file": "hud/prematchhud.xaml",
+      "file": "views/hud/prematchhud.xaml",
       "find": "<TextBlock x:Name=\"Venue\"",
       "action": "before",
       "text": "<TextBlock Text=\"Pitch report\" />\n    "
@@ -32,7 +32,7 @@ store, overlay or sound, and no tests to run (`check` does everything). See
 
 | Field | Rule |
 |---|---|
-| `file` | The game file, as its path under `noesis/workspace/`: a-z, 0-9, `_` and `/`, ending `.xaml`. |
+| `file` | The game file, as its path under `noesis/workspace/` (and under `game/xaml/` after `ec-feature game pull`), e.g. `views/hud/prematchhud.xaml`: a-z, 0-9, `_` and `/`, ending `.xaml`. `ec-feature screens` lists the screens. |
 | `find` | Literal text from that file (1-4096 characters). No patterns. |
 | `action` | `"replace"` the found text, or put `text` `"before"` or `"after"` it. |
 | `text` | Your XAML (up to 128 KB; never a web or file address, network share or drive path). `replace` may use `""` to delete. |
@@ -64,7 +64,7 @@ Don't write the edits by hand. Copy the game file into `game/` twice (a stock
 copy and one you edit), edit yours, then:
 
 ```
-ec-feature ui-diff hud/prematchhud.xaml game/stock/prematchhud.xaml game/mine/prematchhud.xaml
+ec-feature ui-diff views/hud/prematchhud.xaml game/xaml/views/hud/prematchhud.xaml game/mine/prematchhud.xaml
 ```
 
 `game/` is in the template's `.gitignore`: the copies are the game's files,
@@ -78,3 +78,8 @@ and `check` also applies them to it.
 
 Keep `find` short: the less of the game's text you depend on, the fewer game
 updates break your feature. The signing review reads every edit's text.
+
+With `game/lua` there too, `check` also notes each `{Binding ...}` your edits
+add that names nothing on that screen's view model (or your own `props`):
+in the game such a binding shows nothing, with no error. It suggests a near
+name when there is one (`{Binding PitchTyp}`: did you mean `PitchType`?).

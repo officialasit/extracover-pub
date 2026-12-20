@@ -13,10 +13,16 @@ sidebar:
 |---|---|
 | `setup(ctx)` | Once, when the feature starts. Runs in every match type. |
 | `update(dt, ...)` | From an `update` hook. `dt`: seconds since the last update (0 the first time), then the game function's arguments (`self` first for a method). |
-| `onEvent(name, ...)` | From an `event` hook. |
+| `onHook(name, ...)` | From an `event` hook. |
+| `onMoment(name)` | For each match moment in `moments`, with nothing from the game. |
 | `onGameEvent(name, event, ...)` | For each game event in `events`, with what the game passes. |
+| `onSettings(settings)` | The player changed settings in Extra Cover while the game ran: at the next match, before `reset`, with `ctx.settings` already holding them. With `menu`, also at once when they change one in the pause menu, so possibly in the middle of a match. |
+| `onInput(name)` | Each press of a key or button in `input`, during a match (read once a frame). |
+| `onInputRelease(name)` | Each time one of them is let go. Optional. |
 | `prefix(name, ...)` | From a `prefix` hook, before the game function. |
+| `hold(name, ...)` | From a `hold` hook, each time the game would run the function. |
 | `postfix(name, results, ...)` | From a `postfix` hook. `results` is a copy with `results.n`. |
+| `line(name, ...)` | From a line hook: its `event`, then its `locals` in order. |
 | `reset()` | Before a hook marked `reset`, and at each new match for a feature with `events`. |
 | `draw(canvas, dt)` | Every frame of a match, with `"overlay": true`. `dt`: seconds since the last frame. |
 
@@ -24,7 +30,7 @@ With `runsIn` `"offline"` (default), only `setup` runs outside ordinary
 offline matches: nothing else is called online, ranked, co-op, in nets or
 tutorials.
 
-## Answers from prefix and postfix
+## Answers from prefix, postfix, hold and line
 
 | From | Return | Effect |
 |---|---|---|
@@ -33,6 +39,11 @@ tutorials.
 | `prefix` | `"skip", r1, ...` | It does not run; the call returns these. |
 | `postfix` | nothing | Its results stand. |
 | `postfix` | `"replace", r1, ...` | The call returns these. |
+| `hold` | nothing | The game function runs: the game goes on. |
+| `hold` | `"hold"` | It does not run and the call returns nothing, until the hook's `max`. After that it runs until `hold` has answered nothing once. |
+| `line` | nothing | The game carries on. |
+| `line` | `"set", v1, ...` | The line hook's locals get these values, in order (as many as given). |
+| `line` | `"return", r1, ...` | Only with `canReturn`: the function returns these now. |
 
 Any other answer counts as an error; an error, or a feature switched off,
 always gives the game's own behaviour.

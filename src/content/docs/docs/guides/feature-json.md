@@ -15,11 +15,12 @@ sidebar:
 | `author` | yes | Up to 120 characters. |
 | `description` | no | Up to 4000 characters. |
 | `settings` | no | Up to 32 values, each a number (within ±1e9), `true`/`false`, or text of up to 64 letters, digits, spaces and `. _ -`. Names: letters, digits, `_`, starting with a letter; not a Lua keyword. |
-| `runsIn` | no | Where the feature may act. `"offline"` (the default): only in ordinary offline matches, never online, ranked, co-op, nets or tutorials; outside such a match `update`, `onEvent` and `reset` are not called (`setup` always is). `"anywhere"`: in every match, for features that cannot change play (a display, a log). The signing review looks hard at every `"anywhere"`. |
+| `runsIn` | no | Where the feature may act. `"offline"` (the default): only in ordinary offline matches, never online, ranked, co-op, nets or tutorials; outside such a match `update`, `onHook` and `reset` are not called (`setup` always is). `"anywhere"`: in every match, for features that cannot change play (a display, a log). The signing review looks hard at every `"anywhere"`. |
 | `controls` | no | Up to 16 settings players may change in Extra Cover (see *Settings players can change*). |
 | `store` | no | `true` gives your code `ctx.store`, a few values kept between sessions (see *Remembering things*). |
 | `overlay` | no | `true` lets your code draw on screen (see *Drawing on screen*). |
-| `sound` | no | `true` gives your code `ctx.sound`, to play the game's own sounds (see *Playing the game's sounds*). |
+| `overlayImages` | no | `true` lets `draw` show pictures with `canvas.image` (needs `overlay`). |
+| `gameSounds` | no | `true` gives your code `ctx.sound`, to play the game's own sounds (see *Playing the game's sounds*). |
 
 ## Drawing on screen
 
@@ -43,6 +44,34 @@ keep `canvas`. A feature that only draws needs no hooks: set `file` to
 `sim/hud/emotesdisplay_hud.lua` and `hooks` to `[]`. In tests, `f.draw(dt)`
 runs one frame and returns what was drawn.
 
+With `"overlayImages": true` in feature.json (beside `"overlay": true`), pictures
+too, 16 a frame: one of the game's own UI textures by its name in the
+game's `uitextures` table (`intermediatelua/convant/uitextures.lua` in
+`game/lua`, the names before `= { texture = ... }`), or a picture your
+feature made with `ctx.pictures`:
+
+```lua
+canvas.image("BowlingHUD_RightPanel", 1500, 40, 213, 195)        -- the game's own
+canvas.image(logo, 40, 100, 64, 64, { alpha = 0.8 })              -- your picture, once ready
+canvas.image(icons, 800, 500, 96, 96, { crop = { 0.5, 0, 1, 0.5 },  -- one cell of an image sheet
+  colour = { 1, 0.8, 0.2 } })                                      -- tinted gold
+```
+
+`crop = { u0, v0, u1, v1 }` draws one cell of an image sheet: the part from
+(`u0`, `v0`) to (`u1`, `v1`), each 0 to 1 across the picture from its top
+left, stretched to `w` x `h`. Anything else (numbers out of range or out of
+order) draws nothing and returns `false` with the reason. `colour = { r, g, b }`
+multiplies the picture's colours (white parts take the colour exactly); its
+transparency stays `alpha`. Both are new: an Extra Cover from before them
+would draw the whole picture untinted.
+
+`w` and `h` are the size it is drawn at. A picture may cover boxes and text
+drawn in the same place. `canvas.image` was seen working in game on
+2026-12-13 and is on in Extra Cover from that release. An older Extra Cover
+returns `false` and "not switched on" (draw so that the feature still reads
+well without it); `load_feature{ images = false }` tests that case.
+Without `"overlayImages": true` it returns `false` and says so.
+
 ## Remembering things
 
 With `"store": true`, `ctx.store` keeps up to 64 values between sessions:
@@ -64,7 +93,7 @@ range. Keep nothing personal in it. In tests, start it with
 
 ## Playing the game's sounds
 
-With `"sound": true`, `ctx.sound.play(name)` asks the game's own sound player
+With `"gameSounds": true`, `ctx.sound.play(name)` asks the game's own sound player
 to play one of the game's sound names, such as `"Select"`. The names are the
 game's own (find them where the game's Lua calls `playSound`); a name the game
 does not know plays nothing. A name is letters, digits and `_` (up to 48), at
@@ -94,6 +123,152 @@ In tests, `f.playing()` lists your sounds still playing, `f.finishSound(name)`
 ends one as the game would, and `f.gameSound(name, true)` pretends the game is
 playing a sound of its own.
 
+## The score and the players
+
+With `"match": true`, `ctx.match.get()` returns the match as the score bar
+reads it: a fresh table each time, `nil` outside a match.
+
+```lua
+local m = ctx.match.get()
+if m and m.striker then
+  canvas.text(40, 40, m.striker.name .. " " .. (m.striker.runs or 0) .. " (" .. (m.striker.balls or 0) .. ")")
+end
+```
+
+Fields: `innings`, `overs` (completed), `balls` (legal balls this over),
+`runs`, `wickets`, `freeHit`, `completed`, `battingTeam`, `fieldingTeam`, and
+`striker`, `nonStriker` and `bowler` with their names and figures. Any of them
+can be `nil` (a game update can move one), so check before you use them. In
+tests, `f.setMatch{ ... }` sets what it returns.
+
+## Who is on the field
+
+With `"players": true`, `ctx.players` says who is on the field and where:
+
+```lua
+for _, p in ipairs(ctx.players.get() or {}) do
+  ctx.log(p.side .. " " .. (p.role or "-") .. " " .. (p.name or "?") .. " at " .. p.at[1] .. ", " .. p.at[3])
+end
+```
+
+Each player has `id` (the same all match), `side` (`"batting"` or
+`"fielding"`), `role` (`"striker"`, `"nonStriker"`, `"bowler"`, `"keeper"`, or
+nothing for the other fielders), `name`, `at` and `facing`.
+`ctx.players.find("bowler")` gives one of them, and `ctx.players.ball()` gives
+`{ at = { x, y, z } }`. Everything can be `nil`: outside a match, between
+batters, or when a game update moves it.
+
+Places are the camera's: metres, the middle of the pitch at 0, the second
+number the height (0 for a player: the ground at their feet). So a shot can
+look at someone:
+
+```lua
+local b = ctx.players.find("bowler")
+if b then
+  ctx.camera.shot{ at = { b.at[1] + 6, 1.8, b.at[3] + 4 }, look = { b.at[1], 1.5, b.at[3] }, fov = 30, seconds = 3 }
+end
+```
+
+You get copies: changing one changes nothing in the game. In tests,
+`f.setPlayers{ ... }` and `f.setBall{ x, y, z }` say who is there. Not yet seen
+in a match ([Compatibility and versions](../../resources/compatibility/)).
+
+## A camera shot
+
+With `"camera": true` a feature can show a short shot of its own between
+balls:
+
+```lua
+function M.onMoment(name)
+  if name == "boundary" then wanted = true elseif name == "ballDead" and wanted then
+    wanted = false
+    ctx.camera.shot{ at = { 60, 3, 20 }, look = { 0, 1, 0 }, fov = 30, seconds = 4,
+      to = { at = { 50, 6, 30 } } }                  -- moves there, eased
+  end
+end
+```
+
+Places are in metres: the middle of the pitch is 0, `y` is up. Extra Cover
+allows a shot only while the ball is dead and no replay runs, because
+footwork and fielding follow the camera; the moment the ball is live your shot
+ends and the game's camera is back, with nothing to undo. `shot` answers
+`true`, or `false` and the reason (try again at the next dead ball).
+`ctx.camera.stop()` hands back early. Keep shots short and clear of players
+and stands, and never over a scene the game is showing. In tests, `f.camera()`
+says what the picture shows and `f.ballDead(false)` sends the ball live.
+
+## Slow motion
+
+With `"time": true`, `ctx.time.slow(0.4, 2)` runs the game at 40% of its
+speed for two seconds, for a celebration or the moment a wicket falls:
+
+```lua
+function M.onMoment(name)
+  if name == "wicket" then wanted = true
+  elseif name == "ballDead" and wanted then wanted = false ctx.time.slow(0.4, 2) end
+end
+```
+
+It works only while the ball is dead, between 0.1 and 0.9 of normal speed, for
+at most 5 seconds. Extra Cover always puts the speed back: at the end, when the
+ball goes live, at a replay, a new match, an error or a switch-off. It answers
+`false` and why when the game is already changing the speed itself. Offline
+features only: online, game time is shared with the other player. In tests,
+`f.speed()`.
+
+## Keys and buttons
+
+A feature can react to up to 12 keys, controller buttons and sticks, named
+in `feature.json`:
+
+```json
+"input": ["k", "triangle"]
+```
+
+```lua
+function M.onInput(name)                   -- each press, during a match
+  if name == "k" then showTable = not showTable end
+end
+function M.draw(canvas)
+  if ctx.input.down("triangle") then ... end   -- held right now
+end
+```
+
+Keyboard `a`-`z`, `0`-`9` and `F1`-`F12`; on a pad `cross`, `circle`,
+`square`, `triangle`, `l1`, `r1`, `l2`, `r2`, `l3`, `r3`. Extra Cover reads
+them once a frame during a match, from the game's own keyboard and pad, so
+the game still gets every press too: pick keys the game does not use at that
+moment (a toggle on `k` is fine; `cross` while batting plays a shot as well).
+`start` is the game's pause and cannot be named. The review checks what each
+does is plain to the player. In tests, `f.press("k")` presses one and
+`f.hold("triangle", true)` holds one.
+
+The D-pad is `dpad-up`, `dpad-down`, `dpad-left` and `dpad-right`. Letting
+go of a key or button calls `onInputRelease(name)`, if the feature has one. The
+sticks, `ljoy-x`, `ljoy-y`, `rjoy-x` and `rjoy-y`, have a position instead
+of presses. `l2` and `r2` are buttons: the game reports them as fully down or not
+at all, so `ctx.input.axis("l2")` is 0 or 1, never in between:
+
+```json
+"input": ["l1", "cross", "rjoy-x", "rjoy-y"]
+```
+
+```lua
+function M.onInput(name) if name == "l1" then open = true end end
+function M.onInputRelease(name) if name == "l1" then open = false end end   -- a hold-to-open menu
+function M.draw(canvas)
+  local x, y = ctx.input.axis("rjoy-x"), ctx.input.axis("rjoy-y")  -- each -1 to 1
+  ...
+end
+```
+
+The game uses the sticks too (the left one moves players, the right one aims
+shots and spin), and it still reads them while your feature does: read a
+stick only when your feature has the player's attention, such as while a
+menu of yours is open between balls. Up and right are
+above 0. In tests, `f.release("l1")` lets go and
+`f.axis("rjoy-x", 0.8)` moves a stick.
+
 ## A debug panel
 
 With `"debug": true`, `ctx.debug` shows what your feature is doing in a panel
@@ -117,9 +292,88 @@ is built only while developer mode is on in Extra Cover: players never see
 it, and `ctx.debug` does nothing for them, so you can leave the calls in. Several
 features' panels stack. In tests, `f.debug()` returns its rows and notes.
 
+### From the game into your tests: inspect and fixture
+
+`ctx.debug.inspect(value, label)` writes a value to the feature's log as Lua
+text, tables and all (6 levels deep, 100 entries a table, 6000 characters),
+with a game class's name as a comment. It writes again only when the value
+changes, so it can sit in `update`:
+
+```lua
+function M.postfix(name, args)
+  if ctx.debug.inspect then                -- nil on an older Extra Cover
+    ctx.debug.inspect(args[1], "batter")   -- what the game passed, as Lua
+  end
+end
+```
+
+`check` notes a call that is not guarded like this.
+
+Play a match in developer mode, then run `ec-feature fixture`: it reads the
+log and writes `test/fixtures.lua`, the last value of each label (`--all`:
+every distinct value). Tests read it as `fixtures`:
+
+```lua
+test("works on a real batter", function()
+  local f = load_feature{}
+  expect_eq(f.prefix("getScale", { fixtures.batter }), "skip")
+end)
+```
+
+Functions and the game's own objects (userdata) cannot be written down: they
+are `nil` there, with a comment saying what was. Inspect a field of such an
+object (`obj.runs`) instead. Running `fixture` again refreshes the labels in
+the log and keeps the others; it never replaces a `test/fixtures.lua` you
+wrote yourself. Like the rest of `ctx.debug`, inspect writes nothing for
+players. In tests, `f.inspected("batter")` is the text it wrote.
+
+### Traces: replay a match in your tests
+
+While developer mode is on, Extra Cover keeps a trace of a feature you built
+yourself (never a signed one): each call that reached it, with what the game
+passed and what the feature answered. That covers setup, resets, events,
+game events, input, prefix, postfix and line calls, but not `update` or
+`draw`. It keeps 25 calls of each kind a match and starts a fresh trace
+each session. Nothing in the feature changes for it.
+
+After a match, run `ec-feature trace`. It copies the trace into
+`traces/<date and time>.trace` (`--name first-test` names it, `--old` takes
+the session before). From then on `ec-feature test` replays every trace in
+`traces/`: the same calls, in order, with the same arguments. It fails when
+an answer or an error differs from the game's:
+
+```
+  FAIL replay traces/first-test.trace (212 calls): 2 of 212 calls differ from the game:
+  #41 prefix getScale: answered { "skip", 0.8, n = 2 }, in the game false
+  #97 event ballBowled: an error now, none in the game: onHook: src/feature.lua:30: ...
+```
+
+So a match you played becomes a test. A change that makes the feature act
+differently on what the game really passed shows up before you play again.
+Keep a trace once the feature behaves as you want. After you change its
+behaviour on purpose, take a new one.
+
+Commit your traces: the signing review reads `traces/` and, once the code
+has been read, replays them on the exact code it signs. A trace of the
+version you submit, from a real match, is the best evidence that the feature
+does what it says. For a feature with prefix, postfix or line hooks, expect
+to be asked for one. `ec-feature test --replay-only` runs the replay alone,
+as the review does: no test file runs.
+
+What a trace holds, and what it does not:
+- Values, as `ctx.debug.inspect` writes them: tables 6 levels deep, 100
+  entries a table, 6000 characters. Functions and the game's own objects
+  are `nil`, so code that calls a method of a game object (`obj:method()`)
+  fails in a replay. Read fields where you can (they replay), or test that
+  code with plain tables.
+- Only the calls. What the feature reads by itself (`ctx.match`, the store,
+  files, time) is the test's, not the game's.
+- What the game passed, such as team and player names. Keep the traces in
+  your repository only if you are happy to share that.
+
 ## Your own sounds
 
-A feature can bring up to 3 sounds of its own: WAV files in `data/`, named in
+A feature can bring up to 32 sounds of its own: WAV files in `data/`, named in
 `feature.json`:
 
 ```json
@@ -128,18 +382,17 @@ A feature can bring up to 3 sounds of its own: WAV files in `data/`, named in
 
 Play one with `ctx.sound.play("whoosh")`; `stop` and `isPlaying` work on it too.
 Names are lowercase letters, digits and `_` (up to 24, not starting `sfx`), so
-they never clash with the game's. The game cannot play an audio file, only its
-own sound events, so Extra Cover puts each sound into one of three game sounds
-that are almost never heard (the side-swap sounds of local multiplayer) and
-plays that. So:
+they never clash with the game's. Extra Cover adds each one to the game's own
+sound data as a new sound, and no game sound is replaced. So:
 
 - own sounds play **in matches** (the match's sound system plays them);
-- at most 3 own sounds are in the game at once, across every installed
-  feature: a fourth is refused, naming the features that have them;
-- in local multiplayer, swapping sides plays your sound instead.
+- all installed features together can have 4 minutes of sound in the game; past
+  that an install is refused, naming the features that have them;
+- a WAV named in `sounds` is not in `ctx.data`, and does not count toward its 1 MB.
 
 A sound is a plain WAV: 8 to 32-bit (or 32-bit float), mono or stereo,
-8 to 96 kHz, up to 10 seconds. Extra Cover turns it into the game's own format
+8 to 96 kHz, up to 30 seconds, and up to 60 seconds and 12 MB for one feature's
+sounds together. Extra Cover turns it into the game's own format
 (stereo, 44.1 kHz) at install; `ec-feature check` makes the same conversion
 and refuses a file it could not use. Keep it short and not too loud: the
 review listens to every one.
@@ -154,6 +407,8 @@ setting's own value is the default.
 | a number | a slider | `label`, `min`, `max`, optional `step`. The default must be inside `min`–`max`. |
 | `true`/`false` | a switch | `label` |
 | text | a list | `label`, `choices`: 2–12 texts, each once, including the default |
+| text | a text box | `label`, `"type": "text"`, optional `maxLength` (1–64, default 32; the default must fit) |
+| `"#RRGGBB"` | a colour picker | `label`, `"type": "colour"` |
 
 Every control may have a `help` line. Labels are up to 40 characters and help
 up to 160, of letters, digits, spaces and `. , ' ( ) % & / + ? ! : -`.
@@ -168,8 +423,52 @@ up to 160, of letters, digits, spaces and `. , ' ( ) % & / + ? ! : -`.
 
 A player's choice reaches your code in `ctx.settings`, like any setting.
 Extra Cover only ever passes a value inside the control (a number in range,
-`true`/`false`, one of the choices), so make sure every value in range is
-safe: the signing review checks it.
+`true`/`false`, one of the choices, text up to `maxLength` with no control or
+line characters, a `#RRGGBB` colour), so make sure every value in range is
+safe: the signing review checks it. Treat a text box's value as text: show
+it, compare it, never build code, a path or a pattern from it.
+
+`ctx.util.colour(hex, alpha)` (there only when the feature has a colour control)
+turns a colour setting into what canvas takes:
+
+```lua
+canvas.box(40, 40, 200, 8, ctx.util.colour(ctx.settings.tint, 0.8))
+```
+
+**Changed while the game runs.** A player can change settings without
+closing Cricket 26. The game takes them at the next match: before your
+`reset`, `ctx.settings` already holds the new values and `onSettings(settings)`
+is called (only when something changed). Read `ctx.settings` when you use a
+value rather than copying it once in `setup`, or copy it again in
+`onSettings`. Tests: `f.setSettings{ key = value }`, then `f.reset()`.
+
+## A page in the pause menu
+
+`"menu": "Steady Hands"` puts your settings in the game as well: a row with
+that title at the top of Pause → Settings, opening a page of its own.
+
+```json
+"menu": "Steady Hands",
+"settings": { "strength": 1, "glow": true },
+"controls": {
+  "strength": { "label": "Strength", "min": 0, "max": 2, "step": 0.25 },
+  "glow": { "label": "Glow" }
+}
+```
+
+Extra Cover builds the page from your `controls`, in the game's own menu, so
+there is no menu code to write and no other mod's page to fit beside. Numbers
+go up by `step` (at most about 100 steps are offered; without a `step`, 20
+parts), switches are On and Off, choices are listed. Y puts a setting back to
+your own value. Text and colours stay in Extra Cover.
+
+A change takes effect **at once**: `ctx.settings` holds it and
+`onSettings(settings)` runs, perhaps in the middle of a match, so do not start
+a match over in `onSettings`. It is kept, and Extra Cover shows it too. If a
+setting can only take effect later, say so in its `help` and `label`
+("Stripes (next match)"). The page shows only in matches your feature may act
+in. Tests: `f.menu{ strength = 2 }`; `ec-feature test` also changes every
+setting mid-match in its lifecycle check.
 
 ## Files of its own
 

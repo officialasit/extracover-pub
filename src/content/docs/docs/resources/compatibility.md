@@ -16,6 +16,62 @@ What stays working when the SDK, Extra Cover or the feature format changes.
 | **The SDK** (`ec-feature`) | [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH` | `package.json`, [Changelog](../changelog/) |
 | **The feature format** | A whole number: `format: 1` | inside every feature pack |
 
+## Which Extra Cover runs which SDK
+
+| SDK | Feature format | Extra Cover |
+|---|---|---|
+| 0.1.0, 0.2.0, 0.3.0 | 1 | Internal builds with the feature host only. Extra Cover 0.6.x and earlier cannot run features at all. |
+
+The first public Extra Cover that runs features will be listed here. Inside
+format 1, each capability a feature uses is recorded in its pack (`needs`):
+an Extra Cover that lacks one says "This feature needs a newer Extra Cover"
+instead of loading it.
+
+## How proven each part is
+
+| Tier | Meaning |
+|---|---|
+| **Stable** | Seen working in a real match on a maintainer's PC. Its names and behaviour follow the promises below. |
+| **Experimental** | Built and tested without the game, not yet seen in a match, or seen only in part. Names may still change before it is stable; the changelog says so if they do. |
+| **Developer mode** | Tools for building a feature on your own PC. Never part of a signed feature. |
+
+| Part | Tier | Seen in game |
+|---|---|---|
+| Hooks: `update`, `event`, `reset` | Stable | December 2026 |
+| `prefix` / `postfix` answers (`args`, `skip`, `replace`) | Stable | a game sound replaced through `skip` |
+| Line hooks (`lines`) | Stable | a game value changed mid-function |
+| Game events (`events`, `onGameEvent`) | Stable | |
+| Overlay (`draw`, `canvas.box`, `canvas.text`) | Stable | |
+| `canvas.image` (`images`) | Stable | a game UI texture |
+| `ctx.match` | Stable | compared ball by ball with the score bar |
+| `input`: pad buttons | Stable | L3; keyboard keys not yet seen |
+| `controls`, live settings, text and colour controls | Stable | |
+| `store`, `files`, `data`, `ctx.data.image` | Stable | |
+| `ctx.pictures`, `imports` | Stable | player portraits rendered at run time |
+| Own sounds (`sounds`) | Stable | heard |
+| UI edits (`ui.json`), `props`, `ctx.ui` | Stable | a line of text on a pre-match screen |
+| Match moments (`moments`, `onMoment`) | Stable | 13 of the 16; `toss`, `innings` and `matchEnd` not yet seen |
+| `hold` hooks | Stable | a walk-off kept waiting two seconds |
+| `ctx.camera` | Stable | a four-second shot, and one that gave way to the next ball |
+| `ctx.time` | Stable | two seconds at 40%, then back to normal by itself |
+| `menu` (a page in the pause menu) | Stable | a number and a switch, taken at once and saved |
+| `ctx.players` | Experimental | read as ExtraCam's cameras read the players in game |
+| `input`: keyboard keys | Experimental | |
+| `sound` (the game's own sounds), `ctx.sound.stop`, `isPlaying` | Experimental | |
+| `writes` / `ctx.game.set` | Experimental | |
+| `tune`, hooks with `runsIn: "anywhere"`, `ctx.offline` | Experimental | |
+| `runsIn: "anywhere"` for a whole feature | Experimental | |
+| `fast` | Experimental | |
+| Stopping a feature at the end of a match (menus, a second match, rain, super over) | Experimental | the first steps only |
+| `canvas.image` `crop` and `colour` | Experimental | |
+| `input`: D-pad, sticks (`ctx.input.axis`), `onRelease` | Stable | `l2` and `r2` are on or off, with nothing in between |
+| `debug`, `ctx.debug`, live reload, traces, `inspect` / `fixture` | Developer mode | yes |
+
+`ec-feature check` names the experimental parts a feature uses, and
+`check --json` and `submit` carry the tiers (`tiers`). A feature built only on stable parts is the safest to publish. If yours
+needs an experimental part, test that part in your own game in developer mode
+and say so in your submission.
+
 ## The promises
 
 1. **Older features keep loading where possible.** When the format changes,
@@ -32,11 +88,31 @@ What stays working when the SDK, Extra Cover or the feature format changes.
    a function a feature hooks, Extra Cover says the feature "needs an update"
    and leaves the game file as it was. The fix is a new version of the feature.
 
+## Names
+
+A name never stops working. When one is changed for a better one, the old one is
+kept for good: `ec-feature check` says which old names a feature uses, and
+nothing else happens.
+
+| Now | Was |
+|---|---|
+| `onHook(name, ...)` | `onEvent` |
+| `onInputRelease(name)` | `onRelease` |
+| `"gameSounds": true` | `"sound": true` |
+| `"overlayImages": true` | `"images": true` |
+| `alsoFiles` in hooks.json | `more` |
+| `ctx.util.colour` | `ctx.colour` |
+
+How names are chosen: what a feature **does** is a verb (`setup`, `update`,
+`draw`, `reset`); what **happens to it** starts with `on` (`onHook`, `onInput`,
+`onMoment`). Spelling is British (`colour`, `centre`); `canvas.text` takes
+`"center"` too.
+
 ## What counts as a breaking change to the SDK
 
 A **major** version (`2.0.0`) is needed when:
 - a project that passed `ec-feature check` fails it with no change of its own;
-- a command, option or test helper is removed or renamed;
+- a name, command, option or test helper stops working;
 - `build` makes packs that need a newer Extra Cover than before.
 
 New rules that catch real problems Extra Cover would refuse anyway are a

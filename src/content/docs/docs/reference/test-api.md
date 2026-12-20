@@ -11,19 +11,33 @@ sidebar:
 |---|---|
 | `test(name, fn)` | A test. |
 | `expect(cond, msg)`, `expect_eq(a, b, msg)`, `expect_near(a, b, eps, msg)` | Checks. |
+| `fixtures` | The values in `test/fixtures.lua` (written by `ec-feature fixture`), by label; empty without the file. |
+| (traces) | Each `traces/*.trace` (written by `ec-feature trace`) is one more test, `replay traces/<name>.trace`: the calls the game made, in order, each answer and error compared with the game's. |
 | `game_value(fields, name)` | A stand-in for a value the game makes (an enum value, a vector): userdata reading `fields`. |
-| `load_feature{ settings, game, store, files }` | Loads the feature as Extra Cover does. `game`: pretend game globals; `store`: starting values (needs `"store": true`); `files`: files a player put in its folder (needs `"files": true`). |
+| `load_feature{ settings, game, store, files, images }` | Loads the feature as Extra Cover does. `game`: pretend game globals; `store`: starting values (needs `"store": true`); `files`: files a player put in its folder (needs `"files": true`); `images = false`: `canvas.image` returns false, as in an Extra Cover from before images were switched on. |
 
 `load_feature` returns `f`:
 
 | | |
 |---|---|
 | `f.module`, `f.ctx`, `f.log` | The module, its ctx, the lines it logged. |
-| `f.update(dt, ...)`, `f.event(name, ...)`, `f.gameEvent(name, event, ...)`, `f.reset()` | Call it as the hooks would. `f.reset()` also puts back what `ctx.game.set` wrote and frees pictures, as Extra Cover does. |
-| `f.prefix(name, ...)`, `f.postfix(name, results, ...)` | The answer Extra Cover would act on, or nothing. |
+| `f.update(dt, ...)`, `f.event(name, ...)`, `f.moment(name)` (a moment in `moments`), `f.gameEvent(name, event, ...)`, `f.reset()` | Call it as the hooks would. `f.reset()` also puts back what `ctx.game.set` wrote, frees pictures and clears the error count and a switch-off after errors, as Extra Cover does. When every hook calling this way (for `f.event`, with this event) has `reset: true`, the call resets first. |
+| `f.match{ offline = false }` | Leave the ordinary offline match tests start in (a menu, an online, ranked or co-op match, nets…). Then, as in the game, only calls from hooks with `runsIn: "anywhere"` reach the feature (unless `feature.json` says `"runsIn": "anywhere"`), what `ctx.game.set` wrote goes back at the next call (in the game, the next frame), and a reset that comes meanwhile waits for the next call that may act. `f.match{ offline = true }` comes back. |
+| `f.holding(name, ...)` | Calls `hold` as the game would: `true` while the game is held, `false` when it goes on, the hook's `max` included (time is the `dt` you pass `f.update`). `f.hold` is for buttons. |
+| `f.prefix(name, ...)`, `f.postfix(name, results, ...)`, `f.line(name, ...)` | The answer Extra Cover would act on, or nothing. For `f.line`, pass the locals in `hooks.json` order; `"return"` counts only for a line hook with `canReturn`. |
 | `f.stored()` | A copy of the store. |
-| `f.draw(dt)` | One frame of `draw`; returns `{ boxes = {...}, texts = {...} }` as drawn (needs `"overlay": true`). |
-| `f.sounds()` | The sounds asked for, in order (needs `"sound": true`). Time moves with the `dt` passed to `f.update`. |
+| `f.draw(dt)` | One frame of `draw`; returns `{ boxes = {...}, texts = {...}, images = {...} }` as drawn (an image has `texture` (a name) or `picture`, and `x`, `y`, `w`, `h`, `alpha`) (needs `"overlay": true`). |
+| `f.sounds()` | The sounds asked for, in order (needs `"gameSounds": true`). Time moves with the `dt` passed to `f.update`. |
+| `f.inspected(label)` | What `ctx.debug.inspect` wrote: the latest text for `label`, or with no label every `{ label, text }` in order. (In tests `inspect` always writes; in the game only in developer mode.) |
+| `f.setSettings(values)` | The player saves settings while the game runs: each value must fit its control (an error here; left out in the game). `ctx.settings` changes and `onSettings` runs at the next reset. |
+| `f.menu(values)` | The player changes settings on your pause menu page (with `menu`): each value must fit its control; `ctx.settings` changes and `onSettings` runs at once, for each value. Text and colours are errors: players change those in Extra Cover. |
+| `f.wait(seconds)` | Time passes and none of your hooks is called; `f.update(dt)` passes time and calls your `update`. |
+| `f.speed()` | The game's speed with your slow motion (1 is normal; with `time`). `f.ballDead(false)` sends the ball live. |
+| `f.camera()`, `f.ballDead(dead)` | What the picture shows: `{ at, look, fov }` of your shot, or nil for the game's camera (time is the `dt` you pass `f.update`); the ball dead (how tests start) or, with `false`, live. |
+| `f.setPlayers(list)`, `f.setBall(at)` | Who and what `ctx.players` sees from now on (with `players`); `nil` for nobody, as out of a match. Each player needs `id`, `side` and `at`. |
+| `f.setMatch(m)` | What `ctx.match.get()` returns from now on (copied as Extra Cover copies it). |
+| `f.press(name)`, `f.hold(name, on)` | A press of one of the feature's `input` keys (calls `onInput`, with it held meanwhile); hold or let go of one for `ctx.input.down`. |
+| `f.release(name)`, `f.axis(name, v)` | Let one go (calls `onInputRelease`); set a stick's or trigger's value for `ctx.input.axis` (clamped to -1..1). |
 | `f.debug()` | What the debug panel would show: `{ shown, rows = { {key, value}, ... }, notes }` (needs `"debug": true`). |
 | `f.playing()`, `f.stops()` | Your sounds still playing (until stopped, `f.finishSound(name)` or a reset); the names `stop` was called with (`*` for all). |
 | `f.finishSound(name)`, `f.gameSound(name, on)` | End one of your sounds as the game would; pretend the game is (or is not) playing one of its own, for `isPlaying`. |
@@ -31,5 +45,7 @@ sidebar:
 | `f.pictures()` | `{ alive, working }`. Pictures turn ready at the next hook call. |
 | `f.files()` | A copy of the files the feature wrote (needs `"files": true`; start with `load_feature{ files = {...} }` for files a player put there). |
 | `f.viewModel(class)` | A pretend view model of a `props` class, its properties at their defaults (needs `props`). |
-| `f.errors()` | Errors so far. |
-| `f.stopped()` | Why the feature was switched off for taking too long (a call past 1 s), or nil. After that no call reaches it, as in the game. |
+| `f.errors()` | Errors so far. 25 switch the feature off until the next reset. |
+| `f.faults()` | Every error so far, optional hooks' included and never cleared, and the last one's message. |
+| `f.off()` | Whether the feature is switched off (after 25 errors, or for taking too long). An `optional` hook's errors count for it alone: `f.off("prefix", name)` (or `"postfix"`, `"line"`, `"event"`, and `f.off("update")`) says whether 25 of them switched off just that hook until the next reset. |
+| `f.stopped()` | Why the feature was switched off for taking too long (a call past 1 s, or more than half the time over 5 s), or nil. After that no call reaches it, a reset included, as in the game. |

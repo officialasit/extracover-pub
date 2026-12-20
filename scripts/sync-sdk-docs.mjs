@@ -122,10 +122,15 @@ const firstParagraph = (md) => {
   guide('guides/building', 'Building and sharing', 6, ['What `build` makes']);
 }
 for (const [file, url, title, order] of [
+  ['docs/DESIGNING.md', 'guides/designing', 'Designing a feature', 0],
   ['docs/FINDING_HOOKS.md', 'guides/finding-hooks', 'Finding hook points', 7],
-  ['docs/PORTING.md', 'guides/porting', 'Porting an existing mod', 8],
-  ['docs/GAME_UPDATES.md', 'guides/game-updates', 'When Cricket 26 updates', 9],
-  ['AGENTS.md', 'guides/ai-agents', 'Working with AI coding agents', 10],
+  ['docs/CHANGING_SCREENS.md', 'guides/changing-screens', "Changing the game's screens", 8],
+  ['docs/PREVIEW.md', 'guides/preview', 'Previewing without the game', 9],
+  ['docs/CAN_IT_PORT.md', 'guides/can-it-port', 'Can my mod be ported?', 10],
+  ['docs/PORTING.md', 'guides/porting', 'Porting an existing mod', 11],
+  ['docs/GAME_UPDATES.md', 'guides/game-updates', 'When Cricket 26 updates', 12],
+  ['docs/TROUBLESHOOTING.md', 'guides/troubleshooting', 'Troubleshooting', 13],
+  ['AGENTS.md', 'guides/ai-agents', 'Working with AI coding agents', 14],
 ]) {
   const all = sections(read(file));
   page(url, { title, order, from: file, body: render(all, { base: 1 }), sources: [{ file, anchors: ['', ...anchorsOf(all)] }] });
@@ -152,7 +157,7 @@ for (const [file, url, title, order] of [
 {
   const req = createRequire(import.meta.url);
   const C = req(path.join(SDK, 'lib', 'capabilities.js'));
-  const rows = C.CAPABILITIES.map((c) => `| \`${c.id}\` | ${c.player[0].toUpperCase()}${c.player.slice(1)} | ${c.review[0].toUpperCase()}${c.review.slice(1)} |`).join('\n');
+  const rows = C.CAPABILITIES.map((c) => `| \`${c.id}\` | ${c.player ? c.player[0].toUpperCase() + c.player.slice(1) : '(nothing of its own: part of another line)'} | ${c.review[0].toUpperCase()}${c.review.slice(1)} |`).join('\n');
   page('reference/capabilities', { title: 'Capabilities', order: 9, from: 'lib/capabilities.js', sources: [],
     description: 'Every capability a feature can opt into: what players read before installing it, and what the signing review checks.',
     body: `A feature is a small core (hooks into named game functions) plus the capabilities it opts into. \`ec-feature build\` writes the ones your feature uses into its pack (\`needs\`), so an Extra Cover too old for it says "needs a newer Extra Cover" instead of failing.
@@ -283,10 +288,15 @@ const DESCRIPTIONS = {
   'guides/feature-json': 'feature.json declares what a feature is: its id, settings, where it runs and the capabilities it opts into.',
   'guides/hooks': 'hooks.json says which game functions your feature runs from, the game events it hears and the game files it touches.',
   'guides/ui-edits': "Move, restyle or add to the game's own screens with ui.json edits, written for you by ec-feature ui-diff.",
-  'guides/module': 'The Lua module Extra Cover calls: setup, update, onEvent, prefix and postfix, and the rules your code follows.',
+  'guides/module': 'The Lua module Extra Cover calls: setup, update, onHook, onMoment, prefix and postfix, and the rules your code follows.',
   'guides/testing': 'Run your feature and its tests against a pretend game with ec-feature test, before it ever reaches Cricket 26.',
   'guides/building': 'What ec-feature build makes, how a pack is signed and how players get your feature.',
   'guides/finding-hooks': "Find the game functions to hook: pull your game's scripts, read decompiled Lua and pick a target Extra Cover can hook.",
+  'guides/designing': 'Turn an idea into a short design before any code: what players see, what it needs and how you will know it works.',
+  'guides/changing-screens': "Find the screen you want, see what it shows and change it with edits that survive game updates.",
+  'guides/preview': 'See what your feature draws, and play a scripted match through it, without opening Cricket 26.',
+  'guides/can-it-port': 'A self-check for an existing mod: whether it can become a feature, and what would be missing.',
+  'guides/troubleshooting': 'What to do when a feature does not install, does not run or shows nothing.',
   'guides/porting': "Port an existing Lua mod to a feature: map the mod's habits to hooks, capabilities and ctx.",
   'guides/game-updates': 'What carries on by itself when Cricket 26 updates, and what to do when your feature needs a new version.',
   'guides/ai-agents': 'Instructions for Claude, Codex and other coding agents building Extra Cover features.',
