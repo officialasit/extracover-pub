@@ -391,7 +391,7 @@ sound data as a new sound, and no game sound is replaced. So:
 - a WAV named in `sounds` is not in `ctx.data`, and does not count toward its 1 MB.
 
 A sound is a plain WAV: 8 to 32-bit (or 32-bit float), mono or stereo,
-8 to 96 kHz, up to 30 seconds, and up to 60 seconds and 12 MB for one feature's
+8 to 96 kHz, up to 30 seconds and 8 MB, and up to 60 seconds and 12 MB for one feature's
 sounds together. Extra Cover turns it into the game's own format
 (stereo, 44.1 kHz) at install; `ec-feature check` makes the same conversion
 and refuses a file it could not use. Keep it short and not too loud: the

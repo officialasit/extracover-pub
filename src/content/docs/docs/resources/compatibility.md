@@ -42,7 +42,7 @@ instead of loading it.
 | Line hooks (`lines`) | Stable | a game value changed mid-function |
 | Game events (`events`, `onGameEvent`) | Stable | |
 | Overlay (`draw`, `canvas.box`, `canvas.text`) | Stable | |
-| `canvas.image` (`images`) | Stable | a game UI texture |
+| `canvas.image` (`overlayImages`) | Stable | a game UI texture |
 | `ctx.match` | Stable | compared ball by ball with the score bar |
 | `input`: pad buttons | Stable | L3; keyboard keys not yet seen |
 | `controls`, live settings, text and colour controls | Stable | |
@@ -64,7 +64,7 @@ instead of loading it.
 | `fast` | Experimental | |
 | Stopping a feature at the end of a match (menus, a second match, rain, super over) | Experimental | the first steps only |
 | `canvas.image` `crop` and `colour` | Experimental | |
-| `input`: D-pad, sticks (`ctx.input.axis`), `onRelease` | Stable | `l2` and `r2` are on or off, with nothing in between |
+| `input`: D-pad, sticks (`ctx.input.axis`), `onInputRelease` | Stable | `l2` and `r2` are on or off, with nothing in between |
 | `debug`, `ctx.debug`, live reload, traces, `inspect` / `fixture` | Developer mode | yes |
 
 `ec-feature check` names the experimental parts a feature uses, and

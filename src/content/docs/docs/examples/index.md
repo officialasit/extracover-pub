@@ -19,7 +19,7 @@ Small, complete features. Each passes `ec-feature check` and
 | [corner-tally](./corner-tally/) | Drawing on screen (`overlay`, `draw`) from game events |
 | [pitch-report-accent](./pitch-report-accent/) | A feature made only of UI edits (`ui.json`, no Lua) |
 | [intro-tagline](./intro-tagline/) | Your own line on a game screen, step by step in [Changing a game screen](../guides/changing-screens/): `props` on the view model `ec-feature screens` names, a hook on its own function, a bound `TextBlock` that follows the game's `IsVisible`, a text box (`controls`) |
-| [pitch-wind-note](./pitch-wind-note/) | Your own value in a game screen (`props`, `ctx.ui.set`, `ui.json`) and the game's own sounds (`sound`) |
+| [pitch-wind-note](./pitch-wind-note/) | Your own value in a game screen (`props`, `ctx.ui.set`, `ui.json`) and the game's own sounds (`gameSounds`) |
 | [pitch-tips](./pitch-tips/) | Modules (`src/<name>.lua`, `use`), data files (`data/`, `ctx.data`) and a folder of its own (`files`) |
 | [extra-reviews](./extra-reviews/) | Changing one value in the middle of a game function (`lines`, `line(name, ...)`): DRS reviews per innings, on a function of the file itself |
 | [chant-control](./chant-control/) | Changing game fields (`writes`, `ctx.game.set`), an `optional` hook, the debug panel (`debug`), a list (`controls`) |

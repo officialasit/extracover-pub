@@ -16,7 +16,7 @@ sidebar:
 | `ctx.sound.play(name)` | Only with `"gameSounds": true`. Asks the game's sound player to play one of its sound names (`^%a[%w_]*$`, up to 48); an unknown name plays nothing. At most 8 a second. Returns `true`, or `false` and a reason. |
 | `ctx.sound.stop(name, fade)` | Stops the copies of `name` your feature started (nil: all of yours), fading over `fade` seconds (0-5, default 0.3). Never the game's own copy. Extra Cover also stops them at a reset, a switch-off and when the feature leaves a match it may run in. |
 | `ctx.sound.isPlaying(name)` | Whether any copy of that sound is playing, the game's included. |
-| `ctx.util.colour(hex, a)` | Only with a colour control. `"#RRGGBB"` as `{ r, g, b, a }` (0-1) for canvas; white for anything else. |
+| `ctx.util.colour(hex, a)` | For every feature. `"#RRGGBB"` as `{ r, g, b, a }` (0-1) for canvas; white for anything else. |
 | `ctx.time.slow(factor, seconds)` | Only with `"time": true`. The game at `factor` of its speed (0.1-0.9) for `seconds` (0.2-5, real time). Returns `true`, or `false` and why. Only while the ball is dead, no replay runs and the game is at normal speed. Extra Cover puts the speed back, always. |
 | `ctx.time.stop()`, `ctx.time.active()` | Normal speed now; whether your slow motion is on. |
 | `ctx.camera.shot{ at, look, fov, seconds, to }` | Only with `"camera": true`. `at` and `look` are `{ x, y, z }` in metres (the middle of the pitch at 0, `y` up; up to 250 m out, 0.3-120 m high), `fov` 5-90 degrees (default 35), `seconds` 0.5-10. `to` (any of `at`, `look`, `fov`) moves there, eased. Returns `true`, or `false` and why. Only while the ball is dead and no replay runs; the ball going live ends it that frame. |

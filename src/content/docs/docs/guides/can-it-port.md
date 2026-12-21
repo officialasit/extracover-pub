@@ -79,7 +79,7 @@ port's `DESIGN.md`.
 | Calls the game's own functions and modules | `imports` (read-only) and the objects the hook hands you |
 | Changes presentation values: lighting, visual config, the match settings tile | `tune` (only files under `intermediatelua/visualconfig/`, `intermediatelua/lighting/` and `design/matchsettingstile_config.lua`) |
 | Reacts to game events (a six, a wicket, a ball bowled) | `events` + `onGameEvent` |
-| Draws its own HUD from Lua **during a match** (boxes, text, the game's UI textures, a cell of an image sheet, a tint) | `overlay` + `draw(canvas, dt)`, `images` for pictures (`crop`, `colour`) |
+| Draws its own HUD from Lua **during a match** (boxes, text, the game's UI textures, a cell of an image sheet, a tint) | `overlay` + `draw(canvas, dt)`, `overlayImages` for pictures (`crop`, `colour`) |
 | Puts its own values on one of the game's screens, in or out of a match (a label, a number, a picture) | `props` + `ctx.ui.set`, `ui.json`; a hook with `runsIn: "anywhere"` to reach menu screens |
 | Edits a game screen's XAML | `ui.json` |
 | Reads where players stand, who is batting or bowling, where the ball is | `"players": true`, `ctx.players` (read only) |
