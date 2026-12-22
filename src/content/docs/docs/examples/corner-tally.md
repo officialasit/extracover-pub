@@ -56,6 +56,9 @@ Every file of the example, as it is in the SDK's `examples/corner-tally/` folder
 --
 -- No hooks: the file is the one Extra Cover draws from, and the events come
 -- with every match. It only shows numbers, so "runsIn": "anywhere".
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 ---@type ExtraCoverFeature
 local M = {}

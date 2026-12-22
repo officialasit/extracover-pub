@@ -67,6 +67,9 @@ Every file of the example, as it is in the SDK's `examples/over-pace/` folder. C
 -- bar is set up for each match ("matchStart", with a reset) and updates every
 -- frame, which gives the passing time. Both files share ONE copy of this
 -- module: the same tables, one setup(), one settings table, one log.
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 ---@type ExtraCoverFeature
 local M = {}

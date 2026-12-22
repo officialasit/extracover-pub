@@ -16,6 +16,10 @@ All notable changes to the Extra Cover SDK. The format follows
 
 ### Added
 
+- **Who owns what is written down:** your mod is yours, the SDK code inside it
+  stays Extra Cover's under the SDK's licence. The template, examples and library
+  carry two notice lines to keep; run `ec-feature add <module>` again for a copy
+  you already have. Contributions have their own terms.
 - **`ec-feature` from anywhere on Windows:** put the download's folder on your
   `PATH` and type `ec-feature`; no `npm link`. The README, the tutorial and the
   skill start from the download, which has LuaJIT inside, and say how to update.

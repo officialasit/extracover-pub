@@ -176,6 +176,8 @@ paste. Never put game files, game code or personal details in it.
 - Never invent hook targets: each must be defined exactly once in the real
   game file, and the file must be one the game loads.
 - Don't edit the SDK to make a check pass; fix the feature.
+- Keep the `Required Notice:` and `Licence:` lines in Lua files that came from
+  the SDK (the template, examples, library) while any of its code is left.
 - Don't ask the person to turn on developer mode for a pack you did not build
   from their own folder.
 

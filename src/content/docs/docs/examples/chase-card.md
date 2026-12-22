@@ -65,6 +65,9 @@ Every file of the example, as it is in the SDK's `examples/chase-card/` folder. 
 -- It only shows numbers, so "runsIn": "anywhere". Any value of the match can be
 -- nil (a match with no over limit, a game update): a line without its numbers
 -- is left out.
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 ---@type ExtraCoverFeature
 local M = {}

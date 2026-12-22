@@ -73,6 +73,9 @@ Every file of the example, as it is in the SDK's `examples/steady-hands/` folder
 --   return "replace", ...   -> the call returns these instead
 -- Anything else, or an error, and the game behaves exactly as without the
 -- feature. Offline matches only (no "runsIn"): it changes play.
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 ---@type ExtraCoverFeature
 local M = {}

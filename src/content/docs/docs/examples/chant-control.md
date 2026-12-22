@@ -75,6 +75,9 @@ Every file of the example, as it is in the SDK's `examples/chant-control/` folde
 --                                 starts a chant once it reaches 9
 -- Extra Cover puts both back at the feature's reset, when it switches off,
 -- and when it leaves an ordinary offline match.
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 ---@type ExtraCoverFeature
 local M = {}

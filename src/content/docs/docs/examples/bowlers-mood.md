@@ -61,6 +61,9 @@ Every file of the example, as it is in the SDK's `examples/bowlers-mood/` folder
 -- A reaction after every ball would be tiring, so there are quiet balls between
 -- them ("gap"). The game's own scenes come first: after a wicket, an appeal or a
 -- review Extra Cover makes ours wait, so a wicket takes back what was asked.
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 ---@type ExtraCoverFeature
 local M = {}

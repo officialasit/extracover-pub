@@ -82,6 +82,9 @@ Windy=Big swing: keep the slips in
 -- feature (ctx.data). If the player has put a tips.txt in the feature's own
 -- folder (ctx.files; "files": true in feature.json), theirs wins. The tip
 -- shows in the pitch report through a prop (hooks.json) and ui.json.
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 local tips = use("tips")
 
@@ -116,6 +119,9 @@ return M
 ```lua title="src/tips.lua"
 -- Tips: reading "Band=Tip" lines, and which band a wind speed is in.
 -- A module of the feature: src/feature.lua loads it with use("tips").
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 local T = {}
 

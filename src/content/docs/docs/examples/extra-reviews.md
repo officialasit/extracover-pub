@@ -70,6 +70,9 @@ Every file of the example, as it is in the SDK's `examples/extra-reviews/` folde
 -- answer). The line hook runs right after that line with the local it set,
 -- and answers "set" with the number the player chose.
 ---@type ExtraCoverFeature
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 local M = {}
 local reviews = 3
 

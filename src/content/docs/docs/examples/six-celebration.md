@@ -64,6 +64,9 @@ Every file of the example, as it is in the SDK's `examples/six-celebration/` fol
 --   time      half speed for the first moments; Extra Cover puts it back
 -- Anything can be missing (no batter found, the camera busy): then nothing is
 -- shown, and the game carries on as it was.
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 ---@type ExtraCoverFeature
 local M = {}

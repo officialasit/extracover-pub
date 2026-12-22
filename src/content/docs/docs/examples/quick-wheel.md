@@ -83,6 +83,9 @@ Every file of the example, as it is in the SDK's `examples/quick-wheel/` folder.
 --
 -- The wheel and the toast are the SDK's library module `ui` (ec-feature add
 -- ui): this file is only what is the feature's own. It only draws, so "runsIn": "anywhere".
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 
 ---@type ExtraCoverFeature
 local M = {}
@@ -147,6 +150,9 @@ return M
 --
 --   local slide = use("ui").tween(-200, 40, 0.3)      -- from, to, seconds
 --   local x, done = slide(dt)                         -- each frame
+--
+-- Required Notice: Copyright 2026 Asit Joshi (Extra Cover SDK)
+-- Licence: https://polyformproject.org/licenses/shield/1.0.0 (SDK code only: what you write is yours)
 local U = {}
 
 -- 0 to 1, slow at both ends
