@@ -14,8 +14,56 @@ All notable changes to the Extra Cover SDK. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Product first:** the `extracover-sdk` skill and `AGENTS.md` question a new
+  idea one question at a time, agree a one-page plan, then build.
+  [Designing a feature](../../guides/designing/) starts with who it is for and the
+  smallest version worth playing. `ec-feature agents` brings this to a feature
+  you already have.
+- **Asking for what is missing:** a coding agent drafts a capability request or
+  an idea and sends it after your yes; both forms ask whether you will help
+  build it.
+- **A moment says what happened:** `onMoment(name, info)`. `info` holds plain
+  values: four or six, how the batter got out and who, the timing and the edge,
+  the bowler's speed (as the score bar shows it), delivery and length. Features
+  that take only the name work as before. In tests,
+  `f.moment("boundary", { six = true, runs = 6 })`.
+- **Two examples:** `six-celebration` (moments, players, camera, slow motion)
+  and `chase-card` (a stats card with its own page in the pause menu).
+- **Three more examples:** `bowlers-mood` (player reactions), `fifty-badge` (its
+  own picture on the screen) and `full-house` (values in a game data file).
+- **`ctx.scene`** (`"scenes": true`): one of the game's own player reactions
+  after a ball, by name: `ctx.scene.afterBall("captain-clap")`. In tests,
+  `f.ballEnds()`.
+- **`submit` asks for less:** read access, and none for a public repository.
+  Your signed build comes back as a download linked from your signing request,
+  so nobody needs to write to your repository.
+- **`ctx.match.get()` has the `target`, `maxOvers` and `ballsPerOver`.**
+- **Bigger text on screen:** `canvas.text` takes `size = "large"`, `"xlarge"`
+  and `"huge"` beside `small` and `medium`.
+- **`shot` is described as it is:** every ball the batter plays at, a play and
+  a miss included. `info.contact` says whether the bat met it.
+
+### Fixed
+
+- **`init` makes a feature that works in the game as it is:** it says it is
+  running on the first ball, then shows a line at every boundary and wicket. It
+  used to hook a made-up game file, so it passed `check`, `test` and `build` and
+  then could not be installed. That start is now `init --hooks`, and `check` says
+  while its placeholder is still there.
+- `doctor` checks the installed Extra Cover version and feature host. `dev` keeps the built pack and stops before opening an incompatible app. Older extraction tools still work with `game pull`.
+
 ### Changed
 
+- **`preview` says why a picture did not show:** `canvas.image` answers `false`
+  and a reason, and nothing showed it. With no hooks of its own, `check` now
+  names the `file` a feature needs.
+- **The command-line tool is one file a command** (`lib/commands/`) instead of one
+  long file. Every command works as before.
+- **`imports` refuses the game's debug and editor modules**, and the ones that
+  run text as code or write files. Reached through another game module they read
+  as `nil`. With `game/lua` there, `check` also reads each module you import.
 - **`check` says when code of yours never runs:** a function of your module that
   nothing in feature.json or hooks.json calls, such as `update` with no
   `update` hook. The tests call it, so they pass; the game never does.

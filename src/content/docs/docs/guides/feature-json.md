@@ -37,7 +37,8 @@ end
 
 Positions are 1920 x 1080 screen pixels from the top left, whatever the
 player's resolution. Up to 64 boxes and 32 lines of text a frame, a line at
-most 120 characters, sizes `small` and `medium`. It is drawn with the game's
+most 120 characters, in five sizes: `small` and `medium` for lines of text,
+`large`, `xlarge` and `huge` for a title or one big number. It is drawn with the game's
 own widgets, in the match HUD. Keep it small, clear of the score
 bar and the middle of the screen, and cheap (it runs every frame); never
 keep `canvas`. A feature that only draws needs no hooks: set `file` to
@@ -136,8 +137,10 @@ end
 ```
 
 Fields: `innings`, `overs` (completed), `balls` (legal balls this over),
-`runs`, `wickets`, `freeHit`, `completed`, `battingTeam`, `fieldingTeam`, and
-`striker`, `nonStriker` and `bowler` with their names and figures. Any of them
+`runs`, `wickets`, `freeHit`, `completed`, `battingTeam`, `fieldingTeam`,
+`target` (the score to reach, in the last innings only), `maxOvers` (`nil` in a
+match with no limit), `ballsPerOver`, and `striker`, `nonStriker` and `bowler`
+with their names and figures. Any of them
 can be `nil` (a game update can move one), so check before you use them. In
 tests, `f.setMatch{ ... }` sets what it returns.
 
@@ -215,6 +218,26 @@ ball goes live, at a replay, a new match, an error or a switch-off. It answers
 `false` and why when the game is already changing the speed itself. Offline
 features only: online, game time is shared with the other player. In tests,
 `f.speed()`.
+
+## A scene after the ball
+
+After some balls the game cuts to a player: the bowler claps, the captain waves
+a fielder over. With `"scenes": true` your feature chooses who and what:
+
+```lua
+function M.onMoment(name, info)
+  if name == "boundary" and info.six then ctx.scene.afterBall("captain-angry") end
+end
+```
+
+Ask any time during the ball; the scene comes as that ball ends, in place of
+what the game would have shown. When the game has something of its own to show
+(a wicket, an appeal, a review, a stats card) yours waits for the next free
+ball, six at most. `afterBall` answers `true`, or `false` and why, and
+`ctx.scene.waiting()` says what is still to come. The names are a fixed list
+([reference](../../reference/ctx/)), each a scene the game plays at this moment
+itself, so a wrong name is refused and cannot upset the game. Offline features
+only. In tests, `f.ballEnds()` answers the scene that was shown.
 
 ## Keys and buttons
 

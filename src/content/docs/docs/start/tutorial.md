@@ -36,9 +36,14 @@ node extracover-sdk/bin/ec-feature.js doctor
 ## 2. Start a feature
 
 ```sh
-node extracover-sdk/bin/ec-feature.js init match-timer
+node extracover-sdk/bin/ec-feature.js init match-timer --hooks
 cd match-timer
 ```
+
+`--hooks` starts a feature that runs from one of the game's own functions, which
+you choose in step 3. (Without it, `init` makes a small feature that works at
+once: it shows a line at every boundary and wicket. Try one first if you want to
+see something in the game before you write anything.)
 
 Open `feature.json` and set your name as `author`. Leave `id` alone: it is how
 Extra Cover recognises updates of your feature, so it never changes once you

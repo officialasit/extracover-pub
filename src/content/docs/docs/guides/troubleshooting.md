@@ -22,6 +22,7 @@ to fix each piece.
 | `Note: hooks not checked against your game` / `UI edits checked for form only` | Run `ec-feature game pull` in the feature folder (Extra Cover must be installed). Then `check` tests your hooks and UI edits against your own game's files. |
 | `game/ is from game build N; your game is build M` | The game updated. Run `ec-feature game pull` again, then `check`. |
 | `AGENTS.md is not one ec-feature wrote` | `ec-feature agents` never overwrites your own instructions. Move yours aside and run it again (then copy your notes below its last line), or add the SDK's instructions to yours by hand: `ec-feature docs agents`. |
+| `lacks the feature host` or `Could not verify the Extra Cover feature host` | Install a feature-enabled Extra Cover beta and run `ec-feature doctor` again. If you have several copies, set `EC_APP` to the beta installation folder. Older versions such as 0.6.0 can supply extraction tools for `game pull` but cannot install features. |
 | doctor: `AGENTS.md from an older SDK` | Run `ec-feature agents`: it brings the instructions for coding agents up to date and keeps your notes below the last line. |
 | `this LuaJIT cannot list bytecode ... locals were not checked` | Your LuaJIT has no `jit.*` library. Line hooks were still compiled; Extra Cover checks their locals at install. To check them here too, use a LuaJIT with its `jit` folder: the SDK's Windows download has it from this version on. |
 | `has no feature.json: run this in your feature's folder` | Run the command inside the feature folder, or give the folder as the last argument. |
@@ -71,7 +72,7 @@ to fix each piece.
 | `Not submitted: check has not tested your feature against your game's files` | Run `ec-feature game pull`, then `submit` again. |
 | `GitHub has no commit … yet: push it` | Commit and push, then `submit` again. |
 | `Not sent: GitHub CLI (gh) not installed` / `gh is not logged in` | Install the [GitHub CLI](https://cli.github.com) and run `gh auth login`, or use the link `submit` prints. |
-| Why does `submit` ask for write access? | GitHub lets only collaborators with write access make a release, and your signed build comes back as a release in your repository. Nothing else is pushed; remove the access once your build is out, if you like. |
+| Why can the person I invited write to my repository? | `submit` asks for read access, but GitHub has none for a private repository of a personal account: every collaborator there can write. Nothing is ever pushed. A public repository or an organization's needs no write access; or remove the access once your build is out. |
 
 ## In the game
 

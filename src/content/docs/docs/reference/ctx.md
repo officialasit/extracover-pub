@@ -21,9 +21,11 @@ sidebar:
 | `ctx.time.stop()`, `ctx.time.active()` | Normal speed now; whether your slow motion is on. |
 | `ctx.camera.shot{ at, look, fov, seconds, to }` | Only with `"camera": true`. `at` and `look` are `{ x, y, z }` in metres (the middle of the pitch at 0, `y` up; up to 250 m out, 0.3-120 m high), `fov` 5-90 degrees (default 35), `seconds` 0.5-10. `to` (any of `at`, `look`, `fov`) moves there, eased. Returns `true`, or `false` and why. Only while the ball is dead and no replay runs; the ball going live ends it that frame. |
 | `ctx.camera.stop()`, `ctx.camera.active()`, `ctx.camera.free()` | Hand the camera back now; whether your shot is on; whether one may start. |
+| `ctx.scene.afterBall(name)` | Only with `"scenes": true`. The game shows this scene as the ball ends: `bowler-fired-up`, `bowler-clap`, `bowler-fed-up`, `bowler-shake-off`, `bowler-angry-walk`, `bowler-storm-off`, `captain-clap`, `captain-angry`, `captain-gesture`, `fielder-clap`, `fielder-angry`. Returns `true`, or `false` and why. It waits while the game has something of its own to show (a wicket, an appeal, a review, a stats card), six balls at most, and is dropped at the end of an innings and in a match with scenes switched off. Asking again replaces it. |
+| `ctx.scene.waiting()`, `ctx.scene.cancel()` | The scene still to be shown, or nil; take it back. |
 | `ctx.players.get()` | Only with `"players": true`. A fresh list of everyone on the field, by id: `id`, `side` (`"batting"` or `"fielding"`), `role` (`"striker"`, `"nonStriker"`, `"bowler"`, `"keeper"` or nil), `name`, `at` `{ x, 0, z }`, `facing` `{ x, z }`. `nil` outside a match; any value but `id`, `side` and `at` may be nil. |
 | `ctx.players.find(role)`, `ctx.players.ball()` | The player with that role, or nil; `{ at = { x, y, z } }` for the ball, or nil. |
-| `ctx.match.get()` | Only with `"match": true`. A fresh table: `innings`, `overs` (completed), `balls` (legal balls this over), `runs`, `wickets`, `freeHit`, `completed`, `battingTeam`, `fieldingTeam`, and `striker`, `nonStriker` (`name`, `runs`, `balls`) and `bowler` (`name`, `overs`, `wickets`, `runs`). `nil` outside a match; any value can be `nil`. Read as the score bar reads it, at most once a frame. |
+| `ctx.match.get()` | Only with `"match": true`. A fresh table: `innings`, `overs` (completed), `balls` (legal balls this over), `runs`, `wickets`, `freeHit`, `completed`, `battingTeam`, `fieldingTeam`, `target` (the score to reach to win: the last innings only), `maxOvers` (this innings, less any lost to rain; `nil` without a limit), `ballsPerOver`, and `striker`, `nonStriker` (`name`, `runs`, `balls`) and `bowler` (`name`, `overs`, `wickets`, `runs`). `nil` outside a match; any value can be `nil`. Read as the score bar reads it, at most once a frame. |
 | `ctx.input.down(name)` | Only with `input`. Whether that key or button is held, as of the last frame of a match. |
 | `ctx.input.axis(name)` | Only with `input`. A stick's position (`ljoy-x` ... `rjoy-y`, -1 to 1) or a trigger (`l2`, `r2`: 0 or 1, never in between), as of the last frame; 0 for a name `input` does not list. |
 | `ctx.debug.set(key, value)`, `.clear(key)`, `.note(text)`, `.show(on)`, `.on()` | Only with `"debug": true`. Rows (16, key 24 and value 80 characters) and the last 5 notes in Extra Cover's debug panel (left edge, from y 300 so your own top-left drawing stays clear), under its own rows (state, errors, time). Drawn only while developer mode is on; otherwise the calls do nothing. |
@@ -34,7 +36,7 @@ sidebar:
 | `ctx.game.set(obj, field, value)` | Only with `writes`. Sets one of the listed fields on a game object. Values: nil, true/false, finite numbers, text up to 4096, or a plain table of those up to 2 levels and 64 entries (copied). Put back at the feature's reset, when it switches off, and when an offline-only feature leaves an ordinary offline match, unless the game changed it since. Returns `true`, or `false` and a reason. |
 | `ctx.files` | Only with `"files": true`. Below. |
 | `ctx.data.read(name)`, `ctx.data.list()` | Only with a `data/` folder. A data file's bytes (or nil and a reason); the sorted names. |
-| `ctx.data.image(name)` | A `.png` in `data/` as pixels: `width, height, rgba` (4 bytes a pixel, top row first), ready for `ctx.pictures.fromPixels`; or nil and why. Extra Cover decodes it at install: 8-bit (grey, grey + alpha, RGB, RGBA or palette), not interlaced, up to 512x512 each and 524288 pixels in all. `check` refuses one it cannot read. |
+| `ctx.data.image(name)` | A `.png` in `data/` as pixels. Returns three values, `local w, h, rgba = ctx.data.image("badge.png")` (4 bytes a pixel, top row first), ready for `ctx.pictures.fromPixels(engine, w, h, rgba)`; or nil and why. Extra Cover decodes it at install: 8-bit (grey, grey + alpha, RGB, RGBA or palette), not interlaced, up to 512x512 each and 524288 pixels in all. `check` refuses one it cannot read. |
 | `ctx.pictures` | Only with `"pictures": true`. Below. |
 | `ctx.ui.set(vm, name, value)` | Only with `props`. Sets one of your `props` on a view model of that class; the value becomes its type (text: 256 characters, control characters as spaces; int: whole, 32-bit; number: finite; image: a picture the game made, or nil). Returns `true`, or `false` and a reason. |
 
@@ -73,7 +75,7 @@ Pictures for `image` props, and pixels from textures. Each call returns a handle
 
 | Call | |
 |---|---|
-| `fromPixels(engine, w, h, pixels)` | `pixels`: `w * h * 4` bytes, RGBA. Sides 1-2048, at most 1048576 pixels. Ready: `.picture` (for an `image` prop), `.width`, `.height`. |
+| `fromPixels(engine, w, h, pixels)` | `pixels`: `w * h * 4` bytes, RGBA. Sides 1-2048, at most 1048576 pixels. Ready: `.picture` (for an `image` prop only; `canvas.image` takes the handle), `.width`, `.height`. |
 | `readPixels(engine, texture)` | A texture the game made, or one of the feature's own handles. Ready: `.pixels` (4 bytes a pixel, as the texture stores them), `.width`, `.height`. |
 | `release(handle)` | Frees its picture now. |
 | `step()` | Advances working pictures (hooks do this too). |
@@ -88,8 +90,8 @@ each 0 to 1 (missing parts are 1). Numbers out of range are clamped.
 | Call | |
 |---|---|
 | `canvas.box(x, y, w, h, colour)` | A filled rectangle. At most 64 a frame. |
-| `canvas.text(x, y, text, opts)` | One line, at most 120 characters (control characters become spaces), at most 32 a frame. `opts`: `size` `"small"` (default) or `"medium"`, `align` `"left"` (default), `"centre"` or `"right"` within `width` (default 600, at most 1920), `colour`. |
-| `canvas.image(src, x, y, w, h, opts)` | A picture at `w` x `h`: `src` is the name of one of the game's UI textures (in its `uitextures` table) or a ready picture from `ctx.pictures`. At most 16 a frame. `opts.alpha` 0-1; `opts.crop` `{ u0, v0, u1, v1 }` (each 0-1, `u0 < u1`, `v0 < v1`) draws that cell of the picture, a bad one draws nothing and returns `false` with a reason; `opts.colour` `{ r, g, b }` tints it. Returns `false` and a reason for any other `src`. An older Extra Cover returns `false`, "not switched on". |
+| `canvas.text(x, y, text, opts)` | One line, at most 120 characters (control characters become spaces), at most 32 a frame. `opts`: `size` `"small"` (default, a line 28 high), `"medium"` (38), `"large"` (44), `"xlarge"` (64) or `"huge"` (100), `align` `"left"` (default), `"centre"` or `"right"` within `width` (default 600, at most 1920), `colour`. |
+| `canvas.image(src, x, y, w, h, opts)` | A picture at `w` x `h`: `src` is the name of one of the game's UI textures (in its `uitextures` table) or a picture from `ctx.pictures`: the handle itself, not its `.picture`, once its `state` is `"ready"`. At most 16 a frame. `opts.alpha` 0-1; `opts.crop` `{ u0, v0, u1, v1 }` (each 0-1, `u0 < u1`, `v0 < v1`) draws that cell of the picture, a bad one draws nothing and returns `false` with a reason; `opts.colour` `{ r, g, b }` tints it. Returns `false` and a reason for any other `src`. An older Extra Cover returns `false`, "not switched on". |
 | `canvas.width`, `canvas.height` | 1920, 1080. |
 
 Each call returns `false` past the cap. What is not drawn in a frame is not

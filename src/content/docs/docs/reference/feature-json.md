@@ -27,8 +27,9 @@ sidebar:
 | `debug` | boolean | `true` gives `ctx.debug`, a panel Extra Cover draws while developer mode is on. |
 | `time` | boolean | `true` gives `ctx.time`: slow motion while the ball is dead. Not with `runsIn: "anywhere"`. |
 | `camera` | boolean | `true` gives `ctx.camera`: a short camera shot while the ball is dead. |
+| `scenes` | boolean | `true` gives `ctx.scene`: one of the game's own player scenes as a ball ends. Not with `runsIn: "anywhere"`. |
 | `players` | boolean | `true` gives `ctx.players`: who is on the field, where they stand, and the ball. |
-| `match` | boolean | `true` gives `ctx.match.get()`, a plain copy of the score and players. |
+| `match` | boolean | `true` gives `ctx.match.get()`, a plain copy of the score, the target and the players. |
 | `input` | list | 1-12 keys, buttons or sticks the feature reads during matches: keyboard `a`-`z`, `0`-`9`, `F1`-`F12`; pad `cross`, `circle`, `square`, `triangle`, `l1`, `r1`, `l2`, `r2`, `l3`, `r3`, `dpad-up`, `dpad-down`, `dpad-left`, `dpad-right` (never `start`, the game's pause); sticks `ljoy-x`, `ljoy-y`, `rjoy-x`, `rjoy-y` (values only, no presses). `l2` and `r2` are presses and a pressure. Gives `onInput(name)`, `onInputRelease(name)`, `ctx.input.down(name)` and `ctx.input.axis(name)`. |
 | `sounds` | object | 1-32 of your own sounds, name → a `.wav` in `data/` (name `^[a-z][a-z0-9_]{0,23}$`, not `sfx…`). Played with `ctx.sound.play(name)` in matches. WAV: 8-32 bit or float, mono/stereo, 8-96 kHz, up to 30 s and 8 MB each, 60 s together. |
 | `fast` | boolean | `true` keeps your code compiled by LuaJIT's JIT. Only for heavy loops (pixels, big tables): Extra Cover cannot stop a runaway loop in compiled code, so the review checks every loop is bounded. See Time. |

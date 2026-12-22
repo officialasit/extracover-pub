@@ -17,17 +17,20 @@ ec-feature test
 ec-feature build
 ```
 
-`init` starts from the template:
+What `init` makes works as it is: on the first ball of an offline match it says
+it is running, then it shows a line at every boundary and wicket. Try that
+first, then change `src/feature.lua`.
 
 <FileTree>
 - my-feature/
   - feature.json      what it is: id, name, version, settings
-  - hooks.json        where it runs: game file, functions, events
+  - hooks.json        where it runs: game file, functions, moments
   - src/
     - feature.lua     the code
   - test/
     - feature_test.lua
   - types/            editor support (not packed)
+  - AGENTS.md         instructions for a coding agent
   - dist/             what `build` writes
 </FileTree>
 
@@ -96,7 +99,8 @@ return M
 }
 ```
 
-The names above are placeholders. Hook the real file and functions from your
+`ec-feature init my-feature --hooks` starts from this. The names are
+placeholders. Hook the real file and functions from your
 own game: [Finding hook points](../../guides/finding-hooks/) shows how.
 
 ```lua title="test/feature_test.lua"

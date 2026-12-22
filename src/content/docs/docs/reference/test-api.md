@@ -21,7 +21,7 @@ sidebar:
 | | |
 |---|---|
 | `f.module`, `f.ctx`, `f.log` | The module, its ctx, the lines it logged. |
-| `f.update(dt, ...)`, `f.event(name, ...)`, `f.moment(name)` (a moment in `moments`), `f.gameEvent(name, event, ...)`, `f.reset()` | Call it as the hooks would. `f.reset()` also puts back what `ctx.game.set` wrote, frees pictures and clears the error count and a switch-off after errors, as Extra Cover does. When every hook calling this way (for `f.event`, with this event) has `reset: true`, the call resets first. |
+| `f.update(dt, ...)`, `f.event(name, ...)`, `f.moment(name, info)` (a moment in `moments`; `info` holds only what that moment has), `f.gameEvent(name, event, ...)`, `f.reset()` | Call it as the hooks would. `f.reset()` also puts back what `ctx.game.set` wrote, frees pictures and clears the error count and a switch-off after errors, as Extra Cover does. When every hook calling this way (for `f.event`, with this event) has `reset: true`, the call resets first. |
 | `f.match{ offline = false }` | Leave the ordinary offline match tests start in (a menu, an online, ranked or co-op match, nets…). Then, as in the game, only calls from hooks with `runsIn: "anywhere"` reach the feature (unless `feature.json` says `"runsIn": "anywhere"`), what `ctx.game.set` wrote goes back at the next call (in the game, the next frame), and a reset that comes meanwhile waits for the next call that may act. `f.match{ offline = true }` comes back. |
 | `f.holding(name, ...)` | Calls `hold` as the game would: `true` while the game is held, `false` when it goes on, the hook's `max` included (time is the `dt` you pass `f.update`). `f.hold` is for buttons. |
 | `f.prefix(name, ...)`, `f.postfix(name, results, ...)`, `f.line(name, ...)` | The answer Extra Cover would act on, or nothing. For `f.line`, pass the locals in `hooks.json` order; `"return"` counts only for a line hook with `canReturn`. |
@@ -34,6 +34,7 @@ sidebar:
 | `f.wait(seconds)` | Time passes and none of your hooks is called; `f.update(dt)` passes time and calls your `update`. |
 | `f.speed()` | The game's speed with your slow motion (1 is normal; with `time`). `f.ballDead(false)` sends the ball live. |
 | `f.camera()`, `f.ballDead(dead)` | What the picture shows: `{ at, look, fov }` of your shot, or nil for the game's camera (time is the `dt` you pass `f.update`); the ball dead (how tests start) or, with `false`, live. |
+| `f.ballEnds(info)` | A ball ends (with `scenes`): the scene shown for your feature then, or nil. `{ wicket = true }`, `appeal` or `review` makes it wait; `{ inningsOver = true }` drops it. |
 | `f.setPlayers(list)`, `f.setBall(at)` | Who and what `ctx.players` sees from now on (with `players`); `nil` for nobody, as out of a match. Each player needs `id`, `side` and `at`. |
 | `f.setMatch(m)` | What `ctx.match.get()` returns from now on (copied as Extra Cover copies it). |
 | `f.press(name)`, `f.hold(name, on)` | A press of one of the feature's `input` keys (calls `onInput`, with it held meanwhile); hold or let go of one for `ctx.input.down`. |

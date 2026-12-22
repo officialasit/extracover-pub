@@ -17,6 +17,8 @@ export function siteUrls(site: URL | undefined, base = import.meta.env.BASE_URL)
     logo: new URL('images/brand-icon.png', home).href,
     installGuide: new URL(installGuide.path, home).href,
     privacy: new URL(privacyPage.path, home).href,
+    sdkPost: new URL(sdkPost.path, home).href,
+    docs: new URL('docs/', home).href,
   };
 }
 
@@ -38,6 +40,32 @@ export const privacyPage = {
   description: 'What Extra Cover and Pack Studio send over the internet and why: anonymous basic usage counts, optional detailed usage, reports you choose to send, and what stays on your PC.',
   modified: '2026-11-13',
 };
+
+// The SDK's launch post. Set both dates on the day it goes out.
+export const sdkPost = {
+  path: 'blog/introducing-the-extra-cover-sdk/',
+  title: 'Introducing the Extra Cover SDK — Build Mods for Cricket 26',
+  headline: 'Introducing the Extra Cover SDK',
+  description: 'Add your own code to Cricket 26: write Lua, test it without the game, try it in your own matches, and publish it for every Extra Cover player. Now in open beta.',
+  published: '2026-12-23',
+  modified: '2026-12-23',
+};
+
+export function postStructuredData(urls: ReturnType<typeof siteUrls>) {
+  const page = urls.sdkPost;
+  const org = { '@type': 'Organization', name: 'Extra Cover', url: urls.home, logo: { '@type': 'ImageObject', url: urls.logo } };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [{
+      '@type': 'BlogPosting', '@id': `${page}#article`,
+      headline: sdkPost.headline, description: sdkPost.description,
+      url: page, mainEntityOfPage: page, inLanguage: 'en',
+      datePublished: sdkPost.published, dateModified: sdkPost.modified,
+      image: urls.socialImage, author: org, publisher: org,
+      isPartOf: { '@id': `${urls.home}#website` },
+    }],
+  };
+}
 
 // Sitemap lastmod values. Update when a page's content meaningfully changes;
 // never stamp the build time.

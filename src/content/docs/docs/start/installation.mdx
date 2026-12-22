@@ -26,8 +26,10 @@ refuses, so `ec-feature check` warns when it runs on another version. See
 
 <Steps>
 
-1. Get the SDK and put it somewhere you keep tools, for example
-   `C:\dev\extracover-sdk`.
+1. Download the Windows zip from the
+   [SDK's releases](https://github.com/officialasit/extracover-sdk/releases) and
+   unzip it somewhere you keep tools, for example `C:\dev\extracover-sdk`. It
+   has LuaJIT in it. With Git you can clone the repository instead.
 
 2. Make `ec-feature` a command you can run from any folder:
 
@@ -61,7 +63,9 @@ refuses, so `ec-feature check` warns when it runs on another version. See
    ec-feature doctor
    ```
 
-   It says what is ready on this computer and how to fix what is not.
+   It says what is ready on this computer and how to fix what is not. Look for
+   `(feature host)` after your Extra Cover's version: that version can run
+   features. Extra Cover 0.6.0 and older cannot, so update it first.
 
 </Steps>
 

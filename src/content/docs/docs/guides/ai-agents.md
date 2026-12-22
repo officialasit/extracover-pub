@@ -27,13 +27,23 @@ and where each is, and `ec-feature docs <page>` prints one.
 
 1. `ec-feature init <id>` (or work in the existing feature folder). When one
    of the examples is close to what the person wants (`ec-feature docs examples`),
-   `ec-feature init <id> --from <example>` starts from it, tests included.
-2. **Design before code** (`ec-feature docs design`). Work out with the
-   person what the player sees and when, find those moments in their game
-   files (step 3), and pick the lightest capabilities that do it (table
-   below). Write the design brief as `DESIGN.md` and get their yes before
-   writing code. Ask before using `prefix`/`postfix`, line hooks,
-   `runsIn: "anywhere"` or `store`: each gets a closer signing review.
+   `ec-feature init <id> --from <example>` starts from it, tests included. Plain `init` gives a small feature that works
+   as it is; `init <id> --hooks` starts from a game function, with placeholder
+   names in hooks.json that you must replace with real ones.
+2. **Product first, then design, then code** (`ec-feature docs design`).
+   For a new feature, or a change to what players see: interview the person
+   before you plan. Ask **one question at a time**, offer your own answer to
+   each so they can just say yes, push back when an answer is vague, and stop
+   at about seven. Find out who it is for, the moment it happens, why it beats
+   the normal game, what could annoy a player, and the smallest version worth
+   playing. Look things up in the game files instead of asking. Then find those
+   moments in their game files (step 3), pick the lightest capabilities that do
+   it (table below), write the design brief as `DESIGN.md` and get their yes
+   before writing code. "Just build it" means: write the brief with your
+   assumptions marked, and still get that one yes. A bug fix or a small change
+   they described exactly needs no interview. Ask before using
+   `prefix`/`postfix`, line hooks, `runsIn: "anywhere"` or `store`: each
+   gets a closer signing review.
 3. Get **their** game files with `ec-feature game pull` (Extra Cover and the
    game on their PC; it fills `game/lua` and `game/xaml`, never committed).
    Find the functions to hook there (`ec-feature docs hooks`); `ec-feature find <name>` says
@@ -64,9 +74,9 @@ says where); a page named `docs/<NAME>.md` is also `ec-feature docs <page>`.
 
 | The feature needs to | Use | Example |
 |---|---|---|
-| Run as the game runs | an `update` hook | the template |
-| Know when something happens (a call it can hook) | an `event` hook, `reset` on the match start | the template |
-| React to a match moment | `moments` in hooks.json, `onMoment` (nothing from the game to keep); `events`/`onGameEvent` only when you need what the game passes | boundary-tally |
+| Run as the game runs | an `update` hook | `init --hooks` |
+| Know when something happens (a call it can hook) | an `event` hook, `reset` on the match start | `init --hooks` |
+| React to a match moment | `moments` in hooks.json, `onMoment(name, info)`: `info` says four or six, how out, timing, edge, speed (docs/REFERENCE.md); `events`/`onGameEvent` only for what `info` does not say | boundary-tally |
 | Change a function's arguments or skip it | a `prefix` hook | steady-hands |
 | Keep the game in a step for a few seconds | a `hold` hook with `max` (never a `prefix` that keeps answering `"skip"`); `f.holding` in tests | docs/FORMAT.md |
 | Change what a function returns | a `postfix` hook | steady-hands |
@@ -77,12 +87,13 @@ says where); a page named `docs/<NAME>.md` is also `ec-feature docs <page>`.
 | Show something on screen (boxes, text) | `"overlay": true`, `draw(canvas, dt)` | corner-tally |
 | Play one of the game's own sounds | `"gameSounds": true`, `ctx.sound.play(name)` | pitch-wind-note |
 | Play sounds of its own, or replace one of the game's | `sounds` in feature.json (WAVs in `data/`), `ctx.sound.play(name)`; a `prefix` answering `"skip"` on the function that plays the game's | boundary-bells |
-| Your settings in the game's pause menu | `"menu": "Title"` beside `controls`: Extra Cover builds the page; `onSettings` can then come mid-match; tests use `f.menu` | docs/FORMAT.md |
-| Slow motion between balls | `"time": true`, `ctx.time.slow(factor, seconds)` (offline only; Extra Cover puts the speed back); tests use `f.speed` / `f.ballDead` | docs/FORMAT.md |
-| Show a camera shot between balls | `"camera": true`, `ctx.camera.shot{...}` (only while the ball is dead); tests use `f.camera` / `f.ballDead` | docs/FORMAT.md |
-| See who is on the field, where they stand, and the ball | `"players": true`, `ctx.players.get()`, `.find(role)`, `.ball()` (any may be nil); tests use `f.setPlayers` / `f.setBall` | docs/FORMAT.md |
-| Read the score and players | `"match": true`, `ctx.match.get()` (any field may be nil); tests use `f.setMatch` | docs/FORMAT.md |
-| React to keys, controller buttons, the D-pad and sticks | `"input"` in feature.json (up to 12 names), `onInput(name)`, `onInputRelease(name)`, `ctx.input.down(name)`, `ctx.input.axis(name)`; tests use `f.press` / `f.release` / `f.hold` / `f.axis` | docs/FORMAT.md |
+| Your settings in the game's pause menu | `"menu": "Title"` beside `controls`: Extra Cover builds the page; `onSettings` can then come mid-match; tests use `f.menu` | chase-card |
+| Slow motion between balls | `"time": true`, `ctx.time.slow(factor, seconds)` (offline only; Extra Cover puts the speed back); tests use `f.speed` / `f.ballDead` | six-celebration |
+| Show a camera shot between balls | `"camera": true`, `ctx.camera.shot{...}` (only while the ball is dead); tests use `f.camera` / `f.ballDead` | six-celebration |
+| Show one of the game's own player reactions after a ball | `"scenes": true`, `ctx.scene.afterBall("captain-clap")` (names from the list in docs/REFERENCE.md; offline only); tests use `f.ballEnds` | bowlers-mood |
+| See who is on the field, where they stand, and the ball | `"players": true`, `ctx.players.get()`, `.find(role)`, `.ball()` (any may be nil); tests use `f.setPlayers` / `f.setBall` | six-celebration |
+| Read the score and players | `"match": true`, `ctx.match.get()` (any field may be nil); tests use `f.setMatch` | chase-card |
+| React to keys, controller buttons, the D-pad and sticks | `"input"` in feature.json (up to 12 names), `onInput(name)`, `onInputRelease(name)`, `ctx.input.down(name)`, `ctx.input.axis(name)`; tests use `f.press` / `f.release` / `f.hold` / `f.axis` | quick-wheel |
 | See what it is doing while you play | `"debug": true`, `ctx.debug` rows and notes (developer mode only) | chant-control |
 | Test on what the game really passes | `ctx.debug.inspect(value, label)` while playing, then `ec-feature fixture`; tests read `fixtures` | docs/FORMAT.md |
 | Keep a match the person played as a test | `ec-feature trace` after they play in developer mode; `test` replays `traces/` | docs/FORMAT.md |
@@ -90,10 +101,12 @@ says where); a page named `docs/<NAME>.md` is also `ec-feature docs <page>`.
 | Act online, ranked or co-op | `"runsIn": "anywhere"`, only if it cannot change play | boundary-tally |
 | Change the game's interface (XAML) | `ui.json` edits from `ec-feature ui-diff` (never a whole game file); no hooks.json or src/ if that is all | pitch-report-accent |
 | Split the code into modules | `src/<name>.lua`, loaded with `use("name")`; each compiles on its own | pitch-tips |
-| Timers, versioned saved data, messages between parts | `ec-feature add timers` / `saved` / `bus` (the SDK's library, copied into `src/`) | library/ |
+| Timers, versioned saved data, messages between parts, short on-screen messages and a pad wheel | `ec-feature add timers` / `saved` / `bus` / `ui` (the SDK's library, copied into `src/`) | library/ |
 | Ship data with the feature (tables, text) | files in `data/`, read with `ctx.data.read(name)` | pitch-tips |
 | Keep files on the player's PC (records, caches, files the player edits) | `"files": true`, `ctx.files` (its own folder only) | pitch-tips |
-| Make a picture from pixels, or read a texture's pixels | `"pictures": true`, `ctx.pictures` (a handle that turns ready over a few frames) | docs/REFERENCE.md |
+| Show its own picture (a PNG) on screen | the PNG in `data/`; `"pictures"`, `"overlay"` and `"overlayImages"`: `ctx.data.image` → `ctx.pictures.fromPixels(engine, w, h, rgba)` → `canvas.image(handle, ...)` | fifty-badge |
+| Read a texture's pixels, or make a picture from pixels | `"pictures": true`, `ctx.pictures` (a handle that turns ready over a few frames) | docs/REFERENCE.md |
+| Change values in the game's data about how it looks (crowd, light) | `tune` in hooks.json (looks only: it applies online too); `check` proves each path against `game/lua` | full-house |
 | Set a field on a game object | `writes` in hooks.json + `ctx.game.set(obj, field, value)`; put back at reset | chant-control |
 | Use a game module the hooked files do not import | `imports` in hooks.json (never call `import` yourself) | docs/REFERENCE.md |
 
@@ -104,6 +117,20 @@ calls the feature and acts on its answer), replace a whole game file, or reach f
 folder (the full list: docs/PORTING.md, "What a feature cannot do"). Say so rather than
 attempting a workaround. Pictures it makes from pixels (`ctx.pictures`) are
 the way to show its own art.
+
+**When the SDK cannot do it yet**, offer to ask for it; do not drop the idea
+quietly. First say what can be built today. Then draft a **capability request**
+(the SDK needs something new) or an **idea** (it should do or explain something
+better), show the person the exact text, and send it only after their yes: it is
+public. With the GitHub CLI: `gh issue list --repo officialasit/extracover-sdk
+--search "<words>"` first (add to an open one instead of a second), then
+`gh issue create --repo officialasit/extracover-sdk --title "Capability
+request: <what>" --body-file <file>`, with these headings: *Who it is for and
+what they would see*, *What you tried with the SDK as it is*, *The shape you
+would like*, *What could go wrong*, *Will you help build it?*, *Game build and
+SDK version*. Without it, give them
+https://github.com/officialasit/extracover-sdk/issues/new/choose and the text to
+paste. Never put game files, game code or personal details in it.
 
 ## Hard rules
 

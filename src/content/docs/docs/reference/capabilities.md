@@ -22,13 +22,14 @@ Players see the middle column before they install a feature. The signing review 
 | `outside-matches` | Run in menus, while a match is set up, and in online, ranked and co-op matches | Each hook marked runsIn "anywhere" runs in every mode: confirm it checks ctx.offline before changing play, and changes nothing in online, ranked or co-op matches |
 | `tune` | Change how the game looks (lighting, weather visuals, menu labels) | Every tuned value: it applies in every mode, online included, so it must only change looks |
 | `events` | Hear match moments (deliveries, boundaries, wickets) | OnGameEvent keeps no game object (event, gamers, players) after it returns, only numbers and text |
-| `moments` | Hear match moments (deliveries, boundaries, wickets) | What it does at each moment is plain to the player (it gets no game object, so it can keep none) |
+| `moments` | Hear match moments (deliveries, boundaries, wickets) | What it does at each moment is plain to the player, and it copes with any value of info being nil (it gets plain values, never a game object, so it can keep none) |
 | `overlay` | Draw on screen during matches | Stays small, readable and clear of the score bar, never covers the play, and keeps no canvas after draw() |
 | `images` | Show pictures on screen during matches | Every picture it shows: the game's own UI textures by name, or pictures it made; nothing that passes for the game's own screens or adverts |
 | `match` | Read the score and the players in the middle | Copes with any value of ctx.match.get() being nil (a game update can move one) |
 | `players` | See who is on the field, where they stand and where the ball is | Copes with nobody on the field and with any value being nil; what it shows gives no unfair help a player would object to |
 | `camera` | Move the camera for a few seconds between balls | Each shot: short, off the players and stands, never in place of a scene the game is showing (the host allows it only while the ball is dead) |
 | `time` | Slow the game down for a few seconds between balls | When it slows the game and for how long (the host allows it only while the ball is dead, and always puts the speed back) |
+| `scenes` | Choose which of the game's own player reactions you see after a ball | When it asks for a scene: it suits what happened, and not after every ball (the host shows it only as a ball ends, never over a wicket, an appeal or a review) |
 | `input` | React to keys or controller buttons you press during matches | Each key or button it names: what it does is plain to the player, and it does not get in the way of the game's own use of that button |
 | `pad` | (nothing of its own: part of another line) | Each D-pad direction, stick or trigger it reads: it does not fight the game's own use of it (the left stick moves players, the right stick aims shots and spin) |
 | `ui` | Change the game's interface | Read every UI edit's text: it only changes how a screen looks, shows no game data it should not, and keeps the screen readable |

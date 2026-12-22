@@ -11,7 +11,7 @@ sidebar:
 
 ### `ec-feature init <id> [folder]`
 
-Start a feature from the template (--ui: made only of UI edits; --from <example>: from a working example).
+Start a feature from the template (--hooks: run from a game function you name; --ui: made only of UI edits; --from <example>: from a working example).
 
 ### `ec-feature doctor [folder]`
 

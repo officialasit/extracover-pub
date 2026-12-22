@@ -40,7 +40,15 @@ sidebar:
 - **Clashes.** Extra Cover tells a player, before installing, when your feature
   shares something with one they have: the same button, a `prefix` (or
   `postfix`, or `hold`) on the same function, the same line, a tuned value set
-  differently, or a camera shot for the same moment. Both can still run.
+  differently, or a camera shot for the same moment. They can install both.
+- **Two features on one function.** The one installed last is asked first. When
+  its `prefix` answers `"skip"`, the game's function does not run and neither
+  do the other feature's hooks on it: no `prefix`, `postfix`, `update` or
+  `onHook` there. With `"args"` or no answer, the other one is asked next, with
+  those arguments. A `postfix` runs the other way round: the one installed last
+  has the final word. So answer `"skip"` only when you mean it, and never count
+  on a hook that another mod can skip: use `moments` or `events` to know what
+  happened.
 - Two features may change the same game field: each one's value is put back
   in order, ending at the game's own.
 - Keep match state in the module's own tables and clear it in `reset()`.

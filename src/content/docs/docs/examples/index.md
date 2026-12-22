@@ -25,6 +25,15 @@ Small, complete features. Each passes `ec-feature check` and
 | [chant-control](./chant-control/) | Changing game fields (`writes`, `ctx.game.set`), an `optional` hook, the debug panel (`debug`), a list (`controls`) |
 | [quick-wheel](./quick-wheel/) | A hold-to-open menu from the pad (`input`): a button's release (`onInputRelease`), the right stick (`ctx.input.axis`), text boxes (`controls`) |
 | [boundary-bells](./boundary-bells/) | Your own sounds (`sounds`), replacing a game sound (`prefix` with `"skip"`), an `optional` hook in a second file |
+| [six-celebration](./six-celebration/) | Moments that say what happened (`onMoment(name, info)`), who is where (`players`), a camera shot (`camera`) and slow motion (`time`) together |
+| [chase-card](./chase-card/) | A stats card: the score and target (`match`), drawing (`overlay`), a page in the pause menu (`menu`), scenes for `preview` |
+| [bowlers-mood](./bowlers-mood/) | The game's own player reactions after a ball (`scenes`, `ctx.scene.afterBall`), chosen by moments, with quiet balls between them |
+| [fifty-badge](./fifty-badge/) | Your own picture on the screen: a PNG in `data/`, `ctx.data.image`, `pictures`, `canvas.image` (`overlayImages`); the library's `ui` module; `preview` scenes |
+| [full-house](./full-house/) | Values in a game data file (`tune`): how full the stands are |
+
+Two parts have no example yet: `hold` hooks
+([format](../guides/module/#holding-the-game-in-a-step)) and `imports`
+([reference](../reference/project-layout/)).
 
 Every game file, function, field, event and XAML text in the examples is the
 game's own: after `ec-feature game pull`, `check` proves each example fits

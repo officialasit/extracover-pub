@@ -20,50 +20,62 @@ sidebar:
 ## Match moments
 
 The simplest way to react to the match: name the moments in `moments` and
-Extra Cover calls `onMoment(name)` when each happens:
+Extra Cover calls `onMoment(name, info)` when each happens:
 
 ```json
-"moments": ["boundary", "wicket"]
+"moments": ["boundary", "wicket", "release"]
 ```
 
 ```lua
-function M.onMoment(name)
-  if name == "boundary" then tally.boundaries = tally.boundaries + 1 end
+function M.onMoment(name, info)
+  if name == "boundary" and info.six then sixes = sixes + 1 end
+  if name == "wicket" and info.how == "bowled" then show("Timber!") end
+  if name == "release" and info.speed and info.speed > 145 then show("Quick!") end
 end
 ```
 
-| Moment | When |
-|---|---|
-| `toss` | the toss is decided |
-| `innings` | an innings starts |
-| `ball` | a ball starts (the bowler at the mark) |
-| `release` | the bowler lets the ball go |
-| `shot` | bat on ball |
-| `noBall` | a no-ball |
-| `wide` | a wide |
-| `appeal` | an appeal |
-| `boundary` | the ball crosses the rope (four or six) |
-| `wicket` | a wicket falls |
-| `ballDead` | the ball is dead |
-| `over` | an over is completed |
-| `newBatter` | a new batter comes in |
-| `bowlerChange` | the bowler changes |
-| `replay` | the game queues a replay |
-| `matchEnd` | the match ends |
+`info` says what happened, in plain numbers, words and `true` or `false`:
+
+| Moment | When | `info` |
+|---|---|---|
+| `toss` | the toss is decided | nothing |
+| `innings` | an innings starts. Not sent when the player skips ahead into it (simulates the rest of an innings): to be sure, compare `ctx.match.get().innings` at `ball` | `innings`, `battingTeam` |
+| `ball` | a ball starts (the bowler at the mark) | `batter`, `bowler` |
+| `release` | the bowler lets the ball go | `bowler`, `speed`, `kind`, `delivery`, `length`, `slower`, `effort` |
+| `shot` | the batter plays at the ball, and hits it or misses | `contact`, `timing`, `edge`, `thinEdge`, `fullToss`, `batter` |
+| `noBall` | a no-ball | `bowler` |
+| `wide` | a wide | `bowler` |
+| `appeal` | an appeal (once, however many players appeal) | nothing |
+| `boundary` | the ball crosses the rope (four or six) | `runs`, `six`, `batter` |
+| `wicket` | a wicket falls | `how`, `batter`, `bowler` |
+| `ballDead` | the ball is dead | nothing |
+| `over` | an over is completed | `bowler`, `overs` |
+| `newBatter` | a new batter comes in | nothing |
+| `bowlerChange` | the bowler changes | `bowler` |
+| `replay` | the game queues a replay | nothing |
+| `matchEnd` | the match ends | `draw`, `winner` |
+
+What each value means is in [The module](../../reference/module/#what-a-moment-says).
+`info` is always a table, but any value in it can be `nil` (a game update can
+move one), so check a number before you compare it.
+
+**`shot` is every ball the batter plays at**, a play and a miss too. For a ball
+that was hit, ask `info.contact`. A ball left alone brings no `shot`.
 
 Extra Cover keeps the link from each moment to the game's own events. When a
-game update renames an event, Extra Cover follows it and your feature needs
-no change. `onMoment` gets nothing from the game, so there is nothing to keep
-by mistake. A moment comes each time the game raises it (a replay may bring
-some again): if you want once a ball, keep your own flag and clear it at
-`ball`. With hooks elsewhere, moments need nothing more; a feature that only
-hears moments names `listeners/vibration/vibration_listener.lua` as its file
-with `hooks: []`. In tests, `f.moment("boundary")`. Seen in a match: all but
-`toss`, `innings` and `matchEnd`.
+game update renames an event, Extra Cover follows it and your feature needs no
+change. `info` holds no game object, so there is nothing to keep by mistake. A
+moment comes each time the game raises it (a replay may bring some again): if
+you want once a ball, keep your own flag and clear it at `ball`. With hooks
+elsewhere, moments need nothing more; a feature that only hears moments names
+`listeners/vibration/vibration_listener.lua` as its file with `hooks: []`.
+
+In tests, `f.moment("boundary", { runs = 6, six = true })`. A value that moment
+never has is an error there, so a spelling mistake cannot pass.
 
 ## Game events
 
-When you need what the game passes with an event (who bowled, where the ball
+When `info` does not say what you need, and you need what the game passes with an event (where the ball
 went), use the game's events directly:
 
 Many things in a match reach the game's own code as named events:

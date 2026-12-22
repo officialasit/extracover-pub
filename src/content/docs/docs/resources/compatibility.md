@@ -20,9 +20,9 @@ What stays working when the SDK, Extra Cover or the feature format changes.
 
 | SDK | Feature format | Extra Cover |
 |---|---|---|
-| 0.1.0, 0.2.0, 0.3.0 | 1 | Internal builds with the feature host only. Extra Cover 0.6.x and earlier cannot run features at all. |
+| all so far | 1 | Any with the feature host: `ec-feature doctor` says so for yours. Extra Cover 0.6.0 and older cannot run features at all. |
 
-The first public Extra Cover that runs features will be listed here. Inside
+Inside
 format 1, each capability a feature uses is recorded in its pack (`needs`):
 an Extra Cover that lacks one says "This feature needs a newer Extra Cover"
 instead of loading it.
@@ -42,6 +42,7 @@ instead of loading it.
 | Line hooks (`lines`) | Stable | a game value changed mid-function |
 | Game events (`events`, `onGameEvent`) | Stable | |
 | Overlay (`draw`, `canvas.box`, `canvas.text`) | Stable | |
+| `canvas.text` sizes `large`, `xlarge`, `huge` | Stable | all five sizes side by side |
 | `canvas.image` (`overlayImages`) | Stable | a game UI texture |
 | `ctx.match` | Stable | compared ball by ball with the score bar |
 | `input`: pad buttons | Stable | L3; keyboard keys not yet seen |
@@ -50,19 +51,22 @@ instead of loading it.
 | `ctx.pictures`, `imports` | Stable | player portraits rendered at run time |
 | Own sounds (`sounds`) | Stable | heard |
 | UI edits (`ui.json`), `props`, `ctx.ui` | Stable | a line of text on a pre-match screen |
-| Match moments (`moments`, `onMoment`) | Stable | 13 of the 16; `toss`, `innings` and `matchEnd` not yet seen |
+| Match moments (`moments`, `onMoment`) | Stable | all 16 |
+| What a moment says (`info`), `target`, `maxOvers` and `ballsPerOver` in `ctx.match` | Stable | two matches, one with a super over |
 | `hold` hooks | Stable | a walk-off kept waiting two seconds |
 | `ctx.camera` | Stable | a four-second shot, and one that gave way to the next ball |
 | `ctx.time` | Stable | two seconds at 40%, then back to normal by itself |
 | `menu` (a page in the pause menu) | Stable | a number and a switch, taken at once and saved |
+| `ctx.scene` (`scenes`) | Stable | 10 of the 11; `bowler-angry-walk` not yet seen |
 | `ctx.players` | Experimental | read as ExtraCam's cameras read the players in game |
 | `input`: keyboard keys | Experimental | |
-| `sound` (the game's own sounds), `ctx.sound.stop`, `isPlaying` | Experimental | |
+| `gameSounds` (the game's own sounds), `ctx.sound.stop`, `isPlaying` | Experimental | |
 | `writes` / `ctx.game.set` | Experimental | |
-| `tune`, hooks with `runsIn: "anywhere"`, `ctx.offline` | Experimental | |
-| `runsIn: "anywhere"` for a whole feature | Experimental | |
+| Hooks with `runsIn: "anywhere"`, `ctx.offline` | Stable | in the menus, before and after a match |
+| `runsIn: "anywhere"` for a whole feature | Stable | in a match and in the nets |
+| `tune` | Experimental | |
 | `fast` | Experimental | |
-| Stopping a feature at the end of a match (menus, a second match, rain, super over) | Experimental | the first steps only |
+| Stopping an offline feature when the match ends | Stable | after a finished match, and in the nets; a second innings and a super over keep it going. Quitting a match and rain are not yet seen |
 | `canvas.image` `crop` and `colour` | Experimental | |
 | `input`: D-pad, sticks (`ctx.input.axis`), `onInputRelease` | Stable | `l2` and `r2` are on or off, with nothing in between |
 | `debug`, `ctx.debug`, live reload, traces, `inspect` / `fixture` | Developer mode | yes |

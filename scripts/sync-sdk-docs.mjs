@@ -205,19 +205,14 @@ ${rows}
     const readme = read(`${dir}/README.md`);
     const secs = sections(readme);
     const title = (secs.find((s) => s.level === 1)?.text || name).replace(/\s*\(example\)\s*$/i, '');
-    const files = [];
-    const walk = (rel) => {
-      for (const e of fs.readdirSync(path.join(SDK, dir, rel), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-        const r = rel ? `${rel}/${e.name}` : e.name;
-        if (e.isDirectory()) walk(r);
-        else if (e.name !== 'README.md') files.push(r);
-      }
-    };
-    walk('');
+    // the committed files only: never a preview or a build someone left there
+    const files = execFileSync('git', ['-C', SDK, 'ls-files', '-z', '--', dir], { encoding: 'utf8' })
+      .split('\0').filter(Boolean).map((f) => f.slice(dir.length + 1)).filter((f) => f !== 'README.md');
     const order = ['feature.json', 'hooks.json', 'ui.json'];
     files.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99) || a.localeCompare(b));
     const lang = (f) => (f.endsWith('.lua') ? 'lua' : f.endsWith('.json') ? 'json' : f.endsWith('.txt') ? 'txt' : '');
     const code = files.map((f) => {
+      if (!/\.(lua|json|txt|xaml|md)$/.test(f)) return `\`${f}\` (${Math.max(1, Math.round(fs.statSync(path.join(SDK, dir, f)).size / 1024))} KB, in the SDK's folder)`;
       const text = fs.readFileSync(path.join(SDK, dir, f), 'utf8').replace(/\r\n/g, '\n');
       const ticks = text.includes('```') ? '````' : '```';
       return `${ticks}${lang(f)} title="${f}"\n${text.trimEnd()}\n${ticks}`;

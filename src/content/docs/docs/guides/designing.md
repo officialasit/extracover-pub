@@ -10,8 +10,31 @@ sidebar:
 A feature that is designed before it is written comes out smaller, gets
 through the signing review sooner and keeps working after game updates. This
 page is the design process, for you and for the coding agent you work with
-(Claude, Codex, Cursor or another). It ends with a **design brief** to fill in
-before any code, and recipes that map common ideas to the right shape.
+(Claude, Codex, Cursor or another). It starts with the player, not the code,
+and ends with a **design brief** to fill in before any code, and recipes that
+map common ideas to the right shape.
+
+## 0. Is it worth making?
+
+Answer these before anything technical. A coding agent asks them one at a time,
+suggests an answer to each, and does not accept "everyone" or "it would be
+cool":
+
+1. **Who is it for?** One kind of player: "someone who bowls in Career and
+   finds overs samey".
+2. **What happens today,** and what is wrong with it? If the normal game, a
+   setting, or a camera, HUD or gameplay pack made in Pack Studio already does
+   it, use that.
+3. **What is the moment?** The one second a player would show a friend.
+4. **How often?** Something fun once a match can be tiring every ball.
+5. **What could annoy them?** Waiting, covered score bar, unfair play, one more
+   setting.
+6. **What is the smallest version worth playing?** One moment, one effect. The
+   rest goes under "Not doing" for now.
+7. **How will you know it worked?** What you should see in one offline match.
+
+Two or three are often answered already by how the idea was described: skip
+those. A bug fix needs none of them.
 
 ## 1. Say what the player sees
 
@@ -30,7 +53,8 @@ If you cannot say when it happens, you cannot yet choose where it hooks in.
 Read [What a feature cannot do](../porting/#what-a-feature-cannot-do). If the
 idea needs one of those (more than 60 s of its own sounds, the game's data
 archives, a whole game file, the native engine), say so now: do part of it
-as a feature, or describe what is missing in a capability request. Never plan
+as a feature, or describe what is missing in a
+[capability request](https://github.com/officialasit/extracover-sdk/issues/new?template=capability-request.yml). Never plan
 a workaround round a rule.
 
 ## 3. Find the moment in the game
@@ -116,6 +140,12 @@ someone else (or a reviewer) to see what the feature is meant to do.
 ```markdown
 # <Feature name>: design
 
+## Who it is for, and why
+<one kind of player, what the game does today, and why this is better>
+
+## The smallest version worth playing
+<one moment, one effect; and what you should see in one offline match>
+
 ## What the player sees
 <one paragraph, in the player's words>
 
@@ -167,6 +197,10 @@ Common ideas and the shape that fits them. Each example passes `check` and
 | Restyle or move part of a screen | `ui.json` edits only, written by `ec-feature ui-diff`; no Lua | [pitch-report-accent](../../examples/pitch-report-accent/) |
 | Tune a game object (crowd, field) | `writes` + `ctx.game.set`, put back at reset | [chant-control](../../examples/chant-control/) |
 | One rule across several game systems | `alsoFiles` in hooks.json, one shared state | [over-pace](../../examples/over-pace/) |
+| Have a player react to what happened | `moments` → `scenes`, `ctx.scene.afterBall`; not after every ball | [bowlers-mood](../../examples/bowlers-mood/) |
+| Show your own picture or badge | a PNG in `data/`, `ctx.data.image` → `ctx.pictures.fromPixels` → `canvas.image` | [fifty-badge](../../examples/fifty-badge/) |
+| Change how the crowd or the light looks | `tune` in hooks.json, no code | [full-house](../../examples/full-house/) |
+| Celebrate a moment with a camera shot | `moments` + `players` + `camera` + `time` | [six-celebration](../../examples/six-celebration/) |
 | A key that turns something on and off | `input`, `onInput(name)` | [Keys and buttons](../feature-json/#keys-and-buttons) |
 | Bigger code, data tables | `src/<name>.lua` + `use`, `data/` + `ctx.data` | [pitch-tips](../../examples/pitch-tips/) |
 

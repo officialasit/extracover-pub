@@ -77,7 +77,8 @@ names an object's class ([Porting an existing mod](../porting/)).
   A key in a table you build (`{ debug = true }`) is your own field and fine.
 - **Game modules are read-only.** A module a game file imports (such as
   `sidehelper`) reaches your code as a read-only view: read its values and
-  call its functions, never change it.
+  call its functions, never change it. The game's debug and editor modules, and
+  the ones that run text as code or write files, read as `nil`.
 - **These rules catch mistakes; the review keeps players safe.** Everything
   runs inside the game's own Lua, so no list of names can wall a feature off
   completely. That is why every feature is read by a person before it is

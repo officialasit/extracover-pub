@@ -14,7 +14,7 @@ sidebar:
 | `setup(ctx)` | Once, when the feature starts. Runs in every match type. |
 | `update(dt, ...)` | From an `update` hook. `dt`: seconds since the last update (0 the first time), then the game function's arguments (`self` first for a method). |
 | `onHook(name, ...)` | From an `event` hook. |
-| `onMoment(name)` | For each match moment in `moments`, with nothing from the game. |
+| `onMoment(name, info)` | For each match moment in `moments`. `info`: what happened, as plain values (below). |
 | `onGameEvent(name, event, ...)` | For each game event in `events`, with what the game passes. |
 | `onSettings(settings)` | The player changed settings in Extra Cover while the game ran: at the next match, before `reset`, with `ctx.settings` already holding them. With `menu`, also at once when they change one in the pause menu, so possibly in the middle of a match. |
 | `onInput(name)` | Each press of a key or button in `input`, during a match (read once a frame). |
@@ -29,6 +29,44 @@ sidebar:
 With `runsIn` `"offline"` (default), only `setup` runs outside ordinary
 offline matches: nothing else is called online, ranked, co-op, in nets or
 tutorials.
+
+## What a moment says
+
+`onMoment(name, info)`: `info` is always a table, a fresh one each time. Any
+value can be `nil`. The moments not listed bring an empty table.
+
+| Moment | `info.` | |
+|---|---|---|
+| `innings` | `innings` | the innings that starts (1, 2, ...) |
+|  | `battingTeam` | the team that bats |
+| `ball` | `batter` | the batter on strike |
+|  | `bowler` | the bowler |
+| `release` | `bowler` | the bowler |
+|  | `speed` | km/h, as the score bar shows it |
+|  | `kind` | pace or spin: `"pace"`, `"spin"` |
+|  | `delivery` | what the bowler chose to bowl: `"standard"`, `"outSwing"`, `"inSwing"`, `"offCutter"`, `"legCutter"`, `"offBreak"`, `"legBreak"`, `"doosra"`, `"googly"`, `"armBall"`, `"slider"`, `"topSpin"` |
+|  | `length` | the length the bowler aimed for: `"short"`, `"good"`, `"full"`, `"veryFull"` |
+|  | `slower` | a slower ball |
+|  | `effort` | an effort ball |
+| `shot` | `contact` | the bat met the ball; false for a play and a miss |
+|  | `timing` | the game's own word for the timing: `"earlyMiss"`, `"early"`, `"ideal"`, `"good"`, `"ok"`, `"late"`, `"lateMiss"` |
+|  | `edge` | which edge took it; nil for none: `"inside"`, `"outside"` |
+|  | `thinEdge` | a thin edge |
+|  | `fullToss` | the ball did not bounce first |
+|  | `batter` | the batter |
+| `noBall` | `bowler` | the bowler |
+| `wide` | `bowler` | the bowler |
+| `boundary` | `runs` | four or six: `4`, `6` |
+|  | `six` | a six |
+|  | `batter` | the batter on strike |
+| `wicket` | `how` | how the batter got out: `"bowled"`, `"caught"`, `"lbw"`, `"stumped"`, `"runOut"`, `"retired"`, `"retiredHurt"` |
+|  | `batter` | who is out |
+|  | `bowler` | the bowler, when the wicket is theirs (not a run out) |
+| `over` | `bowler` | who bowled it |
+|  | `overs` | overs completed this innings |
+| `bowlerChange` | `bowler` | the new bowler |
+| `matchEnd` | `draw` | nobody won |
+|  | `winner` | the winning team; nil for a draw |
 
 ## Answers from prefix, postfix, hold and line
 
