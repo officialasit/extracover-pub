@@ -63,12 +63,6 @@ Every file of the example, as it is in the SDK's `examples/fifty-badge/` folder.
 
 `data/badge.png` (36 KB, in the SDK's folder)
 
-`preview/index.html` (692 KB, in the SDK's folder)
-
-`preview/scene-1.html` (350 KB, in the SDK's folder)
-
-`preview/scene-2.html` (350 KB, in the SDK's folder)
-
 ```lua title="src/feature.lua"
 -- Fifty Badge: your own picture on the screen.
 --

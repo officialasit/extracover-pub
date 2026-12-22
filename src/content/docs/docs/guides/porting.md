@@ -141,7 +141,7 @@ which a wall clock does not.
 Hand-installed mods often reach a class through the game's class table
 (`_CLASSES`) and replace its methods there. A feature never changes the
 game's tables. List the file that defines the class instead (`file`, or one
-of the three in `alsoFiles`) and hook `Class.method` there. Names your code reads
+of those in `alsoFiles`) and hook `Class.method` there. Names your code reads
 are looked up in each of the feature's files, so the class is in reach too.
 
 ### Menus and the front end

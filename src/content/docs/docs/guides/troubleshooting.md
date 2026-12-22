@@ -17,7 +17,11 @@ to fix each piece.
 
 | You see | Do this |
 |---|---|
-| `LuaJIT is needed to run tests` | Install LuaJIT and put it on `PATH`, or set `EC_LUAJIT` to its full path. The Windows download of the SDK has it in `luajit/`. |
+| `LuaJIT is needed to …` | Use the SDK's [Windows download](https://github.com/officialasit/extracover-sdk/releases), which has it inside. Or put LuaJIT on `PATH`, or set `EC_LUAJIT` to its full path. |
+| `ec-feature` is not recognised | Put the SDK's folder on `PATH` (README, "Quick start") and open a new terminal. A terminal that was open keeps the old `PATH`. |
+| `… cannot be loaded because running scripts is disabled` | That is npm's own script, from `npm link`. Put the SDK's folder on `PATH` instead, and run `npm.cmd unlink -g ec-feature`. |
+| `… is not a feature folder` | Go into your feature's folder (the one with `feature.json`), or give it as the last argument. |
+| `No option --… here` | A misspelt option. `ec-feature <command> --help` lists that command's. |
 | `Note: checked with LuaJIT 2.1.x. Extra Cover compiles with LuaJIT 2.1.0-beta3` | Your LuaJIT is newer than the game's. Code that passes may still fail in Extra Cover if it uses newer syntax (`&`, `\|`, `continue`, `!=`). Avoid those, or use the SDK's bundled LuaJIT. |
 | `Note: hooks not checked against your game` / `UI edits checked for form only` | Run `ec-feature game pull` in the feature folder (Extra Cover must be installed). Then `check` tests your hooks and UI edits against your own game's files. |
 | `game/ is from game build N; your game is build M` | The game updated. Run `ec-feature game pull` again, then `check`. |

@@ -5,11 +5,10 @@ import DownloadDialogs from '../components/DownloadDialogs.astro';
 import DownloadCount from '../components/DownloadCount.astro';
 import { features } from '../data/features';
 import { releases } from '../data/releases';
-import { indexingEnabled, pageTitle, pageDescription, siteUrls, structuredData } from '../lib/seo';
+import { discordInviteUrl, indexingEnabled, pageTitle, pageDescription, siteUrls, structuredData } from '../lib/seo';
 import '../styles/minimal.css';
 const base = import.meta.env.BASE_URL;
 const img = (name: string) => `${base}images/${name}`;
-const discordInviteUrl = 'https://discord.gg/aaAHaUtEdr';
 const faqs = [
   ['Are the apps free?', 'Yes. Extra Cover and Pack Studio are free to use and are in open beta. Cricket 26 is not included.'],
   ['Why does Windows warn me when I run the installer?', 'The open beta downloads are not code-signed yet, so Windows SmartScreen warns the first time. Choose More info, then Run anyway. Only download Extra Cover from this site or its GitHub releases page.'],

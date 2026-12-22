@@ -94,8 +94,9 @@ and say so in your submission.
 
 ## Names
 
-A name never stops working. When one is changed for a better one, the old one is
-kept for good: `ec-feature check` says which old names a feature uses, and
+The name of a **stable** part never stops working. When one is changed for a better
+one, the old one is kept for good (an experimental part's may still change, with a
+line in the changelog): `ec-feature check` says which old names a feature uses, and
 nothing else happens.
 
 | Now | Was |
@@ -123,6 +124,9 @@ New rules that catch real problems Extra Cover would refuse anyway are a
 **minor** version: they only move an error earlier. Fixes are a **patch**.
 
 ## How things are retired
+
+This is for everything but the names above: options, commands, test helpers and
+experimental parts.
 
 - Anything planned for removal is marked **Deprecated** in the changelog,
   with what to use instead, at least one minor version before it goes.

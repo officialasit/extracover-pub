@@ -4,7 +4,7 @@ import { Code } from 'astro:components';
 import Brand from '../../components/Brand.astro';
 import Icon from '../../components/Icon.astro';
 import DownloadDialogs from '../../components/DownloadDialogs.astro';
-import { postStructuredData, indexingEnabled, sdkPost, siteUrls } from '../../lib/seo';
+import { discordInviteUrl, postStructuredData, indexingEnabled, sdkPost, siteUrls } from '../../lib/seo';
 import '../../styles/minimal.css';
 import '../../styles/guide.css';
 import '../../styles/blog.css';
@@ -12,7 +12,6 @@ const base = import.meta.env.BASE_URL;
 const img = (name: string) => `${base}images/${name}`;
 const docs = (path = '') => `${base}docs/${path}`;
 const repo = 'https://github.com/officialasit/extracover-sdk';
-const discordInviteUrl = 'https://discord.gg/aaAHaUtEdr';
 const urls = siteUrls(Astro.site);
 const jsonLd = JSON.stringify(postStructuredData(urls)).replace(/</g, '\\u003c');
 const published = new Date(`${sdkPost.published}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -173,7 +172,7 @@ ec-feature dev`;
             <li><strong>A person reads every feature before players can install it.</strong> You ask for a signed build, an AI model lists what to look at, and a person reads the source and decides. Extra Cover installs only signed features, unless you turn on developer mode to try your own.</li>
             <li><strong>Features can’t reach your files.</strong> The parts of Lua that open files, start programs or load other code are hidden. A feature that needs to save something gets a folder of its own.</li>
             <li><strong>Offline by default.</strong> A feature stays out of online and ranked matches, unless it declares that it can’t change play and the review agrees.</li>
-            <li><strong>A broken feature stops itself.</strong> If it keeps failing or takes too long, Extra Cover switches it off and puts back what it changed.</li>
+            <li><strong>A broken feature stops itself.</strong> If it keeps failing or takes too long, Extra Cover switches it off and puts back what it was changing in the match.</li>
             <li><strong>No game files change hands.</strong> A pack holds the creator’s work only. Extra Cover builds it into each player’s own copy of the game, and can take it out again.</li>
           </ul>
           <p>These limits catch mistakes. They are not a wall against someone determined to cause harm, and that is why the review exists and why we can withdraw a feature after it is out.</p>
@@ -188,7 +187,7 @@ ec-feature dev`;
 
         <section aria-labelledby="start-title">
           <h2 id="start-title">Getting started</h2>
-          <p>You need Windows, Cricket 26, a version of Extra Cover newer than 0.6.0, and <a href="https://nodejs.org">Node.js</a> 18 or newer. <a href={`${repo}/releases`}>Download the SDK</a>, then:</p>
+          <p>You need Windows, Cricket 26, a version of Extra Cover newer than 0.6.0, and <a href="https://nodejs.org">Node.js</a> 18 or newer. <a href={`${repo}/releases`}>Download the SDK</a>, unzip it where it can stay, and <a href={docs('start/installation/')}>put its folder on your <code>PATH</code></a> (one line, once). Then, in a new terminal:</p>
           <Code code={start} lang="sh" theme="github-dark-default" />
           <p><code>doctor</code> tells you what your PC is missing. What <code>init</code> makes already works in the game, so you can see it on the first ball and change it from there.</p>
           <p>Features you make are yours: you publish them on GameBanana, under your own name. The SDK is source-available under the PolyForm Shield licence, which means you can use, change and share it for anything except building a product that competes with Extra Cover.</p>

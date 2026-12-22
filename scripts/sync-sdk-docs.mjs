@@ -182,7 +182,7 @@ ${rows}
   const rows = cmds.map((c) => `### \`ec-feature ${c.usage}\`\n\n${c.text[0].toUpperCase()}${c.text.slice(1)}.${c.more.length ? `\n\nOptions: ${c.more.map((o) => o.split(/,\s*/).map((x) => `\`${x}\``).join(', ')).join(' ')}` : ''}`).join('\n\n');
   page('reference/cli', { title: 'Command line (ec-feature)', order: 10, from: 'bin/ec-feature.js', sources: [],
     description: 'Every ec-feature command: start, check, test, build, try in the game and submit a feature.',
-    body: `\`ec-feature\` ${version ? `(${version}) ` : ''}runs on your own machine with Node.js 18 or newer. \`npm link\` inside the SDK folder puts it on your \`PATH\`; otherwise run \`node <sdk>/bin/ec-feature.js\`. A folder defaults to the current one.
+    body: `\`ec-feature\` ${version ? `(${version}) ` : ''}runs on your own machine with Node.js 18 or newer. Put the SDK's folder on your \`PATH\` to run it from anywhere ([Installation](../start/installation)); otherwise give its full path. \`ec-feature <command> --help\` lists a command's options. A folder defaults to the current one.
 
 ${rows}
 
@@ -190,7 +190,10 @@ ${rows}
 
 | Variable | What it does |
 |---|---|
-| \`EC_LUAJIT\` | Full path to LuaJIT, when it is not on \`PATH\` (\`test\` and \`check\` need it). |
+| \`EC_LUAJIT\` | Full path to LuaJIT, when you do not use the SDK's Windows download (which has it) and it is not on \`PATH\`. |
+| \`EC_APP\` | The folder of the Extra Cover to use, when there are several or it is not found. |
+| \`EC_GAME\` | The Cricket 26 folder, when it is not found. |
+| \`EC_GAME_UI\` | A folder with the game's XAML files, for \`check\` and \`preview\`, in place of \`game/xaml\`. |
 ` });
 }
 
@@ -234,7 +237,7 @@ for (const [file, url, title, order] of [
 }
 
 // ── Links: an SDK document (and heading) → the page that holds it now ─────
-const HOME = { 'README.md': '', 'docs/FORMAT.md': 'guides/feature-json', 'docs/REFERENCE.md': 'reference/project-layout', 'template/': 'start/tutorial' };
+const HOME = { 'README.md': '', 'start/installation': 'start/installation', 'docs/FORMAT.md': 'guides/feature-json', 'docs/REFERENCE.md': 'reference/project-layout', 'template/': 'start/tutorial' };
 function target(fromFile, href) {
   if (/^(https?:|mailto:)/.test(href)) return href;
   const [p, anchor = ''] = href.split('#');

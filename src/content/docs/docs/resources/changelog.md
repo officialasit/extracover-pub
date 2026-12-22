@@ -16,6 +16,13 @@ All notable changes to the Extra Cover SDK. The format follows
 
 ### Added
 
+- **`ec-feature` from anywhere on Windows:** put the download's folder on your
+  `PATH` and type `ec-feature`; no `npm link`. The README, the tutorial and the
+  skill start from the download, which has LuaJIT inside, and say how to update.
+- `ec-feature <command> --help` shows that command's options, and an option a
+  command does not know is refused instead of skipped.
+- `check` names keyboard keys and a picture's `crop` and `colour` as
+  experimental, and says when `src/feature.lua` forgets `return M`.
 - **Product first:** the `extracover-sdk` skill and `AGENTS.md` question a new
   idea one question at a time, agree a one-page plan, then build.
   [Designing a feature](../../guides/designing/) starts with who it is for and the
@@ -47,6 +54,14 @@ All notable changes to the Extra Cover SDK. The format follows
 
 ### Fixed
 
+- A missing `end` is reported in your file, with the line it was opened on.
+- In a folder that is not a feature, commands say so instead of listing files.
+- Settings changed in one test no longer reach the next.
+- An id counts as taken only once a build of it is signed.
+- `submit` never runs a program that a copied folder's own git settings name,
+  and terminal control characters from a feature are shown, never sent.
+- Docs that disagreed: limits, the triggers, sharing a game file, where a
+  signed build comes back, and when the score changes at a moment.
 - **`init` makes a feature that works in the game as it is:** it says it is
   running on the first ball, then shows a line at every boundary and wicket. It
   used to hook a made-up game file, so it passed `check`, `test` and `build` and

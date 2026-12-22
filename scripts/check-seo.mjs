@@ -86,6 +86,12 @@ try {
     if (!href.startsWith(path)) continue;
     await readFile(`dist/${href.slice(path.length).split('#')[0]}index.html`).catch(() => assert.fail(`the post links to ${href}, which is not in the build`));
   }
+  // one Discord invite on every page, the one in src/lib/seo.ts
+  const invite = /discordInviteUrl = '(https:\/\/discord\.gg\/[A-Za-z0-9]+)'/.exec(await readFile('src/lib/seo.ts', 'utf8'))[1];
+  for (const file of ['', 'guides/install-cricket-26-mods/', 'privacy/', 'blog/introducing-the-extra-cover-sdk/']) {
+    const found = new Set((await readFile(`dist/${file}index.html`, 'utf8')).match(/https:\/\/discord\.gg\/[A-Za-z0-9]+/g));
+    assert.deepEqual([...found], [invite], `Discord links on /${file}`);
+  }
   await page.setContent(lab);
   assert.match(await getMeta('name', 'robots'), /noindex/);
   const image = await sharp('public/images/social-preview.jpg').metadata();

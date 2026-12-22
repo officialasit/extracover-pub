@@ -3,6 +3,10 @@ export const pageDescription = 'Download Extra Cover, the free Cricket 26 mod ma
 
 import { releases } from '../data/releases';
 
+// The Discord invite, for every page. It must be one that never expires (the
+// app and Pack Studio use the same): scripts/check-seo.mjs refuses a second one.
+export const discordInviteUrl = 'https://discord.gg/zfvrW5uDj9';
+
 // Production pages can be indexed. Set SITE_INDEXING=false for staging builds.
 export const indexingEnabled = import.meta.env.PROD && import.meta.env.SITE_INDEXING !== 'false';
 

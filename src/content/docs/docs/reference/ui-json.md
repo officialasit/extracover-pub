@@ -18,6 +18,7 @@ player's own XAML at install time.
 | `text` | Up to 131072 characters (128 KB); never a web or file address, network share or drive path (namespace `xmlns` values are fine); empty only for `replace` |
 
 Limits: 128 edits, 16 files, 512 KB in all. No DTD, `<!ENTITY`, `<?`, `x:Code`
-or control characters. The result must be well-formed XML. One owner per
-game file: a file a HUD pack or another feature changes is refused. Details:
+or control characters. The result must be well-formed XML. Several
+features and score HUDs can change one file, as long as each changes a
+different part of it; the same part is refused. Details:
 [FORMAT.md → ui.json](../../guides/ui-edits/).

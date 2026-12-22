@@ -14,21 +14,26 @@ command is run from a terminal.
 ## 1. Install the tools
 
 - [Node.js](https://nodejs.org) 18 or newer.
-- LuaJIT **2.1.0-beta3**, the game's version. The SDK's Windows download
-  already has it (in `luajit/`), so skip this if you use that. Otherwise get
-  it from [luajit.org](https://luajit.org) and put it on your `PATH`, or set
-  `EC_LUAJIT` to the full path of `luajit.exe` (see
-  [Compatibility and versions](../../resources/compatibility/)).
+- The SDK: download `extracover-sdk-<version>-windows.zip` from
+  [Releases](https://github.com/officialasit/extracover-sdk/releases) and unzip
+  it where it can stay, for example `C:\extracover-sdk`. LuaJIT 2.1.0-beta3, the
+  game's version, is inside. (In a clone of the repository it is not: see
+  [Compatibility and versions](../../resources/compatibility/#luajit-version).)
 - [Extra Cover](https://github.com/officialasit/extracover-releases) and Cricket 26.
 - Optional: VS Code with the **Lua** extension (Lua Language Server). The
   template's `types/` folder then gives you autocomplete for the feature API and your tests.
 
-Get the SDK and check it runs:
+Put the SDK's folder on your `PATH`, once, in PowerShell (with your folder's name):
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ';C:\extracover-sdk', 'User')
+```
+
+Open a **new** terminal in the folder where you keep your projects, and check it runs:
 
 ```sh
-git clone https://github.com/officialasit/extracover-sdk.git
-node extracover-sdk/bin/ec-feature.js --version
-node extracover-sdk/bin/ec-feature.js doctor
+ec-feature --version
+ec-feature doctor
 ```
 
 `doctor` lists anything this computer is missing, each with its fix.
@@ -36,7 +41,7 @@ node extracover-sdk/bin/ec-feature.js doctor
 ## 2. Start a feature
 
 ```sh
-node extracover-sdk/bin/ec-feature.js init match-timer --hooks
+ec-feature init match-timer --hooks
 cd match-timer
 ```
 
@@ -56,7 +61,7 @@ can use up to twelve). Get your own copy of the game's scripts first (Extra
 Cover installed, and opened once so it found your game):
 
 ```sh
-node ../extracover-sdk/bin/ec-feature.js game pull
+ec-feature game pull
 ```
 
 It puts them in `game/lua` (decompiled) and the screens in `game/xaml`; they
@@ -141,8 +146,8 @@ end)
 ```
 
 ```sh
-node ../extracover-sdk/bin/ec-feature.js check
-node ../extracover-sdk/bin/ec-feature.js test
+ec-feature check
+ec-feature test
 ```
 
 `check` catches format mistakes, calls a feature may not make (`io`, `os`,
@@ -155,7 +160,7 @@ node ../extracover-sdk/bin/ec-feature.js test
 2. Run:
 
    ```sh
-   node ../extracover-sdk/bin/ec-feature.js dev
+   ec-feature dev
    ```
 
    It builds `dist/match-timer-0.1.0.c26pack` and hands it to Extra Cover (as
@@ -180,10 +185,12 @@ installing the new one.
 ## 7. Share it
 
 When it works, commit and push it to a GitHub repository (private is fine) and
-run `node ../extracover-sdk/bin/ec-feature.js submit`. It runs your tests and
-opens a signing request; the signed build, which every player can install from
-GameBanana, comes back as a release in your repository. See the README's "Ask
-for a signed build".
+run `ec-feature submit`. It runs your tests and
+opens a signing request. When it is signed, the request is closed with a link to
+your build, on the SDK's public
+[signed builds](https://github.com/officialasit/extracover-sdk/releases/tag/signed-builds)
+page. You upload that file to GameBanana, and every player can install it. See
+the README's "Ask for a signed build".
 
 ## 8. Going further
 

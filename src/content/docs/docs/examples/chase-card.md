@@ -55,12 +55,6 @@ Every file of the example, as it is in the SDK's `examples/chase-card/` folder. 
 }
 ```
 
-`preview/index.html` (10 KB, in the SDK's folder)
-
-`preview/scene-1.html` (9 KB, in the SDK's folder)
-
-`preview/scene-2.html` (9 KB, in the SDK's folder)
-
 ```lua title="src/feature.lua"
 -- Chase Card: the score and what a chase needs, after each over and wicket.
 --

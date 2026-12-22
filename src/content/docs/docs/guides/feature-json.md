@@ -295,7 +295,7 @@ above 0. In tests, `f.release("l1")` lets go and
 ## A debug panel
 
 With `"debug": true`, `ctx.debug` shows what your feature is doing in a panel
-Extra Cover draws in the top-left corner, with Extra Cover's name and your
+Extra Cover draws at the left edge, from y 300 down, with Extra Cover's name and your
 feature's name and version on it:
 
 ```lua
