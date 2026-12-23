@@ -22,6 +22,7 @@ export function siteUrls(site: URL | undefined, base = import.meta.env.BASE_URL)
     installGuide: new URL(installGuide.path, home).href,
     privacy: new URL(privacyPage.path, home).href,
     sdkPost: new URL(sdkPost.path, home).href,
+    sdkSocialImage: new URL('images/blog/sdk-social.jpg', home).href,
     docs: new URL('docs/', home).href,
   };
 }
@@ -65,7 +66,7 @@ export function postStructuredData(urls: ReturnType<typeof siteUrls>) {
       headline: sdkPost.headline, description: sdkPost.description,
       url: page, mainEntityOfPage: page, inLanguage: 'en',
       datePublished: sdkPost.published, dateModified: sdkPost.modified,
-      image: urls.socialImage, author: org, publisher: org,
+      image: urls.sdkSocialImage, author: org, publisher: org,
       isPartOf: { '@id': `${urls.home}#website` },
     }],
   };
