@@ -24,6 +24,11 @@ All notable changes to the Extra Cover SDK. The format follows
   `review.json`, the questions the signing review asks about a mod like yours.
   You or your coding agent answer them with the lines that show it, and `submit`
   sends them as a table. It never says whether a mod will be signed.
+- **A map of the game's Lua:** [which files and functions to open first](../../guides/game-map/),
+  by topic (batting, bowling, reviews, crowd, replays, the score bar), with the
+  events of each (`ec-feature docs game-map`).
+- **Ask the docs about a topic:** `ec-feature docs camera` or `docs pause menu`
+  lists the parts of the docs about it.
 - **A README you can read in five minutes.** The long tables moved to pages of
   their own: [what you can build](../../guides/what-you-can-build/),
   [commands](../../reference/cli/) and [publishing](../../guides/publishing/)

@@ -75,9 +75,9 @@ Options: `(--match: a scripted passage of play`, `a picture a step; --shot <png>
 
 The text for the feature's GameBanana page, from what it really does.
 
-### `ec-feature docs [page]`
+### `ec-feature docs [page|topic]`
 
-The SDK's docs: every page and where it is, or one page printed (--path).
+The SDK's docs: every page and where it is, one page printed (--path), or the parts about a topic.
 
 ### `ec-feature agents [folder]`
 

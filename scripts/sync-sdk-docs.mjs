@@ -125,6 +125,7 @@ for (const [file, url, title, order] of [
   ['docs/CAPABILITIES.md', 'guides/what-you-can-build', 'What you can build', -1],
   ['docs/DESIGNING.md', 'guides/designing', 'Designing a feature', 0],
   ['docs/FINDING_HOOKS.md', 'guides/finding-hooks', 'Finding hook points', 7],
+  ['docs/GAME_MAP.md', 'guides/game-map', 'Game map: where to look', 7.5],
   ['docs/CHANGING_SCREENS.md', 'guides/changing-screens', "Changing the game's screens", 8],
   ['docs/PREVIEW.md', 'guides/preview', 'Previewing without the game', 9],
   ['docs/CAN_IT_PORT.md', 'guides/can-it-port', 'Can my mod be ported?', 10],

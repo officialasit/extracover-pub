@@ -117,7 +117,7 @@ A hook:
 
 | Field | Rule |
 |---|---|
-| `target` | The game function, as `Name.function` (up to four parts, e.g. `Name.part.function`). It must be defined exactly once in the file, as `function Name.fn(`, `function Name:fn(` or `Name.fn = function(`. |
+| `target` | The game function, as `Name.function` (up to four parts, e.g. `Name.part.function`). It must be defined exactly once in the file, as `function Name.fn(`, `function Name:fn(` or `Name.fn = function(`. A function of the file itself (`function getShouldDeclare(` at the start of a line, no `local`) is its bare name. |
 | `when` | `"before"` or `"after"` the game's own function runs. The game function runs and its return values are kept, unless a `prefix` or `postfix` hook changes that. |
 | `call` | `"update"`: calls `update(dt, ...)`. `"event"`: calls `onHook(event, ...)`. `"prefix"` (with `when: "before"`): calls `prefix(event, ...)`, which may change the call. `"postfix"` (with `when: "after"`): calls `postfix(event, results, ...)`, which may change the results. See *Changing what the game does* below. |
 | `event` | For `event`, `prefix` and `postfix` hooks: a name of letters and digits, passed to your function so one function can serve several hooks. |

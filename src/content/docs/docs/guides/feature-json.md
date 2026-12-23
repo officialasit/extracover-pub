@@ -25,8 +25,8 @@ sidebar:
 ## Drawing on screen
 
 With `"overlay": true`, Extra Cover calls `draw(canvas, dt)` every frame of a
-match. Draw what the current frame should show; anything you do not draw in a
-frame is not shown:
+match. It needs no hook of its own, whatever file your hooks are in. Draw what the
+current frame should show; anything you do not draw in a frame is not shown:
 
 ```lua
 function M.draw(canvas, dt)
@@ -464,6 +464,11 @@ closing Cricket 26. The game takes them at the next match: before your
 is called (only when something changed). Read `ctx.settings` when you use a
 value rather than copying it once in `setup`, or copy it again in
 `onSettings`. Tests: `f.setSettings{ key = value }`, then `f.reset()`.
+
+A feature learns that a match starts from a hook with `reset: true`, or from
+`events` or `moments`. **With none of them it never sees the change until the
+game is restarted**: add `"moments": ["innings"]` (no `onMoment` is needed), or
+a `reset` hook on something that runs as a match starts.
 
 ## A page in the pause menu
 

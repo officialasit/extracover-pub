@@ -17,9 +17,11 @@ Read [Project layout](../../reference/project-layout/) first: it is every field,
 limit on one page. [Designing a feature](../designing/) is how to design a
 feature before writing it, [feature.json: what a feature is](../feature-json/) explains the
 rules, [Finding hook points](../finding-hooks/) how to choose game
-functions, [Changing the game's screens](../changing-screens/) how to change
-a game screen (XAML), [Porting an existing mod](../porting/) how to turn an
-existing mod into a feature, and [Examples](../../examples/) has small complete
+functions, [Game map: where to look](../game-map/) which game files to open first
+for a topic, [Changing the game's screens](../changing-screens/) how to change
+a game screen (XAML), [Can my mod be ported?](../can-it-port/) whether
+an existing mod can become a feature, [Porting an existing mod](../porting/) how to
+turn it into one, and [Examples](../../examples/) has small complete
 features to copy from. From any folder, `ec-feature docs` lists these pages
 and where each is, and `ec-feature docs <page>` prints one.
 
@@ -43,10 +45,12 @@ and where each is, and `ec-feature docs <page>` prints one.
    assumptions marked, and still get that one yes. A bug fix or a small change
    they described exactly needs no interview. Ask before using
    `prefix`/`postfix`, line hooks, `runsIn: "anywhere"` or `store`: each
-   gets a closer signing review.
+   gets a closer signing review. When they bring a mod that already exists, go
+   through `ec-feature docs can-it-port` first: it says what can come over.
 3. Get **their** game files with `ec-feature game pull` (Extra Cover and the
    game on their PC; it fills `game/lua` and `game/xaml`, never committed).
-   Find the functions to hook there (`ec-feature docs hooks`); `ec-feature find <name>` says
+   Find the functions to hook there: `ec-feature docs game-map` says which files
+   to open first for a topic, `ec-feature docs hooks` how to choose. `ec-feature find <name>` says
    where a function is defined, called and registered, or who sends an event; `ec-feature screens`
    says which screen shows which view model and what it can bind (for `props` and ui.json). Copy anchor lines
    exactly; `check` then verifies every anchor and target against `game/lua`.
@@ -76,7 +80,8 @@ and where each is, and `ec-feature docs <page>` prints one.
 ## Which capability
 
 Examples are folders in the SDK's `examples/` (`ec-feature docs examples`
-says where); a page named `docs/<NAME>.md` is also `ec-feature docs <page>`.
+says where); a page named `docs/<NAME>.md` is also `ec-feature docs <page>`,
+and `ec-feature docs <topic>` (camera, crowd) lists the parts about a topic.
 
 | The feature needs to | Use | Example |
 |---|---|---|
@@ -154,6 +159,13 @@ paste. Never put game files, game code or personal details in it.
   write game files. Never call the game's own file system: use `ctx.files`.
 - Every `prefix`/`postfix` returns nothing unless it is sure: check the types
   of the arguments and results it reads. Nothing is the game's own behaviour.
+  The game's `type()` gives a class name for its own objects (`"PlayerViewModel"`);
+  `rawtype()` says `"table"`.
+- On game objects a hook hands you, call only methods that read (`get...`,
+  `is...`) and that you see the game's own code call on them, with the same
+  arguments; check the answer's type.
+- A feature with `controls` needs a `reset` hook, `events` or `moments`, or a
+  changed setting reaches it only after the game is restarted.
 - Keep match state in the module's own tables and clear it in `reset()`.
 - Change the game's interface only through `ui.json` edits, made with
   `ec-feature ui-diff`. Never commit a game file (the stock or edited XAML

@@ -10,7 +10,8 @@ sidebar:
 The hardest part of a new feature is choosing **which game file and which
 function** to hook. This SDK cannot ship the game's files, so you work from
 your own copy of Cricket 26. This page is how to get from "I want to change
-catching" to a `hooks.json` that Extra Cover accepts.
+catching" to a `hooks.json` that Extra Cover accepts. The
+[game map](../game-map/) says which files to open first for a topic.
 
 ## 1. Get the game's scripts as text
 
@@ -88,6 +89,7 @@ A target must be **defined exactly once** in its file, in one of these forms:
 function Name.fn(...)
 function Name:fn(...)
 Name.fn = function(...)
+function fn(...)             -- at the start of a line: the target is "fn"
 ```
 
 Up to four parts are allowed (`Name.part.fn`). These **cannot** be hooked:
@@ -113,10 +115,25 @@ leftovers nothing loads. Look for something that imports it:
 grep -rn "sim.hud.example_hud" .
 ```
 
-Files are loaded with `import("folder.sub.name")`. No importer, no hook calls,
-and your log stays empty. The quickest proof is a feature that only logs from
-`setup` and one `update` hook: if nothing appears in
-`%TEMP%\extracover-feature-<id>.log` after a match, pick another file.
+Files are loaded with `import("folder.sub.name")` or
+`register("folder.sub.name")`. No importer, no hook calls, and your log stays
+empty. Two cases look like no importer and are not:
+
+- **Capital letters.** The game imports `sim.hud.fieldRadar_hud`; the file is
+  `sim/hud/fieldradar_hud.lua`. Search without case (`grep -rin`).
+- **Names ending in `_cricket`.** `rendering/crowd/crowd.lua` only calls
+  `importGameSpecific`, which loads `crowd_cricket.lua`. Hook the `_cricket`
+  file.
+
+An importer named `..._debughook.lua` is a developers' test tool: look for
+another one.
+
+The quickest proof is a feature that only logs from `setup` and one `update`
+hook: if nothing appears in `%TEMP%\extracover-feature-<id>.log` after a match,
+pick another file.
+
+Files imported as `script-config....` are not in `game/lua`: `ec-feature game
+pull` does not bring them, so their values cannot be looked up or hooked.
 
 ## 5. Choose the hook kind
 

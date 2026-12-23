@@ -16,14 +16,14 @@ sidebar:
 | `onHook(name, ...)` | From an `event` hook. |
 | `onMoment(name, info)` | For each match moment in `moments`. `info`: what happened, as plain values (below). |
 | `onGameEvent(name, event, ...)` | For each game event in `events`, with what the game passes. |
-| `onSettings(settings)` | The player changed settings in Extra Cover while the game ran: at the next match, before `reset`, with `ctx.settings` already holding them. With `menu`, also at once when they change one in the pause menu, so possibly in the middle of a match. |
+| `onSettings(settings)` | The player changed settings in Extra Cover while the game ran: at the next match, before `reset`, with `ctx.settings` already holding them. Needs a hook marked `reset`, `events` or `moments`: without one the change waits until the game is restarted. With `menu`, also at once when they change one in the pause menu, so possibly in the middle of a match. |
 | `onInput(name)` | Each press of a key or button in `input`, during a match (read once a frame). |
 | `onInputRelease(name)` | Each time one of them is let go. Optional. |
 | `prefix(name, ...)` | From a `prefix` hook, before the game function. |
 | `hold(name, ...)` | From a `hold` hook, each time the game would run the function. |
 | `postfix(name, results, ...)` | From a `postfix` hook. `results` is a copy with `results.n`. |
 | `line(name, ...)` | From a line hook: its `event`, then its `locals` in order. |
-| `reset()` | Before a hook marked `reset`, and at each new match for a feature with `events`. |
+| `reset()` | Before a hook marked `reset`, and at each new match for a feature with `events` or `moments`. |
 | `draw(canvas, dt)` | Every frame of a match, with `"overlay": true`. `dt`: seconds since the last frame. |
 
 With `runsIn` `"offline"` (default), only `setup` runs outside ordinary
