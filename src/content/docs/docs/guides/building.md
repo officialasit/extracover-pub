@@ -11,4 +11,4 @@ sidebar:
 recipe, your source and your UI edits) and `cover.png` if you have one. It is unsigned:
 Extra Cover installs it only in developer mode, from a file on that PC, and
 marks it **Unsigned** everywhere. A signed build is made from your source by
-the maintainer; see the README.
+the maintainer; see [Publishing a feature](../publishing/).

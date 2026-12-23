@@ -16,6 +16,10 @@ All notable changes to the Extra Cover SDK. The format follows
 
 ### Added
 
+- **A README you can read in five minutes.** The long tables moved to pages of
+  their own: [what you can build](../../guides/what-you-can-build/),
+  [commands](../../reference/cli/) and [publishing](../../guides/publishing/)
+  (`ec-feature docs capabilities`, `commands`, `publishing`).
 - **Who owns what is written down:** your mod is yours, the SDK code inside it
   stays Extra Cover's under the SDK's licence. The template, examples and library
   carry two notice lines to keep; run `ec-feature add <module>` again for a copy

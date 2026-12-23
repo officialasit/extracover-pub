@@ -122,6 +122,7 @@ const firstParagraph = (md) => {
   guide('guides/building', 'Building and sharing', 6, ['What `build` makes']);
 }
 for (const [file, url, title, order] of [
+  ['docs/CAPABILITIES.md', 'guides/what-you-can-build', 'What you can build', -1],
   ['docs/DESIGNING.md', 'guides/designing', 'Designing a feature', 0],
   ['docs/FINDING_HOOKS.md', 'guides/finding-hooks', 'Finding hook points', 7],
   ['docs/CHANGING_SCREENS.md', 'guides/changing-screens', "Changing the game's screens", 8],
@@ -131,6 +132,7 @@ for (const [file, url, title, order] of [
   ['docs/GAME_UPDATES.md', 'guides/game-updates', 'When Cricket 26 updates', 12],
   ['docs/TROUBLESHOOTING.md', 'guides/troubleshooting', 'Troubleshooting', 13],
   ['AGENTS.md', 'guides/ai-agents', 'Working with AI coding agents', 14],
+  ['docs/PUBLISHING.md', 'guides/publishing', 'Publishing a feature', 15],
 ]) {
   const all = sections(read(file));
   page(url, { title, order, from: file, body: render(all, { base: 1 }), sources: [{ file, anchors: ['', ...anchorsOf(all)] }] });
@@ -237,7 +239,7 @@ for (const [file, url, title, order] of [
 }
 
 // ── Links: an SDK document (and heading) → the page that holds it now ─────
-const HOME = { 'README.md': '', 'start/installation': 'start/installation', 'docs/FORMAT.md': 'guides/feature-json', 'docs/REFERENCE.md': 'reference/project-layout', 'template/': 'start/tutorial' };
+const HOME = { 'README.md': '', 'docs/COMMANDS.md': 'reference/cli', 'start/installation': 'start/installation', 'docs/FORMAT.md': 'guides/feature-json', 'docs/REFERENCE.md': 'reference/project-layout', 'template/': 'start/tutorial' };
 function target(fromFile, href) {
   if (/^(https?:|mailto:)/.test(href)) return href;
   const [p, anchor = ''] = href.split('#');
@@ -290,6 +292,8 @@ const DESCRIPTIONS = {
   'guides/testing': 'Run your feature and its tests against a pretend game with ec-feature test, before it ever reaches Cricket 26.',
   'guides/building': 'What ec-feature build makes, how a pack is signed and how players get your feature.',
   'guides/finding-hooks': "Find the game functions to hook: pull your game's scripts, read decompiled Lua and pick a target Extra Cover can hook.",
+  'guides/what-you-can-build': 'Everything a feature can do in Cricket 26, how to ask for it, and a small example of each.',
+  'guides/publishing': 'How to ask for a signed build, what the review looks at, and how to put your feature on GameBanana.',
   'guides/designing': 'Turn an idea into a short design before any code: what players see, what it needs and how you will know it works.',
   'guides/changing-screens': "Find the screen you want, see what it shows and change it with edits that survive game updates.",
   'guides/preview': 'See what your feature draws, and play a scripted match through it, without opening Cricket 26.',

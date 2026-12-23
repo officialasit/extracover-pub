@@ -189,8 +189,8 @@ run `ec-feature submit`. It runs your tests and
 opens a signing request. When it is signed, the request is closed with a link to
 your build, on the SDK's public
 [signed builds](https://github.com/officialasit/extracover-sdk/releases/tag/signed-builds)
-page. You upload that file to GameBanana, and every player can install it. See
-the README's "Ask for a signed build".
+page. You upload that file to GameBanana, and every player can install it.
+[Publishing a feature](../../guides/publishing/) has each step.
 
 ## 8. Going further
 
@@ -213,5 +213,5 @@ field and limit is in [Project layout](../../reference/project-layout/). Stuck o
 Before a bigger one, read [Designing a feature](../../guides/designing/): what to decide
 before any code, and recipes for common ideas. Working with a coding agent
 (Claude, Codex, Cursor...)? Start it in the feature folder: the `AGENTS.md`
-that `init` put there tells it how to work, and the README's "Working with a
-coding agent" shows how to ask.
+that `init` put there tells it how to work, and the
+[README](../../) shows how to ask.
