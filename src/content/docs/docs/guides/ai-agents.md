@@ -164,8 +164,8 @@ paste. Never put game files, game code or personal details in it.
 - On game objects a hook hands you, call only methods that read (`get...`,
   `is...`) and that you see the game's own code call on them, with the same
   arguments; check the answer's type.
-- A feature with `controls` needs a `reset` hook, `events` or `moments`, or a
-  changed setting reaches it only after the game is restarted.
+- A changed setting is in `ctx.settings` from the next match on: read it when you
+  use it, or copy it again in `onSettings`, never only in `setup`.
 - Keep match state in the module's own tables and clear it in `reset()`.
 - Change the game's interface only through `ui.json` edits, made with
   `ec-feature ui-diff`. Never commit a game file (the stock or edited XAML

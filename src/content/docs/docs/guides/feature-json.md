@@ -465,10 +465,8 @@ is called (only when something changed). Read `ctx.settings` when you use a
 value rather than copying it once in `setup`, or copy it again in
 `onSettings`. Tests: `f.setSettings{ key = value }`, then `f.reset()`.
 
-A feature learns that a match starts from a hook with `reset: true`, or from
-`events` or `moments`. **With none of them it never sees the change until the
-game is restarted**: add `"moments": ["innings"]` (no `onMoment` is needed), or
-a `reset` hook on something that runs as a match starts.
+A feature with no `reset` hook, `events` or `moments` takes it too: at the first
+call of the next match. `reset()` itself is still not called for it.
 
 ## A page in the pause menu
 
