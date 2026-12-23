@@ -66,7 +66,7 @@ Chrome. Build first. It writes screenshots and results to ignored
 - Keep Manrope, neutral light/dark surfaces, the centered content width, and
   the existing rounded corners. Avoid decorative gradients, heavy shadows,
   excessive badges, and nested cards.
-- Section order: hero → feature tabs → installation → Pack Studio → FAQ →
+- Section order: hero → feature tabs → installation → Pack Studio → SDK → FAQ →
   download CTA → footer.
 - Hero: retain the text headline, theme-specific Extra Cover banner, and small
   Cricket 26 logo over the banner. Do not put the game logo inside the headline
@@ -77,6 +77,10 @@ Chrome. Build first. It writes screenshots and results to ignored
 - Pack Studio: keep the creator campaign banner and the three-slide guide
   explaining the concept, Collect/Create/Ship, and requirements. No separate
   app screenshot blocks beneath installation or Pack Studio.
+- SDK: its own section for people who write code, apart from Pack Studio. Real
+  code (`src/data/sdk-example.ts`, shared with the launch post) beside the
+  picture it draws, then three short points. Change the code and the picture
+  together. On phones the picture comes first.
 - FAQ: keep answers focused. Order from cost, the unsigned-installer warning
   and platforms through finding packs, undoing mods, updates, the creator
   tool, and independent status.

@@ -1,14 +1,17 @@
 ---
+import { Code } from 'astro:components';
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import DownloadDialogs from '../components/DownloadDialogs.astro';
 import DownloadCount from '../components/DownloadCount.astro';
 import { features } from '../data/features';
 import { releases } from '../data/releases';
+import { sixExample } from '../data/sdk-example';
 import { discordInviteUrl, indexingEnabled, pageTitle, pageDescription, siteUrls, structuredData } from '../lib/seo';
 import '../styles/minimal.css';
 const base = import.meta.env.BASE_URL;
 const img = (name: string) => `${base}images/${name}`;
+const sdkRepo = 'https://github.com/officialasit/extracover-sdk';
 const faqs = [
   ['Are the apps free?', 'Yes. Extra Cover and Pack Studio are free to use and are in open beta. Cricket 26 is not included.'],
   ['Why does Windows warn me when I run the installer?', 'The open beta downloads are not code-signed yet, so Windows SmartScreen warns the first time. Choose More info, then Run anyway. Only download Extra Cover from this site or its GitHub releases page.'],
@@ -81,6 +84,7 @@ const jsonLd = JSON.stringify(structuredData(urls, faqs)).replace(/</g, '\\u003c
           <a href="#features">Features</a>
           <a href="#how-it-works">How it works</a>
           <a href="#pack-studio">For creators</a>
+          <a href="#sdk">SDK</a>
           <a href={`${base}docs/`}>Docs</a>
         </nav>
         <div class="nav-actions">
@@ -195,12 +199,42 @@ const jsonLd = JSON.stringify(structuredData(urls, faqs)).replace(/</g, '\\u003c
               <p>Find textures. Edit your PNGs. Build a pack. Our free creator companion takes care of the file formats.</p>
               <div class="studio-campaign-actions">
                 <button class="text-link" data-dialog="studio-dialog">Explore Pack Studio <Icon name="arrow-up-right" size={19}/></button>
-                <a class="text-link" href={urls.sdkPost}>Write code? Meet the SDK <Icon name="arrow-up-right" size={19}/></a>
               </div>
             </div>
             <figcaption class="sr-only">Pack Studio combines the real creator interface with a tactile cricket design workspace.</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section class="sdk section container" id="sdk" aria-labelledby="sdk-title">
+        <div class="sdk-heading reveal">
+          <div>
+            <p class="eyebrow">EXTRA COVER SDK · OPEN BETA</p>
+            <h2 id="sdk-title">Want to build something new?</h2>
+            <p>Write a few lines of Lua and Cricket 26 does something it never did before: a card after each over, a camera shot after a six, or a rule of your own. Free, for Windows.</p>
+          </div>
+          <div class="sdk-actions">
+            <a class="button" href={`${sdkRepo}/releases`}><Icon name="download" size={17}/> Download the SDK</a>
+            <a class="text-link" href={`${base}docs/start/quick-start/`}>Read the quick start <Icon name="arrow-up-right" size={18}/></a>
+          </div>
+        </div>
+        <figure class="sdk-demo reveal">
+          <div class="sdk-pane sdk-code">
+            <p><Icon name="code" size={16}/> What you write</p>
+            <Code code={sixExample} lang="lua" theme="github-dark-default" />
+          </div>
+          <div class="sdk-pane sdk-result">
+            <p><Icon name="photo" size={16}/> What it draws</p>
+            <img src={img('blog/sdk-six.webp')} alt="The word SIX! in large white letters with the batter’s name under it, over a floodlit cricket ground at dusk" width="1440" height="810" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="sr-only">A complete feature and its picture from the SDK’s preview.</figcaption>
+        </figure>
+        <ul class="sdk-points reveal">
+          <li><Icon name="copy" size={22}/><div><h3>Start from an example</h3><p>17 working examples, or let a coding agent such as Claude Code write it with you.</p></div></li>
+          <li><Icon name="test-pipe" size={22}/><div><h3>Test without the game</h3><p>Run it through a pretend match in seconds and see what it draws.</p></div></li>
+          <li><Icon name="share" size={22}/><div><h3>Publish under your name</h3><p>We review and sign it. Players install it from Extra Cover in one click.</p></div></li>
+        </ul>
+        <p class="sdk-more"><a class="inline-link" href={urls.sdkPost}>Read the launch post</a></p>
       </section>
 
       <section class="faq section container" id="faq" aria-labelledby="faq-title">

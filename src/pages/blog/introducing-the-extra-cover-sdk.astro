@@ -4,6 +4,7 @@ import { Code } from 'astro:components';
 import Brand from '../../components/Brand.astro';
 import Icon from '../../components/Icon.astro';
 import DownloadDialogs from '../../components/DownloadDialogs.astro';
+import { sixExample as lua } from '../../data/sdk-example';
 import { discordInviteUrl, postStructuredData, indexingEnabled, sdkPost, siteUrls } from '../../lib/seo';
 import '../../styles/minimal.css';
 import '../../styles/guide.css';
@@ -16,26 +17,6 @@ const urls = siteUrls(Astro.site);
 const jsonLd = JSON.stringify(postStructuredData(urls)).replace(/</g, '\\u003c');
 const published = new Date(`${sdkPost.published}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-// This feature is real: these files pass `ec-feature check` and `ec-feature test`
-// as they are, and the picture above them is what `ec-feature preview --background`
-// drew over public/images/stadium-blue-hour-gpt.webp, cropped.
-const lua = `local M = {}
-local left, batter = 0, ""
-
-function M.reset() left = 0 end
-
-function M.onMoment(name, info)
-  if info.six then left, batter = 3, info.batter or "" end
-end
-
-function M.draw(canvas, dt)
-  if left <= 0 then return end
-  left = left - dt
-  canvas.text(560, 150, "SIX!", { size = "huge", width = 800, align = "centre" })
-  canvas.text(560, 260, batter, { size = "medium", width = 800, align = "centre" })
-end
-
-return M`;
 const test = `test("a six is shown for three seconds, a four is not", function()
   local f = load_feature()
   f.moment("boundary", { runs = 4, six = false })
