@@ -17,7 +17,8 @@ const jsonLd = JSON.stringify(postStructuredData(urls)).replace(/</g, '\\u003c')
 const published = new Date(`${sdkPost.published}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // This feature is real: these files pass `ec-feature check` and `ec-feature test`
-// as they are, and the picture above them is what `ec-feature preview` drew.
+// as they are, and the picture above them is what `ec-feature preview --background`
+// drew over public/images/stadium-blue-hour-gpt.webp, cropped.
 const lua = `local M = {}
 local left, batter = 0, ""
 
@@ -126,8 +127,8 @@ ec-feature dev`;
         <p>The SDK is free and runs on your own PC. The source is on <a href={repo}>GitHub</a>, and the <a href={docs()}>documentation</a> takes you from an empty folder to a feature in your own game.</p>
 
         <figure class="guide-shot">
-          <img src={img('blog/sdk-six.webp')} alt="The word SIX! in large white letters with the batter’s name under it, over a plain drawing of sky, stands and grass" width="960" height="540" />
-          <figcaption>A complete feature, drawn by the SDK’s preview without the game. Its code is below.</figcaption>
+          <img src={img('blog/sdk-six.webp')} alt="The word SIX! in large white letters with the batter’s name under it, over a floodlit cricket ground at dusk" width="960" height="540" />
+          <figcaption>A complete feature, drawn by the SDK’s preview over a picture of a ground. Its code is below.</figcaption>
         </figure>
 
         <section aria-labelledby="small-title">
@@ -147,8 +148,8 @@ ec-feature dev`;
             <div><dt>Give players control</dt><dd>Add sliders, switches and colours to Extra Cover or to the game’s pause menu. A feature can also read the controller, play your own sounds, and remember things between sessions.</dd></div>
           </dl>
           <div class="post-pair">
-            <figure><img src={img('blog/sdk-chase-card.webp')} alt="A dark card at the top left: Rovers 120/4, overs 15.0, run rate 8.00, need 41 from 30 at 8.20 an over, and both batters’ scores" width="960" height="540" /><figcaption>Chase card</figcaption></figure>
-            <figure><img src={img('blog/sdk-fifty-badge.webp')} alt="A dark card at the right with a gold badge of a bat and ball, the word HUNDRED and a batter’s name" width="960" height="540" /><figcaption>Fifty badge</figcaption></figure>
+            <figure><img src={img('blog/sdk-chase-card.webp')} alt="A dark card at the top left: Rovers 120/4, overs 15.0, run rate 8.00, need 41 from 30 at 8.20 an over, and both batters’ scores, over a ground at night" width="960" height="540" /><figcaption>Chase card</figcaption></figure>
+            <figure><img src={img('blog/sdk-fifty-badge.webp')} alt="A dark card at the right with a gold badge of a bat and ball, the word FIFTY and a batter’s name, over a ground at dusk" width="960" height="540" /><figcaption>Fifty badge</figcaption></figure>
           </div>
         </section>
 
@@ -197,7 +198,7 @@ ec-feature dev`;
           </div>
         </section>
 
-        <p class="post-note">Extra Cover is an independent community tool, not affiliated with or endorsed by Big Ant Studios or Nacon. Cricket 26 is required and sold separately. The pictures on this page are the SDK’s own previews. The game’s fonts and stadium look different.</p>
+        <p class="post-note">Extra Cover is an independent community tool, not affiliated with or endorsed by Big Ant Studios or Nacon. Cricket 26 is required and sold separately. The pictures on this page are the SDK’s own previews over illustrated grounds, not screenshots of the game. In the game, the fonts look different.</p>
       </article>
     </main>
 
