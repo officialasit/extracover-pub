@@ -76,7 +76,11 @@ to fix each piece.
 | `Not submitted: check has not tested your feature against your game's files` | Run `ec-feature game pull`, then `submit` again. |
 | `GitHub has no commit … yet: push it` | Commit and push, then `submit` again. |
 | `Not sent: GitHub CLI (gh) not installed` / `gh is not logged in` | Install the [GitHub CLI](https://cli.github.com) and run `gh auth login`, or use the link `submit` prints. |
-| Why can the person I invited write to my repository? | `submit` asks for read access, but GitHub has none for a private repository of a personal account: every collaborator there can write. Nothing is ever pushed. A public repository or an organization's needs no write access; or remove the access once your build is out. |
+| `… is public: anyone could take your signed build` | Make the repository private (Settings → General → Danger Zone → Change visibility), then `submit` again. If you do not mind, `ec-feature submit --public`. A fork of a public repository cannot be made private: push the feature to a new repository. |
+| `Issues are switched off in …` | Switch them on: Settings → General → Features → Issues. The request is an issue in your repository. |
+| `Could not invite officialasit` | Only the repository's owner (or an admin) can invite. Ask them to run `submit`, or to add `officialasit` with write access. |
+| `review.json is left out` | Your request was sent without it. Run `ec-feature review` to bring it up to date, `ec-feature review --check` for what is missing, then commit and `submit` again if you want it in. |
+| Why can the person I invited write to my repository? | Your signed build comes back as a release in it, and GitHub's only access for that also allows writing. Only that release and comments on your request are ever added. Remove the access once you have your build, if you like. |
 
 ## In the game
 

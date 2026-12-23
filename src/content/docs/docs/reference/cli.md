@@ -29,9 +29,13 @@ Check, then run test/*_test.lua and replay traces/ (needs LuaJIT; --replay-only)
 
 Check, then make dist/<id>-<version>.c26pack (unsigned).
 
+### `ec-feature review [folder]`
+
+Optional, before submit: review.json, questions about your mod to answer (--check: is it finished?).
+
 ### `ec-feature submit [folder]`
 
-Test, then open a signing request on GitHub.
+Test, then open a signing request in your own GitHub repository (--public: even if it is public).
 
 ### `ec-feature game pull [folder]`
 

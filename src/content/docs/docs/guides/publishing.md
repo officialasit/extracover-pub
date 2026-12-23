@@ -21,34 +21,67 @@ own name.
 
 ## Ask for a signed build
 
-1. Put your feature in a GitHub repository (private is fine), commit and push.
-   `game/` stays out: `init` put it in `.gitignore`.
-2. Run `ec-feature submit` in the feature folder. It runs `test` first.
-   Then, with the [GitHub CLI](https://cli.github.com) logged in (`gh auth login`), it:
-   - if your repository is private, invites `officialasit` to it, so the
-     source can be read. It asks for read access. GitHub has that only for an
-     organization's repositories: in a personal account's private repository
-     every collaborator can also write. Nothing is ever pushed, and you can
-     remove the access once your signed build is out. To share only this
-     feature, give it a repository of its own;
-   - opens a **Signing request** issue on this repository with your repository,
-     commit, folder, feature id and version. The issue is public and shows your
-     repository's name, the commit and the feature folder; never your code.
+Everything happens in your feature's own **private** GitHub repository: the
+request, the review and the signed build. Only the people you let in see them.
 
-   Without `gh` it prints a link to the same form, filled in.
-3. An AI model (Claude) reads the source first and lists what to look at. A
+1. Put your feature in a private GitHub repository, commit and push.
+   `game/` stays out: `init` put it in `.gitignore`. Give the feature a
+   repository of its own if the others in it are nobody else's business.
+2. Optional: [answer the usual questions first](#review-your-own-mod-first-optional).
+3. Run `ec-feature submit` in the feature folder. It runs `test` first.
+   Then, with the [GitHub CLI](https://cli.github.com) logged in (`gh auth login`), it:
+   - invites `officialasit` to your repository, to read the source and to add
+     your signed build. GitHub's only access for that also allows writing. The
+     only things ever added are that release and comments on your request; your
+     code, branches and settings are left alone. Remove the access once you
+     have your build, if you like;
+   - opens a **Signing request** issue there with the commit, folder, feature
+     id and version.
+
+   Without `gh` it prints a link to the same request, filled in.
+4. An AI model (Claude) reads the source first and lists what to look at. A
    person then reads it and decides. The review comes back on that issue. After
    you fix something, raise `version`, commit, push and run `submit` again. It
    adds the new commit to your open request.
-4. The issue is closed with a link to your signed `.c26pack`, on this repository's
-   [signed builds](https://github.com/officialasit/extracover-sdk/releases/tag/signed-builds)
-   page. That page is public, so anyone can download the build from then on.
-   Upload it to GameBanana; `ec-feature listing` writes the page's
-   text for you.
+5. Your signed `.c26pack` arrives as a release in your repository, and the
+   request is closed with a link to it.
+
+**Is your repository public?** Then anyone could download your signed build and
+publish it before you do, so `submit` stops and says so. Make the repository
+private, or use `ec-feature submit --public` if you do not mind. If you make a
+private repository public later, its old requests and builds show too.
+
+## Review your own mod first (optional)
+
+`ec-feature review` writes `review.json`: the questions the signing review
+asks about a mod like yours. You answer them, or your coding agent does ("answer
+review.json from the code"), each with the lines that show it:
+
+```json
+{
+  "id": "sees",
+  "question": "What does the player see or hear, and when?",
+  "answer": "A score card for 6 seconds after each over and wicket.",
+  "where": ["src/feature.lua:27"]
+}
+```
+
+Put what you are not sure about in `unsure`. `ec-feature review --check` says
+what is still missing. Commit the file, and `submit` puts the answers in your
+request as a table.
+
+- It helps the review go faster. It does not decide it, and a request without
+  one is treated the same.
+- It says what the code does, never whether it should be signed. Fields like
+  `verdict` or `score` are refused.
+- After a change to the code, `submit` leaves old answers out. Run
+  `ec-feature review` again: it keeps your answers for you to read once more.
+- The SDK sends nothing and calls no AI. `review.json` is not part of your pack.
 
 ## Put it on GameBanana
 
-1. Download the signed `.c26pack` from the link on your closed request.
+1. Download the signed `.c26pack` from the release in your repository (the link
+   is on your closed request).
 2. Upload it under the **Extra Cover Mods** category, with yourself as author.
    In another category, Extra Cover does not find it.
 3. Paste the page's text from `ec-feature listing`.

@@ -16,6 +16,14 @@ All notable changes to the Extra Cover SDK. The format follows
 
 ### Added
 
+- **Signing is private.** `submit` opens the request in your own private
+  repository, and your signed build arrives there as a release, so nobody else
+  can publish it before you do. It stops when the repository is public;
+  `--public` goes on anyway. [Publishing a feature](../../guides/publishing/).
+- **Review your own mod first, if you like:** `ec-feature review` writes
+  `review.json`, the questions the signing review asks about a mod like yours.
+  You or your coding agent answer them with the lines that show it, and `submit`
+  sends them as a table. It never says whether a mod will be signed.
 - **A README you can read in five minutes.** The long tables moved to pages of
   their own: [what you can build](../../guides/what-you-can-build/),
   [commands](../../reference/cli/) and [publishing](../../guides/publishing/)
@@ -51,9 +59,6 @@ All notable changes to the Extra Cover SDK. The format follows
 - **`ctx.scene`** (`"scenes": true`): one of the game's own player reactions
   after a ball, by name: `ctx.scene.afterBall("captain-clap")`. In tests,
   `f.ballEnds()`.
-- **`submit` asks for less:** read access, and none for a public repository.
-  Your signed build comes back as a download linked from your signing request,
-  so nobody needs to write to your repository.
 - **`ctx.match.get()` has the `target`, `maxOvers` and `ballsPerOver`.**
 - **Bigger text on screen:** `canvas.text` takes `size = "large"`, `"xlarge"`
   and `"huge"` beside `small` and `medium`.
@@ -65,7 +70,7 @@ All notable changes to the Extra Cover SDK. The format follows
 - A missing `end` is reported in your file, with the line it was opened on.
 - In a folder that is not a feature, commands say so instead of listing files.
 - Settings changed in one test no longer reach the next.
-- An id counts as taken only once a build of it is signed.
+- `check --json` works without naming the folder, like every other command.
 - `submit` never runs a program that a copied folder's own git settings name,
   and terminal control characters from a feature are shown, never sent.
 - Docs that disagreed: limits, the triggers, sharing a game file, where a

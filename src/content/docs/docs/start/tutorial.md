@@ -184,12 +184,11 @@ installing the new one.
 
 ## 7. Share it
 
-When it works, commit and push it to a GitHub repository (private is fine) and
-run `ec-feature submit`. It runs your tests and
-opens a signing request. When it is signed, the request is closed with a link to
-your build, on the SDK's public
-[signed builds](https://github.com/officialasit/extracover-sdk/releases/tag/signed-builds)
-page. You upload that file to GameBanana, and every player can install it.
+When it works, commit and push it to a private GitHub repository and run
+`ec-feature submit`. It runs your tests and opens a signing request there. When
+it is signed, your build arrives as a release in that same repository, so nobody
+else sees it first. You upload that file to GameBanana, and every player can
+install it.
 [Publishing a feature](../../guides/publishing/) has each step.
 
 ## 8. Going further
