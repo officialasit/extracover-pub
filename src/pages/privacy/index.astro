@@ -65,54 +65,76 @@ const urls = siteUrls(Astro.site);
       <header class="guide-header">
         <p class="eyebrow">PRIVACY POLICY</p>
         <h1>{privacyPage.headline}</h1>
-        <p class="guide-lede">Extra Cover is a mod manager for Cricket 26 that runs on your PC. It has no accounts and asks for no sign-in. This page lists everything it sends over the internet and why.</p>
-        <p class="guide-meta">Last updated <time datetime={privacyPage.modified}>13 November 2026</time></p>
+        <p class="guide-lede">Extra Cover is a mod manager for Cricket 26 that runs on your PC. Downloading community mods needs a free account (section 5); nothing else does. This page lists everything it sends over the internet and why.</p>
+        <p class="guide-meta">Last updated <time datetime={privacyPage.modified}>23 December 2026</time></p>
       </header>
 
       <article class="guide-body">
         <section id="basic-counts" aria-labelledby="basic-title">
-          <h2 id="basic-title">1. Basic usage counts (always sent)</h2>
-          <p>To know how many people use Extra Cover, every copy sends a small anonymous count. You can’t switch this off, because without it we can’t tell whether 50 or 5,000 people use the app. Most desktop software works this way (compare Windows’ “required diagnostic data”). Each count is one of these four:</p>
+          <h2 id="basic-title">1. Anonymous counts (always sent)</h2>
+          <p>To know how many people use Extra Cover and whether it works for them, every copy sends a few anonymous counts. You can’t switch these off, because without them we can’t tell whether 50 or 5,000 people use the app. Most desktop software works this way (compare Windows’ “required diagnostic data”).</p>
           <div class="privacy-table-wrap">
             <table class="privacy-table">
               <thead><tr><th scope="col">Count</th><th scope="col">When</th><th scope="col">What it carries</th></tr></thead>
               <tbody>
                 <tr><td>Installed</td><td>Once, the first time Extra Cover runs</td><td>Nothing beyond the details below</td></tr>
-                <tr><td>Opened today</td><td>At most once a day</td><td>How long Extra Cover has been installed (0, 1, 2–7, 8–14, 15–30, 31–60, 61–90, 91–180 or 180+ days), whether the game has been set up (yes/no), roughly how many mods are in the game (0, 1, 2–5, 6–20, 21+)</td></tr>
-                <tr><td>Active this week</td><td>At most once a week</td><td>Install age, as above; the month Extra Cover was installed (such as “2026-11”); rough number of mods in your library and in the game</td></tr>
-                <tr><td>Active this month</td><td>At most once a month</td><td>Install age and install month, as above</td></tr>
+                <tr><td>Set up</td><td>Once, when Extra Cover first finds the game</td><td>Whether it was found automatically or picked by hand</td></tr>
+                <tr><td>First mod</td><td>Once, the first time a mod is installed into the game</td><td>Roughly how long after installing Extra Cover (same day, 1–7, 8–30 or 30+ days)</td></tr>
+                <tr><td>How you heard about us</td><td>Once, only if you answer that optional question at the end of setup</td><td>The answer you picked (such as “YouTube”)</td></tr>
+                <tr><td>Active this week</td><td>At most once a week</td><td>The list below</td></tr>
+                <tr><td>Active this month</td><td>At most once a month</td><td>Install age and install month, as below, and how you heard about us, if you answered</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Each count also carries Extra Cover’s version (and the version of the Chromium engine built into it), your Windows version, your language setting (such as <code>en-IN</code>), whether it is a test build, and a random number made fresh for that one count, so counts can’t be linked to each other.</p>
-          <p><strong>Never sent:</strong> your name, Windows user name, Steam account, email, IP address (see section 4), file paths, mod names, or any ID that could link one count to another or to you. The day Extra Cover was installed stays on your PC; only the month and the rough age bucket are sent, which is how we tell whether people who installed in a given month keep using it.</p>
-          <p><strong>Pack Studio</strong>, the tool creators use to build mods, sends the same four counts to its own separate dashboard, with these differences: “Opened today” carries only the install age, and “Active this week” carries the rough number of packs in your workspace and how many have been built, instead of mod counts. Its version details are Pack Studio’s version and its .NET runtime version. It asks its own detailed-usage question, in the same way as below.</p>
+          <p><strong>The weekly count</strong> carries:</p>
+          <ul class="privacy-list">
+            <li>how long Extra Cover has been installed (0, 1, 2–7, 8–14, 15–30, 31–60, 61–90, 91–180 or 180+ days) and the month it was installed (such as “2026-11”);</li>
+            <li>whether the game is set up, whether it is the Steam or Xbox version, and the game’s public version number;</li>
+            <li>rough numbers (0, 1, 2–5, 6–20, 21+) of mods in your library and in the game, whether any mod in the game came from GameBanana, and which kinds of mod they are (such as “camera” or “stadium”), never which mods;</li>
+            <li>since the last weekly count, rough numbers of mod installs and community downloads that worked and failed, the commonest reason for each (such as “the game is running”), the kind of mod that failed to install most, and how many times Extra Cover crashed;</li>
+            <li>for the last week you used Extra Cover, on how many days (0, 1, 2–3, 4–5 or 6–7) you opened it, and on how many it saw Cricket 26 running with a mod installed. It only looks while Extra Cover is open, and the dates stay on your PC;</li>
+            <li>whether you have an account (yes, asked or no), never which.</li>
+          </ul>
+          <p>Each count also carries Extra Cover’s version, your Windows version and your language setting (such as <code>en-IN</code>), and is stored with an approximate location (see section 4). Each count gets a random number made fresh for it alone, so counts carry no ID that ties them to each other or to you.</p>
         </section>
 
         <section id="detailed-usage" aria-labelledby="detailed-title">
-          <h2 id="detailed-title">2. Detailed usage (only if you say yes)</h2>
-          <p>The first time you use Extra Cover it asks whether to share detailed usage. Nothing in this section is sent unless you click <strong>Share detailed usage</strong>. You can change your answer at any time in Settings, in the privacy section.</p>
-          <p>With a yes, Extra Cover also sends:</p>
+          <h2 id="detailed-title">2. Usage with a random ID (only if you click Accept)</h2>
+          <p>Extra Cover asks once whether to share how you use it. <strong>Deny</strong> sends the anonymous counts above and nothing more. <strong>Accept</strong> also sends:</p>
           <ul class="privacy-list">
-            <li>events such as “a mod was installed”, “a mod was removed” or “a profile was switched”, with rough numbers (such as “2–5 mods changed”);</li>
-            <li>for community mods, the mod’s public GameBanana number and where in the app you found it (such as “Trending now”);</li>
-            <li>when an install fails, a fixed reason (such as “the game is running”), never the error text;</li>
-            <li>errors and crashes, with names, file paths and quoted text removed before they leave your PC.</li>
+            <li>a <strong>random ID</strong> made on your PC when you click Accept. It is not based on your PC, Windows, Steam or any account, and it lets us see how the same copy of Extra Cover is used over time;</li>
+            <li>events such as “Extra Cover was opened”, “it was updated from version X to Y”, the steps of setup, “a mod was installed”, “a mod was removed”, “a profile was switched”, “the community page was opened”, “a search found 2–5 mods” or “a setting was changed” (which setting, and on/off or the option picked), with rough numbers;</li>
+            <li>for community mods, the mod’s public GameBanana number and where in the app you found it (such as “Trending now” or Today’s picks);</li>
+            <li>what kind of mod was installed or failed (such as “camera”), and when an install fails, a fixed reason (such as “the game is running”), never the error text;</li>
+            <li>errors and crashes, with names, file paths and quoted text removed before they leave your PC (at most 5 a session).</li>
           </ul>
+          <p>Extra Cover works the same whichever you pick. You can change your answer, see your ID, or reset it in <strong>Settings → Privacy</strong>. Turning sharing off deletes the ID from your PC; resetting it starts a new one. Data already sent stays under the old ID: to have it deleted, send us the ID (Settings shows it once after you turn sharing off or reset it).</p>
+          <p><strong>Never part of these counts or events:</strong> your name, Windows user name, Steam account, email, file paths, the names of your mods or profiles, what you type in a search, or your Discord name.</p>
         </section>
 
         <section id="reports" aria-labelledby="reports-title">
           <h2 id="reports-title">3. Reports you choose to send</h2>
-          <p>When something goes wrong, the error message has a <strong>Send report</strong> button. Clicking it sends that one message, cleaned the same way as above, whatever you answered about usage. Nothing is sent unless you click it. <strong>Copy report</strong> copies a longer report to your clipboard and uploads nothing.</p>
+          <p>When something goes wrong, the error message has a <strong>Send report</strong> button. Clicking it sends that one message, cleaned the same way as above, whatever you answered. It carries your random ID only if you clicked Accept. Nothing is sent unless you click it. <strong>Copy report</strong> copies a longer report to your clipboard and uploads nothing.</p>
         </section>
 
         <section id="who-receives" aria-labelledby="who-title">
           <h2 id="who-title">4. Who receives the data</h2>
-          <p>Usage counts, detailed usage and reports go to <strong>Aptabase</strong> (<a href="https://aptabase.com" target="_blank" rel="noopener noreferrer">aptabase.com</a>), a privacy-focused analytics service hosted in the EU. Aptabase does not store IP addresses or any user identifier. To count unique sessions it combines your IP address and app details into a code using a secret that changes every day and is then deleted, so a count from today can’t be matched to one from tomorrow. We see only totals.</p>
+          <p>Extra Cover’s counts, usage and reports go to <strong>PostHog</strong> (<a href="https://posthog.com" target="_blank" rel="noopener noreferrer">posthog.com</a>), an analytics service, stored in its EU region. Only the Extra Cover developer can see the data.</p>
+          <p><strong>Approximate location.</strong> Any internet request shows the receiving service your IP address. PostHog uses it to work out roughly where the request came from (country, region and city, with the matching postcode, time zone and map point for that area), stores that with the count, event or report, and then discards the IP address without storing it. We use it to see which countries and cities Extra Cover is used in. It is not your exact address, and it is often a nearby city rather than yours.</p>
+          <p><strong>Extra Cover 0.6.0 and earlier</strong> send their counts to Aptabase (below) instead, as the app describes in its own Settings.</p>
+          <p><strong>Pack Studio</strong>, the tool creators use to build mods, still sends its own anonymous counts to <strong>Aptabase</strong> (<a href="https://aptabase.com" target="_blank" rel="noopener noreferrer">aptabase.com</a>), which stores no IP address or user identifier: installed, opened today (with install age), active this week (install age and month, rough numbers of packs in your workspace and how many have been built) and active this month. With a yes to Pack Studio’s own question it also sends events such as a pack built or a listing checked, and errors with names and paths removed.</p>
+        </section>
+
+        <section id="account" aria-labelledby="account-title">
+          <h2 id="account-title">5. Your account</h2>
+          <p>Downloading a community mod needs a free Extra Cover account. Browsing, importing files, updating the mods you have, installing and removing never do.</p>
+          <p>You sign in on a page in your browser, with your Google account or with a code sent to your email. The page is run by <strong>WorkOS</strong> (<a href="https://workos.com" target="_blank" rel="noopener noreferrer">workos.com</a>), our sign-in service. We and WorkOS keep your <strong>email address</strong>, your name if you give it there or Google shares it, and a record of your sign-ins (time, IP address and browser). With Google, Google tells WorkOS your email address and name, and nothing else; we never see your Google password. Extra Cover never sees a password.</p>
+          <p>We use your email to run your account and to contact you about it, and we don’t sell or share it. Having an account does not sign you up for news. Your account is kept apart from the counts and usage above: neither holds your email or account, your account does not hold your random ID, and we don’t match them up.</p>
+          <p>On your PC, Extra Cover keeps your email and account number, encrypted with Windows. <strong>Settings → Account → Sign out</strong> removes them. To delete your account, message us on the Extra Cover Discord.</p>
         </section>
 
         <section id="other-connections" aria-labelledby="other-title">
-          <h2 id="other-title">5. Other connections Extra Cover makes</h2>
+          <h2 id="other-title">6. Other connections Extra Cover makes</h2>
           <p>Extra Cover also connects to these services to work. None of them receives your usage data from us:</p>
           <ul class="privacy-list">
             <li><strong>GitHub</strong> (github.com, githubusercontent.com): app updates, the official mod catalogue, community lists, featured slides and notices.</li>
@@ -123,12 +145,12 @@ const urls = siteUrls(Astro.site);
         </section>
 
         <section id="on-your-pc" aria-labelledby="pc-title">
-          <h2 id="pc-title">6. What stays on your PC</h2>
+          <h2 id="pc-title">7. What stays on your PC</h2>
           <p>Your settings, mod library, profiles, logs, saved searches, bookmarks and followed creators are kept in Extra Cover’s folder on your PC (<code>%APPDATA%\extra-cover</code>) and are never uploaded. Uninstalling Extra Cover and deleting that folder removes them.</p>
         </section>
 
         <section id="changes" aria-labelledby="changes-title">
-          <h2 id="changes-title">7. Changes</h2>
+          <h2 id="changes-title">8. Changes</h2>
           <p>If what Extra Cover sends changes, this page changes first, and the app’s privacy text changes with the same release.</p>
         </section>
 
