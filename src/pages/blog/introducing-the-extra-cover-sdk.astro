@@ -1,0 +1,212 @@
+---
+// The SDK's launch post. Dates: `sdkPost` in lib/seo.ts, set on the day it goes out.
+import { Code } from 'astro:components';
+import Brand from '../../components/Brand.astro';
+import Icon from '../../components/Icon.astro';
+import DownloadDialogs from '../../components/DownloadDialogs.astro';
+import { discordInviteUrl, postStructuredData, indexingEnabled, sdkPost, siteUrls } from '../../lib/seo';
+import '../../styles/minimal.css';
+import '../../styles/guide.css';
+import '../../styles/blog.css';
+const base = import.meta.env.BASE_URL;
+const img = (name: string) => `${base}images/${name}`;
+const docs = (path = '') => `${base}docs/${path}`;
+const repo = 'https://github.com/officialasit/extracover-sdk';
+const urls = siteUrls(Astro.site);
+const jsonLd = JSON.stringify(postStructuredData(urls)).replace(/</g, '\\u003c');
+const published = new Date(`${sdkPost.published}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// This feature is real: these files pass `ec-feature check` and `ec-feature test`
+// as they are, and the picture above them is what `ec-feature preview --background`
+// drew over public/images/stadium-blue-hour-gpt.webp, cropped.
+const lua = `local M = {}
+local left, batter = 0, ""
+
+function M.reset() left = 0 end
+
+function M.onMoment(name, info)
+  if info.six then left, batter = 3, info.batter or "" end
+end
+
+function M.draw(canvas, dt)
+  if left <= 0 then return end
+  left = left - dt
+  canvas.text(560, 150, "SIX!", { size = "huge", width = 800, align = "centre" })
+  canvas.text(560, 260, batter, { size = "medium", width = 800, align = "centre" })
+end
+
+return M`;
+const test = `test("a six is shown for three seconds, a four is not", function()
+  local f = load_feature()
+  f.moment("boundary", { runs = 4, six = false })
+  expect_eq(#f.draw(0.1).texts, 0)
+  f.moment("boundary", { runs = 6, six = true, batter = "A. Batter" })
+  expect_eq(f.draw(0.1).texts[1].text, "SIX!")
+  f.draw(3)
+  expect_eq(#f.draw(0.1).texts, 0)
+end)`;
+const start = `ec-feature doctor
+ec-feature init my-feature
+cd my-feature
+ec-feature test
+ec-feature dev`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={sdkPost.description} />
+    <meta name="robots" content={indexingEnabled ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
+    <meta name="theme-color" content="#0e1116" />
+    <link rel="canonical" href={urls.sdkPost} />
+    {indexingEnabled && <link rel="sitemap" type="application/xml" href={urls.sitemap} />}
+    <meta property="og:title" content={sdkPost.title} />
+    <meta property="og:description" content={sdkPost.description} />
+    <meta property="og:url" content={urls.sdkPost} />
+    <meta property="og:site_name" content="Extra Cover" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content={sdkPost.published} />
+    <meta property="article:modified_time" content={sdkPost.modified} />
+    <meta property="og:image" content={urls.socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Extra Cover — modding software for Cricket 26" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={sdkPost.title} />
+    <meta name="twitter:description" content={sdkPost.description} />
+    <meta name="twitter:image" content={urls.socialImage} />
+    <meta name="twitter:image:alt" content="Extra Cover — modding software for Cricket 26" />
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
+    <title>{sdkPost.title}</title>
+    <link rel="icon" href={`${base}images/brand-icon.png`} type="image/png" />
+    <link rel="icon" href={`${base}favicon.ico`} sizes="any" />
+    <link rel="preload" as="font" href={`${base}fonts/manrope-latin-800-normal.woff2`} type="font/woff2" crossorigin />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('ec-landing-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    <noscript><style is:inline>
+      .mobile-menu,.theme-toggle{display:none!important}
+      @media(max-width:767px){#main-nav{display:flex;position:static;padding:0;border:0;flex-wrap:wrap;gap:4px 16px;margin:0}#main-nav a{min-height:36px}.site-header{height:auto;position:static}.nav-inner{flex-wrap:wrap;padding-block:12px}.nav-actions{display:none}}
+    </style></noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href={base} class="brand-link" aria-label="Extra Cover home"><Brand /></a>
+        <nav aria-label="Main navigation" id="main-nav">
+          <a href={`${base}#features`}>Features</a>
+          <a href={`${base}#how-it-works`}>How it works</a>
+          <a href={`${base}#pack-studio`}>For creators</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-button theme-toggle" aria-label="Switch colour theme"><Icon name="sun-moon" /></button>
+          <a class="button button-small" href={`${base}#download`}>Download <Icon name="arrow-down" size={16}/></a>
+          <button class="icon-button mobile-menu" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><Icon name="menu-2" /></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="guide post container">
+      <header class="guide-header">
+        <p class="guide-meta"><time datetime={sdkPost.published}>{published}</time></p>
+        <h1>{sdkPost.headline}</h1>
+      </header>
+
+      <article class="guide-body">
+        <p class="guide-lede">The Extra Cover SDK is now in open beta. With it, you can add your own code to Cricket 26. You write a small piece of Lua and test it without the game. Then you play it in your own matches, and publish it for other Extra Cover players to install with one click.</p>
+
+        <p>Until now, packs could change how Cricket 26 looks and sounds, its cameras, its scoreboards and its difficulty. The SDK is for the ideas that a pack cannot hold. A card that shows what the chase needs after every over. A bowler who loses his temper after a six. A bigger catching circle, with a slider to set it. We call each of these a <em>feature</em>.</p>
+
+        <p>The SDK is free and runs on your own PC. The source is on <a href={repo}>GitHub</a>, and the <a href={docs()}>documentation</a> takes you from an empty folder to a feature in your own game.</p>
+
+        <figure class="guide-shot">
+          <img src={img('blog/sdk-six.webp')} alt="The word SIX! in large white letters with the batter’s name under it, over a floodlit cricket ground at dusk" width="960" height="540" />
+          <figcaption>A complete feature, drawn by the SDK’s preview over a picture of a ground. Its code is below.</figcaption>
+        </figure>
+
+        <section aria-labelledby="small-title">
+          <h2 id="small-title">A feature is small</h2>
+          <p>Cricket 26 runs much of its match logic in Lua. You name the moments you need, and Extra Cover calls your code when they happen. It also says what happened, such as how the batter got out or how fast the bowler was. This is all the code for the picture above:</p>
+          <Code code={lua} lang="lua" theme="github-dark-default" />
+          <p>There are sixteen moments, from the toss to the end of the match. If you need more, you can run from any Lua function in the game that you can name. You can read what it was given, change its answer, or skip it.</p>
+        </section>
+
+        <section aria-labelledby="build-title">
+          <h2 id="build-title">What you can build</h2>
+          <p>The SDK includes seventeen working examples, with their tests. You can start your own feature from any of them.</p>
+          <dl class="post-list">
+            <div><dt>Show something</dt><dd>Draw boxes, text and your own pictures over the match, or put a value on one of the game’s screens. The <a href={docs('examples/chase-card/')}>chase card</a> shows the score, the target and the rate needed.</dd></div>
+            <div><dt>Stage a moment</dt><dd>While the ball is dead, use a camera shot, slow motion or one of the game’s player reactions. See <a href={docs('examples/six-celebration/')}>six celebration</a> and <a href={docs('examples/bowlers-mood/')}>bowler’s mood</a>.</dd></div>
+            <div><dt>Change how it plays</dt><dd>Change a rule in offline matches. <a href={docs('examples/steady-hands/')}>Steady hands</a> makes the catching circle wider. <a href={docs('examples/extra-reviews/')}>Extra reviews</a> gives each side more of them.</dd></div>
+            <div><dt>Give players control</dt><dd>Add sliders, switches and colours to Extra Cover or to the game’s pause menu. A feature can also read the controller, play your own sounds, and remember things between sessions.</dd></div>
+          </dl>
+          <div class="post-pair">
+            <figure><img src={img('blog/sdk-chase-card.webp')} alt="A dark card at the top left: Rovers 120/4, overs 15.0, run rate 8.00, need 41 from 30 at 8.20 an over, and both batters’ scores, over a ground at night" width="960" height="540" /><figcaption>Chase card</figcaption></figure>
+            <figure><img src={img('blog/sdk-fifty-badge.webp')} alt="A dark card at the right with a gold badge of a bat and ball, the word FIFTY and a batter’s name, over a ground at dusk" width="960" height="540" /><figcaption>Fifty badge</figcaption></figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="test-title">
+          <h2 id="test-title">Test it before you play it</h2>
+          <p>To try a mod, you usually start the game, wait for the right ball, and start again. The SDK runs your feature against a pretend match instead, in seconds:</p>
+          <Code code={test} lang="lua" theme="github-dark-default" />
+          <p>Every test run also covers what people forget: the menus, an innings break, an online match, and a second match in one session. <a href={docs('guides/preview/')}>Preview</a> draws what your feature shows, ball by ball. When you do play, the changes you save reach the running game. You can also <a href={docs('guides/testing/')}>keep a good match as a test</a>.</p>
+        </section>
+
+        <section aria-labelledby="agents-title">
+          <h2 id="agents-title">You do not have to be a programmer</h2>
+          <p>We expect many people to write features with a coding agent such as Claude Code or Codex. Every feature folder contains instructions that the agent reads by itself. The checks tell it what is wrong, and where.</p>
+          <p>Before it writes any code, the agent asks who the feature is for, what they will see, and what might annoy them. Then it writes a one-page plan for you to agree. The idea is usually the hard part of a good mod, and that part stays yours.</p>
+        </section>
+
+        <section aria-labelledby="safety-title">
+          <h2 id="safety-title">Keeping players safe</h2>
+          <p>A feature is code that runs in someone else’s game, so we are more careful with it than with a texture.</p>
+          <ul>
+            <li><strong>A person reads every feature before players can install it.</strong> You ask for a signed build. An AI model lists what to look at, then a person reads the source and decides. Extra Cover installs only signed features, unless you turn on developer mode to try your own.</li>
+            <li><strong>Features cannot reach your files.</strong> Extra Cover hides the parts of Lua that open files, start programs or load other code. A feature that needs to save something gets a folder of its own.</li>
+            <li><strong>Features are offline by default.</strong> A feature stays out of online and ranked matches, unless it declares that it cannot change play and the review agrees.</li>
+            <li><strong>A broken feature stops itself.</strong> If it keeps failing or takes too long, Extra Cover switches it off and restores what it was changing in the match.</li>
+            <li><strong>No game files change hands.</strong> A pack holds only the creator’s work. Extra Cover builds it into each player’s own copy of the game, and can remove it again.</li>
+          </ul>
+          <p>These limits catch mistakes. They do not stop someone who is determined to cause harm. That is why we review every feature, and why we can withdraw one after it is out.</p>
+        </section>
+
+        <section aria-labelledby="beta-title">
+          <h2 id="beta-title">What open beta means</h2>
+          <p>We call a part of the SDK <em>stable</em> only after we see it work in a real match. Most parts are. Some are still <em>experimental</em>, including player positions, changes to the game’s data files, and keyboard keys. The <a href={docs('resources/compatibility/')}>compatibility page</a> lists every part, and the SDK tells you when your feature uses an experimental one.</p>
+          <p>A feature cannot change the game’s engine, or bring more than a minute of its own sound. A big game update may still need a new version of your feature. If it does, Extra Cover says so and leaves that feature out, so the player’s game does not break.</p>
+          <p>If the SDK cannot do something you need, <a href={`${repo}/issues/new/choose`}>ask for it</a>. A feature that shows the need is the best argument.</p>
+        </section>
+
+        <section aria-labelledby="start-title">
+          <h2 id="start-title">Getting started</h2>
+          <p>You need Windows, Cricket 26, Extra Cover 0.7.0 or newer, and <a href="https://nodejs.org">Node.js</a> 18 or newer. <a href={`${repo}/releases`}>Download the SDK</a>, unzip it where it can stay, and <a href={docs('start/installation/')}>put its folder on your <code>PATH</code></a>. You do this once. Then, in a new terminal:</p>
+          <Code code={start} lang="sh" theme="github-dark-default" />
+          <p><code>doctor</code> tells you what your PC is missing. <code>init</code> makes a feature that already works, so you see it on the first ball and change it from there.</p>
+          <p>Your mod is yours: your code, art and sounds, published on GameBanana under your own name. The SDK code inside it stays Extra Cover’s, under the PolyForm Shield licence. You can use it, change it and publish it in your mod. Nobody can use it to build a product that competes with Extra Cover.</p>
+          <div class="guide-actions">
+            <a class="button" href={docs('start/quick-start/')}>Read the quick start</a>
+            <a class="text-link" href={discordInviteUrl} target="_blank" rel="noopener noreferrer">Join the Discord <Icon name="arrow-up-right" size={16}/></a>
+          </div>
+        </section>
+
+        <p class="post-note">Extra Cover is an independent community tool, not affiliated with or endorsed by Big Ant Studios or Nacon. Cricket 26 is required and sold separately. The pictures on this page are the SDK’s own previews over illustrated grounds, not screenshots of the game. In the game, the fonts look different.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer container">
+      <div class="footer-top"><a href={base} class="brand-link" aria-label="Back to Extra Cover home"><Brand large /></a><nav aria-label="Footer navigation"><a href={`${base}#faq`}>FAQ</a><a href={`${base}#pack-studio`}>Pack Studio</a><a href={discordInviteUrl} target="_blank" rel="noopener noreferrer">Join Discord</a><a href={`${base}privacy/`}>Privacy</a></nav></div>
+      <div class="footer-bottom"><p>An independent community tool for Cricket 26.</p><p>Made for the love of the game.</p></div>
+    </footer>
+    <DownloadDialogs discordInviteUrl={discordInviteUrl} />
+    <script src="../../scripts/interactions.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+---
+title: Installation
+description: Set up Node.js, LuaJIT and the SDK on Windows, with optional editor support for the feature API.
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## Requirements
+
+| | Why |
+|---|---|
+| [Node.js](https://nodejs.org) 18 or newer | Runs the `ec-feature` command. |
+| LuaJIT **2.1.0-beta3** | Runs your tests and checks your code compiles. It is inside the SDK's Windows download: nothing to install. |
+| Cricket 26 and [Extra Cover](https://github.com/officialasit/extracover-releases) | To try your feature in the game. |
+| VS Code with the Lua extension (optional) | Autocomplete and checks for the feature API, from the template's `types/` folder. |
+
+<Aside type="caution" title="Use the game's LuaJIT version">
+Cricket 26 uses LuaJIT 2.1.0-beta3. Newer builds accept syntax the game
+refuses, so `ec-feature check` warns when it runs on another version. See
+[Compatibility](../../resources/compatibility/#luajit-version).
+</Aside>
+
+## Set up the SDK
+
+<Steps>
+
+1. Download the Windows zip from the
+   [SDK's releases](https://github.com/officialasit/extracover-sdk/releases) and
+   unzip it where it can stay, for example `C:\extracover-sdk`. LuaJIT is
+   inside.
+
+2. Put that folder on your `PATH`, once, so `ec-feature` works from any folder.
+   In PowerShell, with your folder's name:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ';C:\extracover-sdk', 'User')
+   ```
+
+   Without it, give the full path each time: `C:\extracover-sdk\ec-feature check`.
+
+3. Open a **new** terminal (one that was open keeps the old `PATH`) and check it
+   works:
+
+   ```powershell
+   ec-feature doctor
+   ```
+
+   It says what is ready on this computer and how to fix what is not. Look for
+   `(feature host)` after your Extra Cover's version: that version can run
+   features. Extra Cover 0.6.0 and older cannot, so update it first.
+
+</Steps>
+
+<Aside title="Working from a clone of the repository">
+A clone has no LuaJIT in it. Put LuaJIT 2.1.0-beta3 on your `PATH`, or set
+`EC_LUAJIT` to the full path of `luajit.exe`. The download is the easier way
+unless you are changing the SDK itself.
+</Aside>
+
+## Update the SDK
+
+<Steps>
+
+1. Delete the old SDK folder and unzip the new download in its place. Your
+   `PATH` still points at it, and your features are in folders of their own, so
+   nothing of yours changes.
+
+2. Read the [changelog](../../resources/changelog/).
+
+3. In each feature, run `ec-feature agents`, then `ec-feature check` and
+   `ec-feature test`. When `check` says a library module has a newer version,
+   `ec-feature add <module>` brings it.
+
+</Steps>
+
+## Editor support
+
+The template ships `types/extracover.lua` and a `.luarc.json`, so the Lua
+language server in VS Code knows every `ctx` field, the hook functions and the
+test API. Open the feature folder (not the SDK folder) in VS Code and install
+the **Lua** extension by sumneko.
+
+Next: [Quick start](../quick-start/).

@@ -3,6 +3,10 @@ export const pageDescription = 'Download Extra Cover, the free Cricket 26 mod ma
 
 import { releases } from '../data/releases';
 
+// The Discord invite, for every page. It must be one that never expires (the
+// app and Pack Studio use the same): scripts/check-seo.mjs refuses a second one.
+export const discordInviteUrl = 'https://discord.gg/zfvrW5uDj9';
+
 // Production pages can be indexed. Set SITE_INDEXING=false for staging builds.
 export const indexingEnabled = import.meta.env.PROD && import.meta.env.SITE_INDEXING !== 'false';
 
@@ -17,6 +21,8 @@ export function siteUrls(site: URL | undefined, base = import.meta.env.BASE_URL)
     logo: new URL('images/brand-icon.png', home).href,
     installGuide: new URL(installGuide.path, home).href,
     privacy: new URL(privacyPage.path, home).href,
+    sdkPost: new URL(sdkPost.path, home).href,
+    docs: new URL('docs/', home).href,
   };
 }
 
@@ -39,9 +45,35 @@ export const privacyPage = {
   modified: '2026-12-23',
 };
 
+// The SDK's launch post. Set both dates on the day it goes out.
+export const sdkPost = {
+  path: 'blog/introducing-the-extra-cover-sdk/',
+  title: 'Introducing the Extra Cover SDK — Build Mods for Cricket 26',
+  headline: 'Introducing the Extra Cover SDK',
+  description: 'Add your own code to Cricket 26: write Lua, test it without the game, try it in your own matches, and publish it for every Extra Cover player. Now in open beta.',
+  published: '2026-12-23',
+  modified: '2026-12-23',
+};
+
+export function postStructuredData(urls: ReturnType<typeof siteUrls>) {
+  const page = urls.sdkPost;
+  const org = { '@type': 'Organization', name: 'Extra Cover', url: urls.home, logo: { '@type': 'ImageObject', url: urls.logo } };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [{
+      '@type': 'BlogPosting', '@id': `${page}#article`,
+      headline: sdkPost.headline, description: sdkPost.description,
+      url: page, mainEntityOfPage: page, inLanguage: 'en',
+      datePublished: sdkPost.published, dateModified: sdkPost.modified,
+      image: urls.socialImage, author: org, publisher: org,
+      isPartOf: { '@id': `${urls.home}#website` },
+    }],
+  };
+}
+
 // Sitemap lastmod values. Update when a page's content meaningfully changes;
 // never stamp the build time.
-export const homeModified = '2026-10-24';
+export const homeModified = '2026-12-23';
 
 export function guideStructuredData(urls: ReturnType<typeof siteUrls>, faqs: string[][]) {
   const page = urls.installGuide;

@@ -1,12 +1,11 @@
 ---
 import Brand from '../../components/Brand.astro';
 import Icon from '../../components/Icon.astro';
-import { indexingEnabled, privacyPage, siteUrls } from '../../lib/seo';
+import { discordInviteUrl, indexingEnabled, privacyPage, siteUrls } from '../../lib/seo';
 import '../../styles/minimal.css';
 import '../../styles/guide.css';
 import '../../styles/privacy.css';
 const base = import.meta.env.BASE_URL;
-const discordInviteUrl = 'https://discord.gg/zfvrW5uDj9';
 const urls = siteUrls(Astro.site);
 ---
 <!doctype html>

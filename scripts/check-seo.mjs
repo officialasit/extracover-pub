@@ -15,6 +15,8 @@ const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const lab = await readFile('dist/style-lab/index.html', 'utf8');
 const guide = await readFile('dist/guides/install-cricket-26-mods/index.html', 'utf8');
 const guideUrl = new URL('guides/install-cricket-26-mods/', canonical).href;
+const post = await readFile('dist/blog/introducing-the-extra-cover-sdk/index.html', 'utf8');
+const postUrl = new URL('blog/introducing-the-extra-cover-sdk/', canonical).href;
 const browserTmp = resolve('.cache/browser-tmp');
 await mkdir(browserTmp, { recursive: true });
 process.env.TEMP = browserTmp;
@@ -55,7 +57,7 @@ try {
     return { errors: doc.querySelectorAll('parsererror').length, urls: [...doc.querySelectorAll('loc')].map(e => e.textContent) };
   }, sitemap);
   assert.equal(parsedSitemap.errors, 0);
-  assert.deepEqual(parsedSitemap.urls, indexed ? [canonical, guideUrl, new URL('privacy/', canonical).href] : []);
+  assert.deepEqual(parsedSitemap.urls, indexed ? [canonical, guideUrl, new URL('privacy/', canonical).href, postUrl, new URL('docs/', canonical).href] : []);
   assert.ok(robots.includes('Allow: /'));
   assert.equal(robots.includes(`Sitemap: ${new URL('sitemap.xml', canonical).href}`), indexed);
   assert.equal(await page.locator('link[rel="sitemap"]').count(), indexed ? 1 : 0);
@@ -73,6 +75,23 @@ try {
   assert.deepEqual(guideFaq.mainEntity.map(q => ({ name: q.name, answer: q.acceptedAnswer.text })), guideQuestions);
   const guideAnchors = await page.locator('a[href^="#"]').evaluateAll(links => links.filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.hash));
   assert.deepEqual(guideAnchors, []);
+  await page.setContent(post);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), postUrl);
+  assert.equal(await getMeta('property', 'og:title'), await page.title());
+  assert.equal(await getMeta('name', 'description'), await getMeta('property', 'og:description'));
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'][0].headline, await page.locator('h1').textContent());
+  // every page of this site the post links to is in the build
+  for (const href of await page.locator('main a').evaluateAll(links => links.map(a => a.getAttribute('href')))) {
+    if (!href.startsWith(path)) continue;
+    await readFile(`dist/${href.slice(path.length).split('#')[0]}index.html`).catch(() => assert.fail(`the post links to ${href}, which is not in the build`));
+  }
+  // one Discord invite on every page, the one in src/lib/seo.ts
+  const invite = /discordInviteUrl = '(https:\/\/discord\.gg\/[A-Za-z0-9]+)'/.exec(await readFile('src/lib/seo.ts', 'utf8'))[1];
+  for (const file of ['', 'guides/install-cricket-26-mods/', 'privacy/', 'blog/introducing-the-extra-cover-sdk/']) {
+    const found = new Set((await readFile(`dist/${file}index.html`, 'utf8')).match(/https:\/\/discord\.gg\/[A-Za-z0-9]+/g));
+    assert.deepEqual([...found], [invite], `Discord links on /${file}`);
+  }
   await page.setContent(lab);
   assert.match(await getMeta('name', 'robots'), /noindex/);
   const image = await sharp('public/images/social-preview.jpg').metadata();

@@ -10,9 +10,13 @@
     "check:seo": "node scripts/check-seo.mjs",
     "dev": "astro dev --host 127.0.0.1 --port 4321",
     "build": "astro build",
-    "preview": "astro preview --host 127.0.0.1 --port 4321"
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "sync:sdk-docs": "node scripts/sync-sdk-docs.mjs"
   },
   "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@tabler/icons": "^3.46.0",
     "astro": "^7.3.1",
     "motion": "^13.2.0",
