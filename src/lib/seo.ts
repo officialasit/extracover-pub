@@ -41,8 +41,8 @@ export const privacyPage = {
   path: 'privacy/',
   title: 'Privacy Policy — Extra Cover',
   headline: 'Privacy policy',
-  description: 'What Extra Cover and Pack Studio send over the internet and why: anonymous basic usage counts, optional detailed usage, reports you choose to send, and what stays on your PC.',
-  modified: '2026-11-13',
+  description: 'What Extra Cover and Pack Studio send over the internet and why: anonymous counts, optional usage with a random ID, approximate location, reports you choose to send, your account, and what stays on your PC.',
+  modified: '2026-12-23',
 };
 
 // The SDK's launch post. Set both dates on the day it goes out.
@@ -73,7 +73,7 @@ export function postStructuredData(urls: ReturnType<typeof siteUrls>) {
 
 // Sitemap lastmod values. Update when a page's content meaningfully changes;
 // never stamp the build time.
-export const homeModified = '2026-10-24';
+export const homeModified = '2026-12-23';
 
 export function guideStructuredData(urls: ReturnType<typeof siteUrls>, faqs: string[][]) {
   const page = urls.installGuide;
