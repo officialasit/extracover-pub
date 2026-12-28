@@ -42,8 +42,8 @@ export const privacyPage = {
   path: 'privacy/',
   title: 'Privacy Policy — Extra Cover',
   headline: 'Privacy policy',
-  description: 'What Extra Cover and Pack Studio send over the internet and why: anonymous counts, optional usage with a random ID, approximate location, reports you choose to send, your account, and what stays on your PC.',
-  modified: '2026-12-23',
+  description: 'What Extra Cover and Pack Studio send over the internet and why: anonymous counts, optional usage with a random ID, approximate location, reports you choose to send, your account, likes and comments, and what stays on your PC.',
+  modified: '2026-12-29',
 };
 
 // The SDK's launch post. Set both dates on the day it goes out.

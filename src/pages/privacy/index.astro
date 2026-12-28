@@ -64,8 +64,8 @@ const urls = siteUrls(Astro.site);
       <header class="guide-header">
         <p class="eyebrow">PRIVACY POLICY</p>
         <h1>{privacyPage.headline}</h1>
-        <p class="guide-lede">Extra Cover is a mod manager for Cricket 26 that runs on your PC. Downloading community mods needs a free account (section 5); nothing else does. This page lists everything it sends over the internet and why.</p>
-        <p class="guide-meta">Last updated <time datetime={privacyPage.modified}>23 December 2026</time></p>
+        <p class="guide-lede">Extra Cover is a mod manager for Cricket 26 that runs on your PC. Downloading community mods, and liking or commenting on them, needs a free account (section 5); nothing else does. This page lists everything it sends over the internet and why.</p>
+        <p class="guide-meta">Last updated <time datetime={privacyPage.modified}>29 December 2026</time></p>
       </header>
 
       <article class="guide-body">
@@ -126,10 +126,13 @@ const urls = siteUrls(Astro.site);
 
         <section id="account" aria-labelledby="account-title">
           <h2 id="account-title">5. Your account</h2>
-          <p>Downloading a community mod needs a free Extra Cover account. Browsing, importing files, updating the mods you have, installing and removing never do.</p>
+          <p>Downloading a community mod, or liking or commenting on one, needs a free Extra Cover account. Browsing, reading comments, importing files, updating the mods you have, installing and removing never do.</p>
           <p>You sign in on a page in your browser, with your Google account or with a code sent to your email. The page is run by <strong>WorkOS</strong> (<a href="https://workos.com" target="_blank" rel="noopener noreferrer">workos.com</a>), our sign-in service. We and WorkOS keep your <strong>email address</strong>, your name if you give it there or Google shares it, and a record of your sign-ins (time, IP address and browser). With Google, Google tells WorkOS your email address and name, and nothing else; we never see your Google password. Extra Cover never sees a password.</p>
           <p>We use your email to run your account and to contact you about it, and we don’t sell or share it. Having an account does not sign you up for news. Your account is kept apart from the counts and usage above: neither holds your email or account, your account does not hold your random ID, and we don’t match them up.</p>
-          <p>On your PC, Extra Cover keeps your email and account number, encrypted with Windows. <strong>Settings → Account → Sign out</strong> removes them. To delete your account, message us on the Extra Cover Discord.</p>
+          <p>On your PC, Extra Cover keeps your email and account number, encrypted with Windows. <strong>Settings → Account → Sign out</strong> removes them. To delete your account, message us on the Extra Cover Discord. Your votes, comments and reports are deleted with it.</p>
+          <h3>Likes and comments</h3>
+          <p>If you like, dislike or comment on a mod, we keep your vote, your comment, the name you chose and when you did it, on <strong>Cloudflare</strong> (<a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer">cloudflare.com</a>). If you report a comment, we keep that you did, the reason and when. All of it is stored under a code made from your account, not your email or account number. Cloudflare sees your IP address, as any website does; we don’t store it.</p>
+          <p><strong>Comments and the name you chose are public.</strong> Votes are shown only as totals. You can change or take back a vote, and edit or delete a comment, at any time. A comment removed by a moderator is hidden at once and deleted after 30 days. Cloudflare’s backups can hold deleted data for up to 30 days more.</p>
         </section>
 
         <section id="other-connections" aria-labelledby="other-title">
@@ -138,6 +141,7 @@ const urls = siteUrls(Astro.site);
           <ul class="privacy-list">
             <li><strong>GitHub</strong> (github.com, githubusercontent.com): app updates, the official mod catalogue, community lists, featured slides and notices.</li>
             <li><strong>GameBanana</strong> (gamebanana.com): browsing, searching and downloading community mods.</li>
+            <li><strong>Cloudflare</strong> (workers.dev): the likes and comments of a community mod, each time you open its page, whether or not you have an account. We don’t keep a record of which pages you open.</li>
             <li><strong>Discord</strong> (only if you connect it in Settings): talks to the Discord app on your PC to show what you’re playing. Mod names appear only if you turn that option on. Nothing goes to Discord’s servers through us.</li>
           </ul>
           <p>Each of these services sees your IP address as part of the request, under its own privacy policy.</p>
